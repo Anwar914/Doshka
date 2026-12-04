@@ -1,0 +1,7 @@
+{
+  "name": "miyar-tests",
+  "private": true,
+  "description": "Playwright journey for the Miyar page: phone + desktop, keyboard, wrong/right answers, axe, overflow.",
+  "scripts": { "test": "node journey.js ../index.html after" },
+  "devDependencies": { "axe-core": "4.10.2" }
+}
