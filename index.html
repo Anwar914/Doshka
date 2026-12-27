@@ -723,7 +723,9 @@
       .agp rect.cell { display: none; }
       .node, .node:hover { transform: none; }
     }
+      .is-offscreen, .is-offscreen * { animation-play-state: paused !important; }
   </style>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="assets/app-icon-180.png"><meta name="apple-mobile-web-app-title" content="مهندس+"><script src="pwa.js"></script>
 </head>
 
 <body>
@@ -2232,6 +2234,12 @@
         requestAnimationFrame(step);
       }).observe(num);
     });
+
+    /* ---------- Pause looping CSS animations while off screen (saves battery on phones) ---------- */
+    (() => {
+      const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('is-offscreen', !e.isIntersecting)), { rootMargin: '80px' });
+      document.querySelectorAll('.iso-svg, .shimmer').forEach((el) => io.observe(el));
+    })();
 
     /* ---------- Live figure: Thermo (isothermal compression, p·V = nRT at 300 K) ---------- */
     (() => {
