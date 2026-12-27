@@ -12,10 +12,20 @@ adb logcat -c
 adb shell am start -W -n $PKG/.MainActivity
 anr() { # print why Android called the app unresponsive
   adb logcat -d | grep -E "ANR in|ActivityManager: (Reason|Load|  )" | head -20
-  adb root >/dev/null; sleep 2
-  adb shell 'cat $(ls -t /data/anr/anr_* | head -1)' | grep -A32 '^"main"' | head -40
+  timeout 20 adb root >/dev/null; sleep 2
+  timeout 20 adb shell 'f=$(ls -t /data/anr/anr_* 2>/dev/null | head -1); [ -z "$f" ] || cat "$f"' </dev/null | grep -A32 '^"main"' | head -40
 }
-trap 'c=$?; [ $c = 0 ] || anr; exit $c' EXIT
+trap 'c=$?; [ $c = 0 ] || anr || true; exit $c' EXIT
+shot() { # keep a screenshot and put a small copy in the log, between markers
+  adb exec-out screencap -p > "shot-$1.png"
+  echo "SHOT $1 $(convert "shot-$1.png" -resize 360x -quality 60 jpg:- | base64 -w0)"
+}
+FAILED=
+bad() { # note a failed page and go on, so that one run shows everything
+  FAILED="$FAILED $1"; shot "$1-fail"
+  adb logcat -d | grep -E "Capacitor/Console|chromium|cr_|lowmemory|Renderer" | tail -15 | cut -c1-300
+  adb shell top -b -n1 -m6 | tail -7
+}
 sleep 25 # the app alone, before the screen reader below adds load
 adb shell dumpsys gfxinfo $PKG | grep -E "Total frames|Janky frames:|percentile" | head -6
 if adb logcat -d | grep -q "ANR in $PKG"; then echo "::error::unresponsive on its own"; exit 1; fi
@@ -30,8 +40,7 @@ see() { # wait until the text is on screen
     fi
     sleep 3
   done
-  adb exec-out screencap -p > "shot-fail.png"
-  echo "::error::not on screen: $1 | $(grep -oE '(text|content-desc)="[^"]+"' ui.xml | head -12 | tr '\n' ' ')"; return 1
+  echo "::error::not on screen: $1 | $(grep -oE '(text|content-desc)="[^"]+"' ui.xml | tail -30 | tr '\n' ' ')"; return 1
 }
 tab() { # tap a tab by its label (the lowest match on screen is the tab bar)
   python3 - "$1" > tap.txt <<'P'
@@ -50,18 +59,20 @@ P
   echo "tab $1 at $(cat tap.txt)"
   adb shell input tap $(cat tap.txt)
 }
-see 'كل دوراتك'; adb exec-out screencap -p > shot-home.png
-tab 'علم المواد'; see 'من الذرة إلى القطعة'; adb exec-out screencap -p > shot-werkstoff.png
-tab 'ثيرمو'; see 'الغاز المثالي'; adb exec-out screencap -p > shot-thermo.png
-tab 'مِعيار'; see 'المتوسط أم الوسيط'; adb exec-out screencap -p > shot-miyar.png
+see 'كل دوراتك'; shot home
+page() { tab "$2"; if see "$3"; then shot "$1"; else bad "$1"; fi; }
+page werkstoff 'علم المواد' 'من الذرة إلى القطعة'
+page thermo 'ثيرمو' 'الغاز المثالي'
+page miyar 'مِعيار' 'المتوسط أم الوسيط'
 adb shell input keyevent BACK; see 'كل دوراتك'
 # A platform from the parts list on the home page, in its frame
 for _ in 1 2 3 4 5 6; do
   adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml ui.xml >/dev/null 2>&1
-  grep -q 'text="ميزان' ui.xml || grep -q 'هندسة التحكم' ui.xml && break
+  if grep -q 'هندسة التحكم' ui.xml; then break; fi
   adb shell input swipe 540 1700 540 900 600; sleep 2
 done
-LEN=120 tab 'هندسة التحكم'; see 'كل نظام يبحث عن ميزانه'
+LEN=120 page mizan 'هندسة التحكم' 'كل نظام يبحث عن ميزانه'
 adb shell input keyevent BACK; see 'كل دوراتك'
 if adb logcat -d | grep -E "FATAL EXCEPTION|Uncaught|ANR in $PKG"; then echo "::error::crash or script error, see log"; exit 1; fi
+[ -z "$FAILED" ] || { echo "::error::pages that failed:$FAILED"; exit 1; }
 echo "::notice::Android: all four tabs, a platform page and the back button work offline on the emulator"
