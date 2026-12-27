@@ -53,6 +53,10 @@
     html[data-lang="all"] .ml-i > [data-l="de"], html[data-lang="all"] .ml-i > [data-l="en"],
     html[data-lang="all"] .lab [data-l="en"] { display: none !important; }
     html[data-lang="all"] .lab .ml > [data-l="de"] { display: block; }
+    html[data-lang="all"] :is(b, code, dt, output, button, bdi, legend, td, small, strong) > [data-l]:not([data-l="ar"]) { display: none !important; }
+    html[data-lang="all"] .lab :not(.ml) > [data-l="de"] { display: none !important; }
+    html[data-lang="all"] .prac .ml > [data-l] { font-size: .88em; } html[data-lang="all"] .prac .ml > [data-l="ar"] { font-size: 1em; }
+    .utm__bar bdi { white-space: nowrap; }
     [data-l="de"], [data-l="en"] { unicode-bidi: isolate; }
     html[data-lang="all"] svg tspan[data-l="de"], html[data-lang="all"] svg tspan[data-l="en"] { display: none; }
 
@@ -187,6 +191,53 @@
     svg text { font-family: var(--font-body); }
     svg .mono { font-family: var(--font-mono); }
 
+    .lab--wide { display: block; }
+    .stage { position: relative; aspect-ratio: 4 / 3.3; border-radius: 16px; overflow: hidden; background: radial-gradient(90% 80% at 50% 35%, #24405C 0, #13253A 55%, #0B1724 100%); }
+    .stage--utm { aspect-ratio: 16 / 12; }
+    @media (min-width: 980px) { .lab__fig:has(> .stage) { padding-bottom: 18px; } .lab__fig > .stage { height: 100%; aspect-ratio: auto; min-height: 400px; } .lab__fig:has(> svg) { align-self: center; } }
+    .eq { display: block; font: 500 13px/1.6 var(--font-mono); margin-top: 4px; }
+    .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; display: block; }
+    .stage canvas:active { cursor: grabbing; }
+    .stage canvas:focus-visible { outline-offset: -4px; }
+    .stage__load { position: absolute; inset: auto 0 14px; text-align: center; font-size: var(--fs-xs); color: rgb(255 255 255 / .7); }
+    .stage--on .stage__load, .stage--off canvas { display: none; }
+    .stage__tags { position: absolute; inset: 0; pointer-events: none; overflow: hidden; direction: ltr; }
+    .tag3d { position: absolute; top: 0; left: 0; white-space: nowrap; font: 600 12px/1.3 var(--font-body); color: #fff; background: rgb(8 20 32 / .78); border: 1px solid rgb(255 255 255 / .22); border-radius: 8px; padding: 3px 8px; }
+    .tag3d--mono { font-family: var(--font-mono); }
+    .stage__zoom { position: absolute; inset-block-end: 10px; inset-inline-end: 10px; display: flex; gap: 4px; }
+    .stage__zoom button { width: 34px; height: 34px; border-radius: 10px; border: 1px solid rgb(255 255 255 / .2); background: rgb(8 20 32 / .65); color: #fff; font: 600 17px/1 var(--font-mono); cursor: pointer; }
+    .stage--off .stage__zoom { display: none; }
+    .chks { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+    .chk { display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-xs); color: rgb(255 255 255 / .85); cursor: pointer; min-height: 28px; }
+    .chk input { width: 17px; height: 17px; accent-color: var(--accent); }
+    .read b .txt, .read .txt { font-family: var(--font-body); white-space: normal; font-size: var(--fs-xs); }
+    .lab [hidden] { display: none !important; }
+    .utm__head, .utm__ctl, .utm__prot { padding: 16px 20px; }
+    .utm__head { display: grid; gap: 6px; } .utm__head .lab__hint { max-width: 90ch; }
+    .utm__main { display: grid; gap: 14px; padding: 0 20px; }
+    .utm__left, .utm__right { min-width: 0; }
+    @media (min-width: 1100px) { .utm__main { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); } }
+    .utm__bar { margin-top: 10px; }
+    .mon { background: #0B1118; border: 10px solid #1D242C; border-radius: 14px; box-shadow: 0 0 0 1px rgb(255 255 255 / .12), 0 18px 40px rgb(0 0 0 / .35); overflow: hidden; }
+    .mon__bar { display: flex; align-items: center; gap: 8px; padding: 7px 12px; background: #0F2233; font-size: var(--fs-xs); } .mon__id { margin-inline-start: auto; font: 500 12px/1 var(--font-mono); color: rgb(255 255 255 / .55); }
+    .mon__led { width: 10px; height: 10px; border-radius: 50%; background: #7C8894; } .mon__led[data-s="ready"] { background: #6FC3F7; } .mon__led[data-s="run"] { background: #8FD694; box-shadow: 0 0 10px #8FD694; } .mon__led[data-s="pause"] { background: var(--accent); } .mon__led[data-s="done"] { background: #F08A7A; }
+    .mon canvas { display: block; width: 100%; height: clamp(230px, 26vw, 300px); }
+    .mon__nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: rgb(255 255 255 / .1); direction: ltr; border-top: 1px solid rgb(255 255 255 / .1); }
+    .mon__nums div { background: #0A1622; padding: 7px 10px; display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 0 4px; }
+    .mon__nums small { grid-column: 1 / -1; font: 500 11px/1.4 var(--font-mono); color: #8FA9BF; } .mon__nums b { font: 600 18px/1.25 var(--font-mono); color: var(--accent); } .mon__nums i { font: 500 11px/1 var(--font-mono); color: #8FA9BF; }
+    .utm__ctl { display: grid; gap: 14px 22px; } @media (min-width: 760px) { .utm__ctl { grid-template-columns: 1fr 1.6fr; } }
+    .utm__ctl h4, .utm__ph h4 { margin: 0 0 6px; font: 600 var(--fs-xs)/1.4 var(--font-body); color: rgb(255 255 255 / .65); }
+    .utm__run { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .utm__run .btn { min-height: 42px; }
+    .btn--stop { background: #C93A2E; color: #fff; } .btn:disabled { opacity: .5; cursor: default; }
+    .utm__full { grid-column: 1 / -1; display: grid; gap: 8px; }
+    .utm__bar.result p { margin-top: 10px; }
+    .utm__prot { border-top: 1px solid rgb(255 255 255 / .1); } .utm__ph { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; } .utm__ph h4 { margin: 0; margin-inline-end: auto; } .utm__ph .btn { padding: 5px 14px; font-size: var(--fs-xs); }
+    .utm__scroll { overflow-x: auto; } .utm__prot table { width: 100%; border-collapse: collapse; font-size: var(--fs-xs); white-space: nowrap; } .utm__prot th { text-align: start; font-weight: 600; color: rgb(255 255 255 / .6); padding: 6px 10px; } .utm__prot td { padding: 7px 10px; border-top: 1px solid rgb(255 255 255 / .1); font-family: var(--font-mono); } .utm__prot td[colspan] { font-family: var(--font-body); white-space: normal; color: rgb(255 255 255 / .7); } .utm__prot td i { display: inline-block; width: 14px; height: 4px; border-radius: 2px; margin-inline-end: 8px; vertical-align: middle; }
+    .prac { display: grid; gap: 16px; margin-top: 18px; } @media (min-width: 1100px) { .prac { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: start; } }
+    .ex p { font-size: var(--fs-sm); } .ex summary { cursor: pointer; font-weight: 600; font-size: var(--fs-sm); color: #8A5A10; margin-top: 10px; min-height: 32px; } .ex__s { display: grid; gap: 6px; margin: 8px 0; } .ex__s code { font: 500 14px/1.6 var(--font-mono); direction: ltr; unicode-bidi: isolate; text-align: left; background: rgb(var(--ink-rgb) / .05); border-radius: 8px; padding: 6px 10px; overflow-wrap: anywhere; } .ex__a { color: var(--text-soft); }
+    .quiz fieldset { border: 0; padding: 0; margin: 0 0 14px; min-width: 0; } .quiz legend { font-weight: 600; font-size: var(--fs-sm); padding: 0; margin-bottom: 6px; } .quiz__sc { margin-inline-start: auto; font: 600 14px/1 var(--font-mono); color: var(--ink); }
+    .quiz__o { display: flex; flex-wrap: wrap; gap: 6px; } .quiz__o button { border: 1px solid var(--line-2); background: var(--surface); border-radius: 12px; padding: 7px 13px; font-size: var(--fs-xs); font-weight: 600; cursor: pointer; text-align: start; min-height: 38px; } .quiz__o button:hover { border-color: var(--accent); } .quiz__o .ok { background: #E3F1EA; border-color: var(--green); color: #1C5A3F; } .quiz__o .no { background: #F9E6E3; border-color: var(--red); color: #8E2B22; } .quiz__o [aria-disabled] { cursor: default; } .quiz__w { font-size: var(--fs-xs); color: var(--text-soft); min-height: 0; margin-top: 6px; }
+
     /* ---------- Glossary ---------- */
     .gloss__tools { display: flex; gap: 10px; align-items: center; margin-bottom: 14px; flex-wrap: wrap; }
     .gloss__tools input { flex: 1; min-width: 200px; border: 1px solid var(--line-2); border-radius: 999px; padding: 10px 16px; background: var(--surface); }
@@ -293,6 +344,10 @@
     </main>
   </div>
 
+<script src="practice.js"></script>
+<script src="labs2d.js"></script>
+<script src="labs3d.js"></script>
+<script src="utm3d.js"></script>
 <script>
 /* =========================================================
    Content: 12 chapters, DE / EN / AR
@@ -343,6 +398,7 @@ const CH = [
        ['|U<sub>min</sub>| ↑ → T<sub>m</sub> ↑', { ar: 'بئر أعمق ← درجة انصهار أعلى', de: 'Tiefere Mulde → höhere Schmelztemperatur', en: 'Deeper well → higher melting point' }]],
   nums: [['T<sub>m</sub>: W 3422 °C · Fe 1536 °C · Al 660 °C', { ar: 'درجات انصهار معادن مهمة', de: 'Schmelztemperaturen wichtiger Metalle', en: 'Melting points of key metals' }],
          ['E: Diamant ≈ 1000 GPa · PE ≈ 1 GPa', { ar: 'الرابطة تحدد الجساءة: تساهمية قوية مقابل روابط ثانوية', de: 'Die Bindung bestimmt die Steifigkeit', en: 'Bonding sets stiffness' }]],
+  lab: ['atom', 'bond'],
   vids: ['Atomaufbau & Chemische Bindungen in Werkstoffen', 'Ionic, Covalent & Metallic Bonds Compared'] },
 
 { id: 'k03', no: '03',
@@ -365,7 +421,7 @@ const CH = [
   nums: [['α-Fe (krz) ⇄ γ-Fe (kfz): 911 °C', { ar: 'تعدد أشكال الحديد', de: 'Polymorphie des Eisens', en: 'Polymorphism of iron' }],
          ['krz: α-Fe, Cr, Mo, W', { ar: 'أمثلة', de: 'Beispiele', en: 'Examples' }],
          ['kfz: γ-Fe, Al, Cu, Ni · hdp: Mg, α-Ti, Zn', { ar: 'أمثلة', de: 'Beispiele', en: 'Examples' }]],
-  lab: 'cells',
+  lab: ['cells', 'defects'],
   vids: ['Kristallgitter: kfz, krz und hdp einfach erklärt', 'Crystal Defects & Dislocations'] },
 
 { id: 'k04', no: '04',
@@ -389,7 +445,7 @@ const CH = [
   nums: [['E: Stahl 210 · Ti 110 · Al 70 GPa', { ar: 'معامل المرونة', de: 'E-Modul', en: 'Young\'s modulus' }],
          ['ν (Stahl) ≈ 0.3', { ar: 'نسبة بواسون للفولاذ', de: 'Querkontraktionszahl von Stahl', en: 'Poisson\'s ratio of steel' }],
          ['N ≈ 10⁶ … 10⁷', { ar: 'انكسار منحنى فولر للفولاذ', de: 'Abknickpunkt der Wöhlerkurve (Stahl)', en: 'Knee of the S-N curve (steel)' }]],
-  lab: 'tensile',
+  lab: ['tensile', 'wohler'],
   vids: ['Spannungs-Dehnungs-Diagramm & Hookesches Gesetz', 'Fatigue Failure & S-N (Wöhler) Curve'] },
 
 { id: 'k05', no: '05',
@@ -461,6 +517,7 @@ const CH = [
        ['L + α → β', { ar: 'بيريتكتيكي', de: 'peritektisch', en: 'peritectic' }]],
   nums: [['F = 2 − 3 + 1 = 0', { ar: 'عند النقطة الأيوتكتيكية الثنائية: الحرارة والتركيب ثابتان', de: 'Eutektischer Punkt im Zweistoffsystem: T und c fest', en: 'Binary eutectic point: T and c are fixed' }]],
   xref: { href: '#k08', t: { ar: 'جرّب قاعدة الرافعة تفاعلياً في الفصل 08', de: 'Hebelgesetz interaktiv in Kapitel 08', en: 'Try the lever rule interactively in chapter 08' } },
+  lab: 'phase',
   vids: ['Phasendiagramme lesen & Hebelgesetz anwenden', 'Eutectic & Peritectic Solidification Explained'] },
 
 { id: 'k08', no: '08',
@@ -562,6 +619,7 @@ const CH = [
   nums: [['C > 2.06 %', { ar: 'حد حديد الزهر', de: 'Grenze zum Gusseisen', en: 'limit for cast iron' }],
          ['GJL → GJV → GJS', { ar: 'المطيلية تزداد كلما صار الغرافيت أكثر استدارة', de: 'Duktilität steigt mit runderem Graphit', en: 'ductility rises as graphite gets rounder' }]],
   xref: { href: '#k09', t: { ar: 'محلل الرموز في الفصل 09 يفهم GJL وGJS أيضاً', de: 'Der Decoder in Kapitel 09 liest auch GJL und GJS', en: 'The decoder in chapter 09 also reads GJL and GJS' } },
+  lab: 'graphite',
   vids: ['Gusseisen: GJL, GJS und GJV im Vergleich'] },
 
 { id: 'k12', no: '12',
@@ -619,7 +677,16 @@ const GLOSS = [
 const $ = (s, c = document) => c.querySelector(s);
 const LANGS = ['ar', 'de', 'en'];
 const deNum = (s) => s.replace(/(\d)\.(\d)/g, '$1,$2');
-const ml = (o, cls = 'ml') => `<span class="${cls}">` + LANGS.map(l => `<span data-l="${l}"${l !== 'ar' ? ` lang="${l}" dir="ltr"` : ''}>${o[l]}</span>`).join('') + '</span>';
+// Arabic text: isolate formulas such as "σ = F/S₀" or "0.8·R<sub>m</sub>" so they keep their left-to-right order
+const FORM = /(?:<\/?su[bp]>|[A-Za-z0-9\u0370-\u03FF\u00B0-\u00BE\u2070-\u209C\u1D62-\u1D6A=≈≥≤×÷+−\-→·√∞\/^%{}\[\]().,'⟨⟩ ])+/g;
+const bidi = (s) => /<bdi|<a /.test(s) ? s : s.replace(FORM, (m) => {
+  if (!/[=≈≥≤×→·√−]|\d\/|\/\(/.test(m) || !/[A-Za-z0-9\u0370-\u03FF]/.test(m)) return m;
+  let a = m.match(/^[ .,]*/)[0], b = m.match(/[ .,]*$/)[0], c = m.slice(a.length, m.length - b.length);
+  const n = (x) => c.split(x).length - 1;
+  if (n('(') > n(')') && c.endsWith('(')) { c = c.slice(0, -1); b = '(' + b; } else if (n('(') > n(')') && c.startsWith('(')) { c = c.slice(1); a += '('; } else if (n(')') > n('(') && c.endsWith(')')) { c = c.slice(0, -1); b = ')' + b; }
+  const e = c.match(/ *$/)[0]; c = c.slice(0, c.length - e.length); return c ? `${a}<bdi dir="ltr">${c}</bdi>${e}${b}` : m;
+});
+const ml = (o, cls = 'ml') => `<span class="${cls}">` + LANGS.map(l => `<span data-l="${l}"${l !== 'ar' ? ` lang="${l}" dir="ltr"` : ''}>${l === 'ar' ? bidi(o[l]) : o[l]}</span>`).join('') + '</span>';
 const numL = (s) => `<span data-l="ar">${s}</span><span data-l="de" lang="de">${deNum(s)}</span><span data-l="en" lang="en">${s}</span>`;
 const fmt = (x, d, l) => { const s = Number(x).toFixed(d); return l === 'de' ? s.replace('.', ',') : s; };
 const tri = (fn) => LANGS.map(l => `<span data-l="${l}"${l !== 'ar' ? ` lang="${l}"` : ''}>${fn(l)}</span>`).join('');
@@ -630,8 +697,14 @@ const ytIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" wi
 
 const LABNAMES = {
   ashby: { ar: 'مخطط آشبي', de: 'Ashby-Diagramm', en: 'Ashby chart' },
-  cells: { ar: 'خلايا الوحدة', de: 'Elementarzellen', en: 'Unit cells' },
-  tensile: { ar: 'اختبار الشد', de: 'Zugversuch', en: 'Tensile test' },
+  cells: { ar: 'خلايا الوحدة 3D', de: 'Elementarzellen 3D', en: 'Unit cells 3D' },
+  atom: { ar: 'الذرة والروابط 3D', de: 'Atom & Bindung 3D', en: 'Atom & bonding 3D' },
+  bond: { ar: 'منحنى طاقة الرابطة', de: 'Bindungsenergie', en: 'Bond energy' },
+  defects: { ar: 'عيوب الشبكة 3D', de: 'Gitterfehler 3D', en: 'Lattice defects 3D' },
+  tensile: { ar: 'آلة اختبار الشد والقص 3D', de: 'Prüfmaschine: Zug & Scherung 3D', en: 'Testing machine: tension & shear 3D' },
+  wohler: { ar: 'منحنى فولر للكلال', de: 'Wöhlerkurve', en: 'S-N fatigue curve' },
+  phase: { ar: 'مخططات الأطوار والتبريد', de: 'Phasendiagramme & Abkühlung', en: 'Phase diagrams & cooling' },
+  graphite: { ar: 'أشكال الغرافيت 3D', de: 'Graphitformen 3D', en: 'Graphite shapes 3D' },
   vickers: { ar: 'حاسبة فيكرز', de: 'Vickers-Rechner', en: 'Vickers calculator' },
   diffusion: { ar: 'عمق الكربنة', de: 'Aufkohlungstiefe', en: 'Carburising depth' },
   fec: { ar: 'مخطط Fe-C وقاعدة الرافعة', de: 'Fe-C-Diagramm & Hebelgesetz', en: 'Fe-C diagram & lever rule' },
@@ -641,14 +714,29 @@ const LABNAMES = {
 };
 
 /* ---------- render chapters ---------- */
+const labsOf = c => [].concat(c.lab || []);
+const t3 = (a, cls = 'ml-i') => Array.isArray(a) ? ml({ ar: a[0], de: a[1], en: a[2] }, cls) : `<bdi dir="ltr">${numL(a)}</bdi>`;
+function practiceHTML(c) {
+  const P = PRACTICE[c.id]; if (!P) return '';
+  return `<div class="prac"><div class="box ex"><h3>${ml({ ar: 'مثال محلول', de: 'Rechenbeispiel', en: 'Worked example' }, 'ml-i')}</h3>
+      <p>${t3(P.ex.q, 'ml')}</p><details><summary>${ml({ ar: 'أظهر الحل', de: 'Lösung zeigen', en: 'Show solution' }, 'ml-i')}</summary><div class="ex__s">${P.ex.s.map(x => `<code>${numL(x)}</code>`).join('')}</div><p class="ex__a">${t3(P.ex.a, 'ml')}</p></details></div>
+    <div class="box quiz" data-quiz="${c.id}"><h3>${ml({ ar: 'اختبر نفسك', de: 'Teste dich', en: 'Test yourself' }, 'ml-i')} <output class="quiz__sc" dir="ltr">0/${P.z.length}</output></h3>
+      ${P.z.map((z, i) => `<fieldset data-i="${i}"><legend>${i + 1}. ${t3(z.q, 'ml')}</legend><div class="quiz__o">${z.o.map((o, j) => `<button type="button" data-j="${j}">${t3(o)}</button>`).join('')}</div><p class="quiz__w" role="status"></p></fieldset>`).join('')}</div></div>`;
+}
+function wireQuiz() {
+  document.querySelectorAll('[data-quiz]').forEach(q => { const Z = PRACTICE[q.dataset.quiz].z; let ok = 0;
+    q.addEventListener('click', e => { const b = e.target.closest('[data-j]'); if (!b) return; const f = b.closest('fieldset'), z = Z[f.dataset.i]; if (f.dataset.done) return; f.dataset.done = 1; const good = +b.dataset.j === z.c; if (good) ok++;
+      f.querySelectorAll('button').forEach(x => { x.setAttribute('aria-disabled', 'true'); if (+x.dataset.j === z.c) x.classList.add('ok'); else if (x === b) x.classList.add('no'); });
+      $('.quiz__w', f).innerHTML = `<strong>${good ? ml({ ar: 'صحيح.', de: 'Richtig.', en: 'Correct.' }, 'ml-i') : ml({ ar: 'ليس تماماً.', de: 'Nicht ganz.', en: 'Not quite.' }, 'ml-i')}</strong> ${t3(z.w)}`; $('.quiz__sc', q).textContent = ok + '/' + Z.length; }); });
+}
 function renderChapters() {
   const out = CH.map(c => {
-    const body = LANGS.map(l => `<div data-l="${l}" data-badge="${l.toUpperCase()}"${l !== 'ar' ? ` lang="${l}" dir="ltr"` : ' dir="rtl"'}>${c.body[l].map(p => `<p>${l === 'de' ? p : p}</p>`).join('')}</div>`).join('');
+    const body = LANGS.map(l => `<div data-l="${l}" data-badge="${l.toUpperCase()}"${l !== 'ar' ? ` lang="${l}" dir="ltr"` : ' dir="rtl"'}>${c.body[l].map(p => `<p>${l === 'ar' ? bidi(p) : p}</p>`).join('')}</div>`).join('');
     const fx = c.fx.map(([f, cap]) => `<li><code>${numL(f)}</code><span class="cap">${ml(cap, 'ml-i')}</span></li>`).join('');
     const nums = c.nums.map(([v, cap]) => `<div><dt>${numL(v)}</dt><dd>${ml(cap, 'ml-i')}</dd></div>`).join('');
     const vids = c.vids.map(v => `<a href="https://www.youtube.com/results?search_query=${encodeURIComponent(v)}" target="_blank" rel="noopener">${ytIcon}<span lang="${/[äöüß]|und |erklärt|im |Werkstoff/.test(v) ? 'de' : 'en'}" dir="ltr">${v}</span></a>`).join('');
     const xref = c.xref ? `<p class="xref"><a href="${c.xref.href}"${c.xref.ext ? ' target="_blank" rel="noopener"' : ''}>${ml(c.xref.t, 'ml-i')}</a></p>` : '';
-    const lab = c.lab ? `<div class="lab" data-lab="${c.lab}" id="lab-${c.lab}"></div>` : '';
+    const lab = labsOf(c).map(k => `<div class="lab" data-lab="${k}" id="lab-${k}"></div>`).join('');
     return `<section class="ch" id="${c.id}" aria-labelledby="${c.id}-t">
       <div class="ch__head"><span class="ch__no">${c.no}</span><h2 id="${c.id}-t">${ml(c.t)}</h2>
         <div class="ch__tags">${c.tags.map(t => `<span class="tag" dir="ltr">${t}</span>`).join('')}</div></div>
@@ -657,7 +745,7 @@ function renderChapters() {
         <div class="box"><h3>${ml({ ar: 'القوانين', de: 'Formeln', en: 'Formulas' }, 'ml-i')}</h3><ul class="fx">${fx}</ul></div>
         <div class="box"><h3>${ml({ ar: 'أرقام الامتحان', de: 'Prüfungszahlen', en: 'Exam numbers' }, 'ml-i')}</h3><dl class="nums">${nums}</dl></div>
       </div>
-      ${lab}${xref}
+      ${lab}${practiceHTML(c)}${xref}
       <div class="vids"><span>${ml({ ar: 'فيديوهات مقترحة — بحث على YouTube:', de: 'Lernvideos – Suche auf YouTube:', en: 'Videos – search on YouTube:' }, 'ml-i')}</span>${vids}</div>
     </section>`;
   }).join('');
@@ -666,7 +754,7 @@ function renderChapters() {
     `<li><a href="#glossar"><span class="no">Aa</span><span>${ml({ ar: 'قاموس المصطلحات', de: 'Glossar', en: 'Glossary' })}</span></a></li>`;
   const labs = CH.filter(c => c.lab);
   $('#labChips').innerHTML = `<span class="chip"><b>12</b>${ml({ ar: 'فصلاً', de: 'Kapitel', en: 'chapters' }, 'ml-i')}</span>` +
-    labs.map(c => `<a class="chip" href="#lab-${c.lab}"><b>${c.no}</b>${ml(LABNAMES[c.lab], 'ml-i')}</a>`).join('');
+    labs.flatMap(c => labsOf(c).map(k => `<a class="chip" href="#lab-${k}"><b>${c.no}</b>${ml(LABNAMES[k], 'ml-i')}</a>`)).join('');
 }
 
 /* ---------- glossary ---------- */
@@ -688,6 +776,7 @@ function setLang(l) {
   h.dataset.lang = l; h.lang = l === 'all' ? 'ar' : l; h.dir = (l === 'de' || l === 'en') ? 'ltr' : 'rtl';
   document.querySelectorAll('[data-set-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setLang === l)));
   try { localStorage.setItem('werkstoff-lang', l); } catch (e) {}
+  document.dispatchEvent(new Event('langchange'));
 }
 
 /* =========================================================
@@ -793,8 +882,8 @@ function labCells(el) {
   segWire($('.seg', side), draw); draw(0);
 }
 
-/* ---------- 04 Tensile test ---------- */
-function labTensile(el) {
+/* ---------- 04 Tensile data and σ-ε model (used by utm3d.js) ---------- */
+const TS = (() => {
   const MAT = [
     { k: 'S235JR', E: 210000, type: 'luders', ReH: 290, ReL: 270, eL: 2.0, Rm: 430, Ag: 18, A: 28 },
     { k: 'C45+QT', E: 210000, type: 'cont', Rp: 490, Rm: 700, Ag: 7, A: 16 },
@@ -818,83 +907,8 @@ function labTensile(el) {
     if (e <= m.Ag) { const t = (e - e2) / (m.Ag - e2); return m.Rp + (m.Rm - m.Rp) * (1 - Math.pow(1 - t, 2.2)); }
     return neck(e);
   };
-  const stage = (m, e) => {
-    if (e >= m.A - 1e-9) return { ar: 'كسر', de: 'Bruch', en: 'fracture' };
-    if (m.type === 'brittle') return { ar: 'تشوه شبه مرن، كسر هش بلا انقباض', de: 'kaum plastisch, Sprödbruch ohne Einschnürung', en: 'barely plastic, brittle fracture without necking' };
-    const ey = (m.type === 'luders' ? m.ReH : 0.75 * m.Rp) / m.E * 100;
-    if (e <= ey) return { ar: 'مرن (قانون هوك)', de: 'elastisch (Hooke)', en: 'elastic (Hooke)' };
-    if (m.type === 'luders' && e <= m.eL) return { ar: 'خضوع لودرز', de: 'Lüdersdehnung', en: 'Lüders yielding' };
-    if (e <= m.Ag) return { ar: 'تصلّد انفعالي', de: 'Verfestigung', en: 'strain hardening' };
-    return { ar: 'انقباض موضعي', de: 'Einschnürung', en: 'necking' };
-  };
-  const { fig, side } = labShell(el, 'tensile',
-    { ar: 'اختر المادة ثم شغّل الاختبار أو حرّك المنزلق. قيم نموذجية للتعلّم.', de: 'Werkstoff wählen, Versuch starten oder Regler ziehen. Typische Lernwerte.', en: 'Pick a material, run the test or drag the slider. Typical values for learning.' },
-    segBtns(MAT.map(m => m.k), 'mono') +
-    `<div class="rng"><label for="tsE"><span>${ml({ ar: 'الانفعال ε', de: 'Dehnung ε', en: 'strain ε' }, 'ml-i')}</span><output id="tsEo"></output></label><input id="tsE" type="range" min="0" max="1000" value="0" /></div>
-     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" id="tsRun">${ml({ ar: 'ابدأ الاختبار', de: 'Versuch starten', en: 'Run test' }, 'ml-i')}</button></div>
-     <div class="result" id="tsStage" aria-live="polite"></div><div class="read" id="tsRead"></div>`);
-  const W = 560, H = 350, L = 58, R = 18, T = 18, B = 44;
-  let mi = 0, eCur = 0, raf = 0;
-  const range = $('#tsE', side);
-  const build = () => {
-    const m = MAT[mi], xmax = m.type === 'brittle' ? 0.6 : Math.ceil(m.A * 1.1 / 5) * 5, ymax = Math.ceil(m.Rm * 1.15 / 100) * 100;
-    const X = e => L + e / xmax * (W - L - R), Y = s => H - B - s / ymax * (H - T - B);
-    let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="σ-ε">`;
-    const xs = xmax <= 1 ? [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6] : Array.from({ length: xmax / 5 + 1 }, (_, i) => i * 5);
-    xs.forEach(v => { s += `<line x1="${X(v)}" x2="${X(v)}" y1="${T}" y2="${H - B}" stroke="rgb(255 255 255 / .07)"/><text x="${X(v)}" y="${H - B + 18}" text-anchor="middle" font-size="12" fill="rgb(255 255 255 / .55)" class="mono">${v}</text>`; });
-    for (let v = 0; v <= ymax; v += 100) s += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgb(255 255 255 / .07)"/><text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end" font-size="12" fill="rgb(255 255 255 / .55)" class="mono">${v}</text>`;
-    s += `<text x="${(W + L) / 2}" y="${H - 6}" text-anchor="middle" font-size="12" fill="rgb(255 255 255 / .7)" class="mono">ε [%]</text><text transform="translate(14 ${(H - B + T) / 2}) rotate(-90)" text-anchor="middle" font-size="12" fill="rgb(255 255 255 / .7)" class="mono">σ [MPa]</text>`;
-    const pts = []; const N = 400; for (let i = 0; i <= N; i++) { const e = m.A * i / N; pts.push(`${X(e).toFixed(1)},${Y(sigma(m, e)).toFixed(1)}`); }
-    s += `<polyline points="${pts.join(' ')}" fill="none" stroke="rgb(255 255 255 / .22)" stroke-width="2"/>`;
-    s += `<polyline id="tsDone" fill="none" stroke="#E2A13B" stroke-width="3" stroke-linejoin="round"/>`;
-    s += `<line x1="${L}" x2="${W - R}" y1="${Y(m.Rm)}" y2="${Y(m.Rm)}" stroke="rgb(226 161 59 / .45)" stroke-dasharray="4 4"/><text x="${W - R - 4}" y="${Y(m.Rm) - 6}" text-anchor="end" font-size="12" fill="#E2A13B" class="mono">Rm ${m.Rm}</text>`;
-    if (m.type !== 'brittle') s += `<line x1="${X(m.Ag)}" x2="${X(m.Ag)}" y1="${Y(m.Rm)}" y2="${H - B}" stroke="rgb(255 255 255 / .25)" stroke-dasharray="3 4"/><text x="${X(m.Ag)}" y="${H - B - 6}" text-anchor="middle" font-size="11" fill="rgb(255 255 255 / .6)" class="mono">Ag</text>`;
-    s += `<circle id="tsDot" r="7" fill="#fff" stroke="#E2A13B" stroke-width="3"/>`;
-    // specimen
-    s += `<g id="tsSpec" transform="translate(${W - R - 120} ${H - B - 110})"></g></svg>`;
-    fig.innerHTML = s;
-    build.X = X; build.Y = Y;
-    const rp = m.type === 'luders' ? `R<sub>eH</sub> ${m.ReH} · R<sub>eL</sub> ${m.ReL}` : m.type === 'cont' ? `R<sub>p0.2</sub> ${m.Rp}` : '—';
-    $('#tsRead', side).innerHTML =
-      `<div><span>${ml({ ar: 'حد الخضوع', de: 'Streckgrenze', en: 'yield' }, 'ml-i')}</span><b>${numL(rp)} MPa</b></div>` +
-      `<div><span>${ml({ ar: 'مقاومة الشد', de: 'Zugfestigkeit', en: 'tensile strength' }, 'ml-i')}</span><b>R<sub>m</sub> ${m.Rm} MPa</b></div>` +
-      `<div><span>A<sub>g</sub> · A</span><b>${numL(m.type === 'brittle' ? '— · ' + m.A : m.Ag + ' · ' + m.A)} %</b></div>` +
-      `<div><span>${ml({ ar: 'معامل المرونة', de: 'E-Modul', en: 'Young\'s modulus' }, 'ml-i')}</span><b>${m.E / 1000} GPa</b></div>` +
-      (m.type !== 'brittle' ? `<div><span>${ml({ ar: 'نسبة الخضوع', de: 'Streckgrenzenverhältnis', en: 'yield ratio' }, 'ml-i')}</span><b>${tri(l => fmt((m.ReL || m.Rp) / m.Rm, 2, l))}</b></div>` : '');
-    setE(0);
-  };
-  const spec = (m, e) => {
-    const g = $('#tsSpec', fig), A = m.A || 1;
-    const broken = e >= A - 1e-9, gl = 70 * (1 + Math.min(e / A, 1) * (m.type === 'brittle' ? .02 : .28));
-    const neck = m.type !== 'brittle' && e > m.Ag ? (e - m.Ag) / (A - m.Ag) : 0;
-    const w = 14, wn = w * (1 - .45 * neck), gap = broken ? 8 : 0;
-    const grip = (y) => `<rect x="-17" y="${y}" width="34" height="26" rx="3" fill="#DDE3E8" stroke="#0E1A2B"/>`;
-    const half = (dir) => { const y0 = dir * (gl / 2 + gap / 2), ym = dir * gap / 2;
-      return `<path d="M${-w / 2} ${y0} L${-w / 2} ${dir * (gl * .2 + gap / 2)} Q${-w / 2} ${ym} ${-wn / 2} ${ym} L${wn / 2} ${ym} Q${w / 2} ${ym} ${w / 2} ${dir * (gl * .2 + gap / 2)} L${w / 2} ${y0}Z" fill="#DDE3E8" stroke="#0E1A2B"/>`; };
-    g.innerHTML = `<g transform="translate(60 60)">${half(-1)}${half(1)}${grip(-gl / 2 - gap / 2 - 26)}${grip(gl / 2 + gap / 2)}
-      <path d="M0 ${-gl / 2 - 40} v-10 M0 ${gl / 2 + 40} v10" stroke="#E2A13B" stroke-width="2"/><text x="0" y="${-gl / 2 - 54}" font-size="11" fill="#E2A13B" text-anchor="middle" class="mono">F</text></g>`;
-  };
-  const setE = (e) => {
-    const m = MAT[mi]; eCur = Math.min(Math.max(e, 0), m.A);
-    const N = 160, pts = []; for (let i = 0; i <= N; i++) { const x = eCur * i / N; pts.push(`${build.X(x).toFixed(1)},${build.Y(sigma(m, x)).toFixed(1)}`); }
-    $('#tsDone', fig).setAttribute('points', pts.join(' '));
-    const sg = sigma(m, eCur); const dot = $('#tsDot', fig); dot.setAttribute('cx', build.X(eCur)); dot.setAttribute('cy', build.Y(sg));
-    range.value = Math.round(eCur / m.A * 1000);
-    $('#tsEo', side).innerHTML = tri(l => `ε ${fmt(eCur, eCur < 1 ? 3 : 1, l)} % · σ ${fmt(sg, 0, l)} MPa`);
-    $('#tsStage', side).innerHTML = `<strong>${ml(stage(m, eCur), 'ml-i')}</strong>`;
-    spec(m, eCur);
-  };
-  range.addEventListener('input', () => { cancelAnimationFrame(raf); setE(MAT[mi].A * range.value / 1000); });
-  $('#tsRun', side).addEventListener('click', () => {
-    cancelAnimationFrame(raf); const m = MAT[mi];
-    if (reduceMotion) { setE(m.A); return; }
-    const t0 = performance.now(), D = 4200;
-    const step = (t) => { const p = Math.min((t - t0) / D, 1); setE(m.A * p); if (p < 1) raf = requestAnimationFrame(step); };
-    raf = requestAnimationFrame(step);
-  });
-  segWire($('.seg', side), (i) => { cancelAnimationFrame(raf); mi = i; build(); });
-  build();
-}
+  return { MAT, sigma };
+})();
 
 /* ---------- 05 Vickers ---------- */
 function labVickers(el) {
@@ -1195,10 +1209,11 @@ function labAging(el) {
 
 /* ---------- boot ---------- */
 renderChapters();
+wireQuiz();
 renderGlossary();
 setLang(document.documentElement.dataset.lang || 'ar');
 document.querySelectorAll('[data-set-lang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.setLang)));
-const LABS = { ashby: labAshby, cells: labCells, tensile: labTensile, vickers: labVickers, diffusion: labDiffusion, fec: labFeC, designation: labDesignation, ztu: labZTU, aging: labAging };
+const LABS = { ashby: labAshby, atom: lab3dAtom, bond: labBond, cells: lab3dCells, defects: lab3dDefects, tensile: lab3dUTM, wohler: labWohler, phase: labPhase, graphite: lab3dGraphite, vickers: labVickers, diffusion: labDiffusion, fec: labFeC, designation: labDesignation, ztu: labZTU, aging: labAging };
 document.querySelectorAll('[data-lab]').forEach(el => { try { LABS[el.dataset.lab](el); } catch (e) { console.error(el.dataset.lab, e); throw e; } });
 
 // toc: mobile toggle + scroll spy
