@@ -6,6 +6,16 @@ adb install app/android/app/build/outputs/apk/release/app-release.apk
 adb shell svc wifi disable; adb shell svc data disable
 adb logcat -c
 adb shell am start -W -n $PKG/.MainActivity
+anr() { # print why Android called the app unresponsive
+  adb logcat -d | grep -E "ANR in|Reason:|Load:|% [0-9]+/" | head -20
+  adb root >/dev/null; sleep 2
+  adb shell 'cat $(ls -t /data/anr/anr_* | head -1)' | grep -A32 '^"main"' | head -40
+}
+trap 'c=$?; [ $c = 0 ] || anr; exit $c' EXIT
+sleep 25 # the app alone, before the screen reader below adds load
+adb shell dumpsys gfxinfo $PKG | grep -E "Total frames|Janky frames:|percentile" | head -6
+if adb logcat -d | grep -q "ANR in $PKG"; then echo "::error::unresponsive on its own"; exit 1; fi
+echo "no freeze in the first 25 s"
 see() { # wait until the text is on screen
   for _ in $(seq 20); do
     adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 && adb pull /sdcard/ui.xml ui.xml >/dev/null 2>&1 && grep -q "$1" ui.xml && return 0

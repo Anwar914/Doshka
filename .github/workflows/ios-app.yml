@@ -1,0 +1,39 @@
+name: iOS app
+# Builds the iPhone app (unsigned) and starts it on the simulator.
+# A real device or the App Store needs an Apple Developer account, see app/README.md.
+on:
+  push:
+    paths: ['app/**', '!app/android/**', '!app/scripts/smoke-android.sh', '.github/workflows/ios-app.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ios:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: git fetch --depth=1 origin gh-pages:refs/remotes/origin/gh-pages
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm ci && npm run build && npx cap sync ios
+        working-directory: app
+      - name: Build for the simulator
+        working-directory: app/ios/App
+        run: |
+          xcodebuild -version
+          xcodebuild -project App.xcodeproj -scheme App -configuration Release -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -60
+          exit ${PIPESTATUS[0]}
+      - name: Start it in the simulator
+        working-directory: app/ios/App
+        run: |
+          DEV=$(xcrun simctl list devices available -j | python3 -c "import json,sys; print(next(x['udid'] for v in json.load(sys.stdin)['devices'].values() for x in v if x['name'].startswith('iPhone')))")
+          xcrun simctl boot "$DEV" && xcrun simctl bootstatus "$DEV"
+          xcrun simctl install "$DEV" build/Build/Products/Release-iphonesimulator/App.app
+          xcrun simctl launch "$DEV" com.anwar914.muhandisplus
+          sleep 20
+          xcrun simctl io "$DEV" screenshot home.png
+          xcrun simctl spawn "$DEV" launchctl list | grep com.anwar914.muhandisplus
+      - uses: actions/upload-artifact@v4
+        with: { name: ios-simulator, path: "app/ios/App/home.png" }
