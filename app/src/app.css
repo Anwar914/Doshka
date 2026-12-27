@@ -23,3 +23,5 @@ body { padding-bottom: var(--app-tabs) !important; -webkit-touch-callout: none; 
 [data-app="miyar"] .shell aside.open { padding-top: calc(22px + var(--app-top)); padding-bottom: calc(22px + var(--app-tabs)); }
 [data-app="thermo"] body > header { padding-top: calc(8px + var(--app-top)) !important; }
 @media (max-width: 900px) { [data-app="werkstoff"] .toc { top: calc(60px + var(--app-top)); max-height: calc(100vh - 84px - var(--app-top) - var(--app-tabs)); } }
+/* The endless button shimmer keeps a phone's processor busy */
+.shimmer__spin, .shimmer__slide { animation: none !important; }
