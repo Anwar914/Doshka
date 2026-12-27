@@ -2,12 +2,16 @@
 # CI: install the release APK without internet, open every tab and check that its text is on screen.
 set -e
 PKG=com.anwar914.muhandisplus
+# The emulator draws without a GPU: let it settle, and keep system pop-ups (launcher etc.) off the screen.
+# A freeze of our own app still fails the test, see the check at the end.
+adb shell settings put global hide_error_dialogs 1
+sleep 45
 adb install app/android/app/build/outputs/apk/release/app-release.apk
 adb shell svc wifi disable; adb shell svc data disable
 adb logcat -c
 adb shell am start -W -n $PKG/.MainActivity
 anr() { # print why Android called the app unresponsive
-  adb logcat -d | grep -E "ANR in|Reason:|Load:|% [0-9]+/" | head -20
+  adb logcat -d | grep -E "ANR in|ActivityManager: (Reason|Load|  )" | head -20
   adb root >/dev/null; sleep 2
   adb shell 'cat $(ls -t /data/anr/anr_* | head -1)' | grep -A32 '^"main"' | head -40
 }
@@ -46,5 +50,5 @@ tab 'علم المواد'; see 'من الذرة إلى القطعة'; adb exec-o
 tab 'ثيرمو'; see 'الغاز المثالي'; adb exec-out screencap -p > shot-thermo.png
 tab 'مِعيار'; see 'المتوسط أم الوسيط'; adb exec-out screencap -p > shot-miyar.png
 adb shell input keyevent BACK; see 'كل دوراتك'
-if adb logcat -d | grep -E "FATAL EXCEPTION|Uncaught"; then echo "::error::crash or script error, see log"; exit 1; fi
+if adb logcat -d | grep -E "FATAL EXCEPTION|Uncaught|ANR in $PKG"; then echo "::error::crash or script error, see log"; exit 1; fi
 echo "::notice::Android: all four tabs and the back button work offline on the emulator"
