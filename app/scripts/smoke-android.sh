@@ -14,14 +14,22 @@ see() { # wait until the text is on screen
   adb exec-out screencap -p > "shot-fail.png"
   echo "::error::not on screen: $1 | $(grep -oE '(text|content-desc)="[^"]+"' ui.xml | head -12 | tr '\n' ' ')"; return 1
 }
-tab() { # tap a tab by its label (the last match is the tab bar)
-  read -r x y < <(python3 - "$1" <<'P'
+tab() { # tap a tab by its label (the lowest match on screen is the tab bar)
+  python3 - "$1" > tap.txt <<'P'
 import re, sys
-b = [n for n in re.findall(r'<node [^>]*>', open('ui.xml', encoding='utf8').read()) if re.search(r'(text|content-desc)="%s"' % re.escape(sys.argv[1]), n)][-1]
-x1, y1, x2, y2 = map(int, re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', b).groups()); print((x1 + x2) // 2, (y1 + y2) // 2)
+nodes = []
+for n in re.findall(r'<node [^>]*>', open('ui.xml', encoding='utf8').read()):
+    label = ' '.join(re.findall(r' (?:text|content-desc)="([^"]*)"', n)).strip()
+    box = list(map(int, re.findall(r'\d+', re.search(r'bounds="([^"]*)"', n)[1])))
+    if label: nodes.append((box, label))
+hits = [n for n in nodes if sys.argv[1] in n[1] and len(n[1]) < 30]
+if not hits:
+    print('::error::no tab', sys.argv[1], '| lowest on screen:', sorted(nodes, key=lambda n: -n[0][3])[:12], file=sys.stderr); sys.exit(1)
+(x1, y1, x2, y2), _ = max(hits, key=lambda n: n[0][1])
+print((x1 + x2) // 2, (y1 + y2) // 2)
 P
-)
-  adb shell input tap "$x" "$y"
+  echo "tab $1 at $(cat tap.txt)"
+  adb shell input tap $(cat tap.txt)
 }
 see 'كل دوراتك'; adb exec-out screencap -p > shot-home.png
 tab 'علم المواد'; see 'من الذرة إلى القطعة'; adb exec-out screencap -p > shot-werkstoff.png
