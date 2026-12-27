@@ -1,9 +1,10 @@
 {
   "name": "muhandis-plus-app",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "scripts": {
+    "platforms": "node scripts/platforms.mjs --update",
     "build": "node scripts/build-www.mjs",
     "sync": "npm run build && cap sync",
     "test": "node scripts/test-www.mjs",
@@ -11,6 +12,7 @@
     "android:aab": "npm run sync && cd android && ./gradlew bundleRelease"
   },
   "dependencies": {
+    "@capacitor-community/text-to-speech": "9.0.1",
     "@capacitor/android": "9.2.1",
     "@capacitor/app": "9.0.3",
     "@capacitor/browser": "9.0.3",
@@ -22,13 +24,22 @@
   },
   "devDependencies": {
     "@capacitor/cli": "9.2.1",
+    "@fontsource/barlow": "6.0.1",
+    "@fontsource/barlow-semi-condensed": "6.0.1",
     "@fontsource/cairo": "6.0.0",
     "@fontsource/ibm-plex-mono": "6.0.1",
+    "@fontsource/ibm-plex-sans": "6.0.1",
     "@fontsource/ibm-plex-sans-arabic": "6.0.0",
+    "@fontsource/ibm-plex-sans-condensed": "6.0.1",
+    "@fontsource/instrument-serif": "6.0.0",
+    "@fontsource/inter": "6.0.1",
     "@fontsource/jetbrains-mono": "6.0.1",
     "@fontsource/reem-kufi": "6.0.1",
     "esbuild": "0.28.2",
     "gsap": "3.12.5",
-    "three": "0.128.0"
+    "mathjax": "3.2.2",
+    "tailwindcss": "3.4.17",
+    "three": "0.128.0",
+    "three-r170": "npm:three@0.170.0"
   }
 }

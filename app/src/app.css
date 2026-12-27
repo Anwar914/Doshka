@@ -25,3 +25,16 @@ body { padding-bottom: var(--app-tabs) !important; -webkit-touch-callout: none; 
 @media (max-width: 900px) { [data-app="werkstoff"] .toc { top: calc(60px + var(--app-top)); max-height: calc(100vh - 84px - var(--app-top) - var(--app-tabs)); } }
 /* The endless button shimmer keeps a phone's processor busy */
 .shimmer__spin, .shimmer__slide { animation: none !important; }
+
+/* run.html: one bar on top, the platform fills the rest */
+[data-app="run"], [data-app="run"] body { height: 100%; margin: 0; }
+[data-app="run"] body { display: flex; flex-direction: column; padding: 0 0 var(--app-bot) !important; box-sizing: border-box; background: #0E1A2B; font-family: 'IBM Plex Sans Arabic', sans-serif; }
+.run__bar { flex: none; display: flex; align-items: center; gap: 6px; padding: var(--app-top) 6px 0; min-height: 48px; color: #fff; direction: rtl; }
+.run__bar h1 { flex: 1; margin: 0; font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.run__home { display: grid; place-items: center; width: 44px; height: 44px; color: #E2A13B; }
+.run__home svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.run__bar button { min-height: 34px; padding: 4px 13px; border: 0; border-radius: 99px; background: rgb(255 255 255 / .1); color: #fff; font: 500 13px 'IBM Plex Sans Arabic', sans-serif; }
+.run__bar button[aria-pressed="true"] { background: #E2A13B; color: #0E1A2B; }
+.run__bar :focus-visible { outline: 2px solid #E2A13B; outline-offset: -2px; }
+.run__frame { flex: 1; min-height: 0; width: 100%; border: 0; background: #fff; }
+.run__wait { position: fixed; inset: 50% 0 auto; margin: 0; text-align: center; color: #5B6675; }

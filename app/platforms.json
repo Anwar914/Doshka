@@ -1,0 +1,26 @@
+{
+  "marsa": {
+    "repo": "Anwar914/Marsa",
+    "commit": "35d8da47dffed97dc54af1cfc68598f7d5508bf3"
+  },
+  "mizan": {
+    "repo": "Anwar914/mizan-control-streamlit",
+    "commit": "56d997f3e5be0393fb0d57470fdf91fe42d5b20e"
+  },
+  "mastara": {
+    "repo": "Anwar914/mastara-engineering-drawing",
+    "commit": "011a8bf9c34a2b6412e30267f103c0ba67a80dd2"
+  },
+  "fluid": {
+    "repo": "Anwar914/fluid-mechanics-ar-en",
+    "commit": "c67074f520df8c1a91ae3b1f2c74d851088bd062"
+  },
+  "schraub": {
+    "repo": "Anwar914/schraubrad-app",
+    "commit": "edfb54c68bf575a0150cb3977cd2db79c87611b2"
+  },
+  "english": {
+    "repo": "Anwar914/engineering-english",
+    "commit": "8f9cad515ab8aabaf1d7881a549c0a3ee7326dfc"
+  }
+}
