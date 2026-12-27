@@ -1,0 +1,1229 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-lang="ar">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>علم المواد · Werkstoffkunde · Materials Science | مهندس+</title>
+  <meta name="description" content="علم المواد بالعربية والألمانية والإنجليزية: 12 فصلاً من اختيار المواد إلى مخطط الحديد والكربون والمعالجة الحرارية، مع مختبرات تفاعلية." />
+  <meta name="theme-color" content="#0E1A2B" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      var l = 'ar';
+      try { l = localStorage.getItem('werkstoff-lang') || 'ar'; } catch (e) {}
+      if (!/^(ar|de|en|all)$/.test(l)) l = 'ar';
+      var h = document.documentElement;
+      h.dataset.lang = l; h.lang = l === 'all' ? 'ar' : l; h.dir = (l === 'de' || l === 'en') ? 'ltr' : 'rtl';
+    })();
+  </script>
+  <style>
+    :root {
+      --paper: #EEF1F0; --ink: #0E1A2B; --accent: #E2A13B;
+      --ink-rgb: 14 26 43; --accent-rgb: 226 161 59;
+      --surface: #FFFFFF; --text-soft: rgb(var(--ink-rgb) / .66); --line: rgb(var(--ink-rgb) / .09); --line-2: rgb(var(--ink-rgb) / .16);
+      --blue: #3E7CB1; --red: #C2453A; --green: #2E7D5B;
+      --font-display: "Reem Kufi", "IBM Plex Sans Arabic", "Segoe UI", sans-serif;
+      --font-body: "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      --fs-xs: .8125rem; --fs-sm: .9375rem; --fs-base: 1.0625rem; --fs-md: 1.25rem; --fs-lg: 1.5625rem; --fs-xl: clamp(1.9rem, 4vw, 2.75rem);
+      --radius-sm: 12px; --radius: 22px;
+      --shadow-sm: 0 1px 2px rgb(var(--ink-rgb) / .04), 0 4px 12px rgb(var(--ink-rgb) / .05);
+      --shadow: 0 2px 4px rgb(var(--ink-rgb) / .03), 0 12px 32px rgb(var(--ink-rgb) / .08);
+      --ease-out: cubic-bezier(.22, 1, .36, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 400 var(--fs-base)/1.8 var(--font-body); -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+    a { color: inherit; }
+    button, input, select { font: inherit; color: inherit; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .skip { position: absolute; top: -100px; inset-inline-start: 12px; z-index: 30; background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 10px; }
+    .skip:focus { top: 12px; }
+    sub, sup { font-size: .72em; line-height: 0; }
+
+    /* ---------- Languages ---------- */
+    html[data-lang="ar"] [data-l="de"], html[data-lang="ar"] [data-l="en"],
+    html[data-lang="de"] [data-l="ar"], html[data-lang="de"] [data-l="en"],
+    html[data-lang="en"] [data-l="ar"], html[data-lang="en"] [data-l="de"] { display: none !important; }
+    html[data-lang="all"] .ml > [data-l="de"], html[data-lang="all"] .ml > [data-l="en"] { display: block; font: 500 .62em/1.5 var(--font-body); color: var(--text-soft); letter-spacing: 0; }
+    html[data-lang="all"] .ml-i > [data-l="de"], html[data-lang="all"] .ml-i > [data-l="en"],
+    html[data-lang="all"] .lab [data-l="en"] { display: none !important; }
+    html[data-lang="all"] .lab .ml > [data-l="de"] { display: block; }
+    html[data-lang="all"] :is(b, code, dt, output, button, bdi, legend, td, small, strong) > [data-l]:not([data-l="ar"]) { display: none !important; }
+    html[data-lang="all"] .lab :not(.ml) > [data-l="de"] { display: none !important; }
+    html[data-lang="all"] .prac .ml > [data-l] { font-size: .88em; } html[data-lang="all"] .prac .ml > [data-l="ar"] { font-size: 1em; }
+    .utm__bar bdi { white-space: nowrap; }
+    [data-l="de"], [data-l="en"] { unicode-bidi: isolate; }
+    html[data-lang="all"] svg tspan[data-l="de"], html[data-lang="all"] svg tspan[data-l="en"] { display: none; }
+
+    /* ---------- Header ---------- */
+    .top { position: sticky; top: 0; z-index: 20; background: rgb(238 241 240 / .86); backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px); border-bottom: 1px solid var(--line); }
+    .top__in { max-width: 1320px; margin: auto; padding: 12px clamp(16px, 4vw, 40px); display: flex; align-items: center; gap: 16px; }
+    .back { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font: 700 1.25rem/1 var(--font-display); white-space: nowrap; }
+    .back__plus { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 7px; background: var(--accent); color: var(--ink); font: 700 16px/1 var(--font-body); }
+    .back__arrow { font: 500 var(--fs-sm)/1 var(--font-body); color: var(--text-soft); }
+    html[dir="rtl"] .back__arrow::before { content: "→"; } html[dir="ltr"] .back__arrow::before { content: "←"; }
+    .top__title { font-weight: 600; font-size: var(--fs-sm); color: var(--text-soft); border-inline-start: 1px solid var(--line-2); padding-inline-start: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .langs { margin-inline-start: auto; display: flex; gap: 2px; padding: 3px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; box-shadow: var(--shadow-sm); }
+    .langs button { border: 0; background: none; cursor: pointer; padding: 6px 12px; border-radius: 999px; font-size: var(--fs-xs); font-weight: 600; color: var(--text-soft); white-space: nowrap; }
+    .langs button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+    .toc-btn { display: none; border: 1px solid var(--line-2); background: var(--surface); border-radius: 999px; padding: 6px 12px; font-size: var(--fs-xs); font-weight: 600; cursor: pointer; }
+    .langs .ls { display: none; }
+    @media (max-width: 720px) { .top__title { display: none; } .langs button { padding: 6px 9px; } }
+    @media (max-width: 560px) { .langs .lf { display: none; } .langs .ls { display: inline; } .top__in { gap: 10px; } .back__arrow { display: none; } }
+
+    /* ---------- Layout ---------- */
+    .shell { max-width: 1320px; margin: auto; padding: 0 clamp(16px, 4vw, 40px); display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); }
+    .toc { position: sticky; top: 72px; align-self: start; max-height: calc(100vh - 80px); overflow: auto; padding: 28px 0 24px; }
+    .toc h2 { font: 600 var(--fs-xs)/1.4 var(--font-body); color: var(--text-soft); margin: 0 10px 10px; }
+    .toc ol { list-style: none; padding: 0; display: grid; gap: 2px; }
+    .toc a { display: grid; grid-template-columns: 26px 1fr; gap: 6px; align-items: baseline; padding: 6px 10px; border-radius: 10px; text-decoration: none; font-size: var(--fs-sm); line-height: 1.5; color: var(--text-soft); }
+    .toc a:hover { background: var(--surface); color: var(--ink); }
+    .toc a[aria-current="true"] { background: var(--surface); color: var(--ink); font-weight: 600; box-shadow: var(--shadow-sm); }
+    .toc a .no { font: 500 12px/1.6 var(--font-mono); color: var(--accent); }
+    .toc a .lab-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-inline-start: 6px; vertical-align: middle; }
+    html[data-lang="all"] .toc .ml > [data-l="en"] { display: none; }
+    main { min-width: 0; padding: 28px 0 64px; }
+    @media (max-width: 960px) {
+      .shell { display: block; }
+      .toc { display: none; position: fixed; inset: 60px 12px auto 12px; z-index: 25; max-height: calc(100vh - 80px); background: var(--paper); border: 1px solid var(--line-2); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px 8px; }
+      .toc.open { display: block; }
+      .toc-btn { display: inline-block; }
+    }
+
+    /* ---------- Hero ---------- */
+    .hero { padding: clamp(24px, 5vw, 56px) 0 clamp(28px, 4vw, 44px); display: grid; gap: 28px; align-items: center; }
+    @media (min-width: 1100px) { .hero { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } }
+    .eyebrow { font-size: var(--fs-xs); font-weight: 600; color: var(--text-soft); letter-spacing: .02em; }
+    .hero h1 { font: 700 clamp(2.4rem, 6vw, 4rem)/1.15 var(--font-display); margin: 8px 0 14px; letter-spacing: -.01em; }
+    html[data-lang="de"] .hero h1, html[data-lang="en"] .hero h1 { font-family: var(--font-body); font-weight: 600; letter-spacing: -.03em; }
+    .hero__lead { font-size: var(--fs-md); color: var(--text-soft); max-width: 40ch; line-height: 1.75; }
+    .hero__facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+    .chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-size: var(--fs-xs); font-weight: 600; box-shadow: var(--shadow-sm); text-decoration: none; }
+    a.chip:hover { border-color: var(--accent); }
+    .chip b { font-family: var(--font-mono); color: var(--accent); }
+    .chain { background: var(--ink); color: #fff; border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); }
+    .chain svg { width: 100%; height: auto; display: block; }
+
+    /* ---------- Chapters ---------- */
+    .ch { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow-sm); padding: clamp(20px, 3.4vw, 40px); margin-bottom: 22px; border: 1px solid var(--line); }
+    .ch__head { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; align-items: start; margin-bottom: 18px; }
+    .ch__no { font: 600 clamp(2rem, 4vw, 2.6rem)/1 var(--font-mono); color: var(--accent); padding-top: 4px; }
+    .ch__head h2 { font: 700 var(--fs-xl)/1.25 var(--font-display); }
+    html[data-lang="de"] .ch__head h2, html[data-lang="en"] .ch__head h2 { font-family: var(--font-body); font-weight: 600; letter-spacing: -.02em; }
+    .ch__tags { grid-column: 2; display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 999px; background: rgb(var(--accent-rgb) / .14); color: #8A5A10; }
+    .tri { display: grid; gap: 14px; }
+    .tri p { color: rgb(var(--ink-rgb) / .86); }
+    .tri p + p { margin-top: 10px; }
+    .tri > [lang="de"], .tri > [lang="en"] { line-height: 1.7; }
+    html[data-lang="all"] .tri > div { position: relative; padding: 14px 16px 14px; border-radius: var(--radius-sm); background: #F7F8F8; border: 1px solid var(--line); }
+    html[data-lang="all"] .tri > div::before { content: attr(data-badge); display: inline-block; font: 600 11px/1 var(--font-mono); background: var(--ink); color: #fff; border-radius: 6px; padding: 4px 6px; margin-bottom: 8px; }
+    @media (min-width: 1240px) { html[data-lang="all"] .tri { grid-template-columns: repeat(3, minmax(0, 1fr)); } html[data-lang="all"] .tri p { font-size: var(--fs-sm); } }
+    .grid2 { display: grid; gap: 16px; margin-top: 22px; }
+    @media (min-width: 880px) { .grid2 { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); } }
+    .box { border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 16px 18px; background: #FAFBFB; }
+    .box h3 { font: 600 var(--fs-sm)/1.4 var(--font-body); color: var(--text-soft); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+    .box h3::before { content: ""; width: 14px; height: 2px; background: var(--accent); }
+    .fx { list-style: none; padding: 0; display: grid; gap: 10px; }
+    .fx li { display: grid; gap: 2px; }
+    .fx code { font: 500 15px/1.6 var(--font-mono); direction: ltr; unicode-bidi: isolate; text-align: start; display: block; color: var(--ink); overflow-wrap: anywhere; }
+    html[dir="rtl"] .fx code { text-align: right; }
+    .fx .cap { font-size: var(--fs-xs); color: var(--text-soft); line-height: 1.5; }
+    .nums { display: grid; gap: 8px; }
+    .nums div { display: grid; gap: 1px; padding-bottom: 8px; border-bottom: 1px dashed var(--line-2); }
+    .nums div:last-child { border-bottom: 0; padding-bottom: 0; }
+    .nums dt { font: 600 15px/1.5 var(--font-mono); direction: ltr; unicode-bidi: isolate; }
+    html[dir="rtl"] .nums dt { text-align: right; }
+    .nums dd { font-size: var(--fs-xs); color: var(--text-soft); line-height: 1.5; }
+    .vids { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .vids > span { font-size: var(--fs-xs); color: var(--text-soft); font-weight: 600; margin-inline-end: 4px; }
+    .vids a { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 10px; border-radius: 999px; border: 1px solid var(--line-2); text-decoration: none; font-size: var(--fs-xs); font-weight: 600; background: var(--surface); }
+    .vids a:hover { border-color: var(--red); }
+    .vids a svg { width: 16px; height: 16px; flex: none; }
+    .xref { margin-top: 14px; font-size: var(--fs-sm); }
+    .xref a { color: #8A5A10; font-weight: 600; }
+
+    /* ---------- Labs ---------- */
+    .lab { margin-top: 22px; border-radius: var(--radius); background: var(--ink); color: #fff; overflow: hidden; display: grid; }
+    @media (min-width: 980px) { .lab { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); } }
+    .lab__fig { padding: 18px 18px 10px; min-width: 0; }
+    .lab__fig svg { width: 100%; height: auto; display: block; direction: ltr; touch-action: none; }
+    .lab__side { padding: 18px 20px 20px; border-top: 1px solid rgb(255 255 255 / .1); display: grid; gap: 14px; align-content: start; min-width: 0; }
+    @media (min-width: 980px) { .lab__side { border-top: 0; border-inline-start: 1px solid rgb(255 255 255 / .1); } }
+    .lab__kicker { font: 600 12px/1.4 var(--font-mono); color: var(--accent); letter-spacing: .04em; }
+    .lab__title { font: 600 var(--fs-md)/1.4 var(--font-body); margin-top: 2px; }
+    .lab__hint { font-size: var(--fs-xs); color: rgb(255 255 255 / .62); line-height: 1.6; }
+    .seg { display: flex; flex-wrap: wrap; gap: 6px; }
+    .seg button { border: 1px solid rgb(255 255 255 / .18); background: rgb(255 255 255 / .04); color: #fff; padding: 6px 11px; border-radius: 999px; cursor: pointer; font-size: var(--fs-xs); font-weight: 600; font-family: var(--font-body); }
+    .seg button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--ink); }
+    .seg button.mono { font-family: var(--font-mono); }
+    .rng { display: grid; gap: 2px; }
+    .rng label { display: flex; justify-content: space-between; gap: 8px; font-size: var(--fs-xs); color: rgb(255 255 255 / .75); }
+    .rng output { font: 600 13px/1.4 var(--font-mono); color: #fff; direction: ltr; unicode-bidi: isolate; }
+    .rng input[type=range] { width: 100%; accent-color: var(--accent); direction: ltr; height: 28px; margin: 0; }
+    .read { display: grid; gap: 8px; }
+    .read div { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding-bottom: 7px; border-bottom: 1px solid rgb(255 255 255 / .1); font-size: var(--fs-xs); color: rgb(255 255 255 / .7); }
+    .read b { font: 600 16px/1.3 var(--font-mono); color: #fff; direction: ltr; unicode-bidi: isolate; white-space: nowrap; }
+    .result { background: rgb(255 255 255 / .06); border-radius: 14px; padding: 12px 14px; font-size: var(--fs-sm); line-height: 1.65; }
+    .result strong { color: var(--accent); font-weight: 600; }
+    .bars { display: grid; gap: 6px; }
+    .bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; font-size: var(--fs-xs); }
+    .bar i { grid-column: 1 / -1; height: 7px; border-radius: 4px; background: rgb(255 255 255 / .1); overflow: hidden; display: block; }
+    .bar i span { display: block; height: 100%; background: var(--accent); border-radius: 4px; transition: width .35s var(--ease-out); }
+    .bar b { font: 600 13px/1.3 var(--font-mono); direction: ltr; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 999px; padding: 9px 18px; font-weight: 600; font-size: var(--fs-sm); cursor: pointer; background: var(--accent); color: var(--ink); }
+    .btn--ghost { background: transparent; color: #fff; border: 1px solid rgb(255 255 255 / .25); }
+    .field { display: flex; gap: 8px; }
+    .field input { flex: 1; min-width: 0; border-radius: 12px; border: 1px solid rgb(255 255 255 / .2); background: rgb(255 255 255 / .06); color: #fff; padding: 9px 12px; font: 600 16px/1.3 var(--font-mono); direction: ltr; text-align: left; }
+    .num-in { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .num-in label { display: grid; gap: 4px; font-size: var(--fs-xs); color: rgb(255 255 255 / .75); }
+    .num-in input, .num-in select { border-radius: 10px; border: 1px solid rgb(255 255 255 / .2); background: rgb(255 255 255 / .06); color: #fff; padding: 8px 10px; font: 600 15px/1.3 var(--font-mono); direction: ltr; width: 100%; }
+    .num-in select option { color: var(--ink); }
+    .dec { display: flex; flex-wrap: wrap; gap: 8px; }
+    .dec > span { display: grid; gap: 0; padding: 8px 12px; border-radius: 12px; background: rgb(255 255 255 / .07); border: 1px solid rgb(255 255 255 / .1); min-width: 74px; }
+    .dec > span > b { font: 600 18px/1.2 var(--font-mono); color: var(--accent); direction: ltr; }
+    .dec > span > small { font-size: 12px; color: rgb(255 255 255 / .7); line-height: 1.4; }
+    svg text { font-family: var(--font-body); }
+    svg .mono { font-family: var(--font-mono); }
+
+    .lab--wide { display: block; }
+    .stage { position: relative; aspect-ratio: 4 / 3.3; border-radius: 16px; overflow: hidden; background: radial-gradient(90% 80% at 50% 35%, #24405C 0, #13253A 55%, #0B1724 100%); }
+    .stage--utm { aspect-ratio: 16 / 12; }
+    @media (min-width: 980px) { .lab__fig:has(> .stage) { padding-bottom: 18px; } .lab__fig > .stage { height: 100%; aspect-ratio: auto; min-height: 400px; } .lab__fig:has(> svg) { align-self: center; } }
+    .eq { display: block; font: 500 13px/1.6 var(--font-mono); margin-top: 4px; }
+    .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; display: block; }
+    .stage canvas:active { cursor: grabbing; }
+    .stage canvas:focus-visible { outline-offset: -4px; }
+    .stage__load { position: absolute; inset: auto 0 14px; text-align: center; font-size: var(--fs-xs); color: rgb(255 255 255 / .7); }
+    .stage--on .stage__load, .stage--off canvas { display: none; }
+    .stage__tags { position: absolute; inset: 0; pointer-events: none; overflow: hidden; direction: ltr; }
+    .tag3d { position: absolute; top: 0; left: 0; white-space: nowrap; font: 600 12px/1.3 var(--font-body); color: #fff; background: rgb(8 20 32 / .78); border: 1px solid rgb(255 255 255 / .22); border-radius: 8px; padding: 3px 8px; }
+    .tag3d--mono { font-family: var(--font-mono); }
+    .stage__zoom { position: absolute; inset-block-end: 10px; inset-inline-end: 10px; display: flex; gap: 4px; }
+    .stage__zoom button { width: 34px; height: 34px; border-radius: 10px; border: 1px solid rgb(255 255 255 / .2); background: rgb(8 20 32 / .65); color: #fff; font: 600 17px/1 var(--font-mono); cursor: pointer; }
+    .stage--off .stage__zoom { display: none; }
+    .chks { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+    .chk { display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-xs); color: rgb(255 255 255 / .85); cursor: pointer; min-height: 28px; }
+    .chk input { width: 17px; height: 17px; accent-color: var(--accent); }
+    .read b .txt, .read .txt { font-family: var(--font-body); white-space: normal; font-size: var(--fs-xs); }
+    .lab [hidden] { display: none !important; }
+    .utm__head, .utm__ctl, .utm__prot { padding: 16px 20px; }
+    .utm__head { display: grid; gap: 6px; } .utm__head .lab__hint { max-width: 90ch; }
+    .utm__main { display: grid; gap: 14px; padding: 0 20px; }
+    .utm__left, .utm__right { min-width: 0; }
+    @media (min-width: 1100px) { .utm__main { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); } }
+    .utm__bar { margin-top: 10px; }
+    .mon { background: #0B1118; border: 10px solid #1D242C; border-radius: 14px; box-shadow: 0 0 0 1px rgb(255 255 255 / .12), 0 18px 40px rgb(0 0 0 / .35); overflow: hidden; }
+    .mon__bar { display: flex; align-items: center; gap: 8px; padding: 7px 12px; background: #0F2233; font-size: var(--fs-xs); } .mon__id { margin-inline-start: auto; font: 500 12px/1 var(--font-mono); color: rgb(255 255 255 / .55); }
+    .mon__led { width: 10px; height: 10px; border-radius: 50%; background: #7C8894; } .mon__led[data-s="ready"] { background: #6FC3F7; } .mon__led[data-s="run"] { background: #8FD694; box-shadow: 0 0 10px #8FD694; } .mon__led[data-s="pause"] { background: var(--accent); } .mon__led[data-s="done"] { background: #F08A7A; }
+    .mon canvas { display: block; width: 100%; height: clamp(230px, 26vw, 300px); }
+    .mon__nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: rgb(255 255 255 / .1); direction: ltr; border-top: 1px solid rgb(255 255 255 / .1); }
+    .mon__nums div { background: #0A1622; padding: 7px 10px; display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 0 4px; }
+    .mon__nums small { grid-column: 1 / -1; font: 500 11px/1.4 var(--font-mono); color: #8FA9BF; } .mon__nums b { font: 600 18px/1.25 var(--font-mono); color: var(--accent); } .mon__nums i { font: 500 11px/1 var(--font-mono); color: #8FA9BF; }
+    .utm__ctl { display: grid; gap: 14px 22px; } @media (min-width: 760px) { .utm__ctl { grid-template-columns: 1fr 1.6fr; } }
+    .utm__ctl h4, .utm__ph h4 { margin: 0 0 6px; font: 600 var(--fs-xs)/1.4 var(--font-body); color: rgb(255 255 255 / .65); }
+    .utm__run { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .utm__run .btn { min-height: 42px; }
+    .btn--stop { background: #C93A2E; color: #fff; } .btn:disabled { opacity: .5; cursor: default; }
+    .utm__full { grid-column: 1 / -1; display: grid; gap: 8px; }
+    .utm__bar.result p { margin-top: 10px; }
+    .utm__prot { border-top: 1px solid rgb(255 255 255 / .1); } .utm__ph { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; } .utm__ph h4 { margin: 0; margin-inline-end: auto; } .utm__ph .btn { padding: 5px 14px; font-size: var(--fs-xs); }
+    .utm__scroll { overflow-x: auto; } .utm__prot table { width: 100%; border-collapse: collapse; font-size: var(--fs-xs); white-space: nowrap; } .utm__prot th { text-align: start; font-weight: 600; color: rgb(255 255 255 / .6); padding: 6px 10px; } .utm__prot td { padding: 7px 10px; border-top: 1px solid rgb(255 255 255 / .1); font-family: var(--font-mono); } .utm__prot td[colspan] { font-family: var(--font-body); white-space: normal; color: rgb(255 255 255 / .7); } .utm__prot td i { display: inline-block; width: 14px; height: 4px; border-radius: 2px; margin-inline-end: 8px; vertical-align: middle; }
+    .prac { display: grid; gap: 16px; margin-top: 18px; } @media (min-width: 1100px) { .prac { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: start; } }
+    .ex p { font-size: var(--fs-sm); } .ex summary { cursor: pointer; font-weight: 600; font-size: var(--fs-sm); color: #8A5A10; margin-top: 10px; min-height: 32px; } .ex__s { display: grid; gap: 6px; margin: 8px 0; } .ex__s code { font: 500 14px/1.6 var(--font-mono); direction: ltr; unicode-bidi: isolate; text-align: left; background: rgb(var(--ink-rgb) / .05); border-radius: 8px; padding: 6px 10px; overflow-wrap: anywhere; } .ex__a { color: var(--text-soft); }
+    .quiz fieldset { border: 0; padding: 0; margin: 0 0 14px; min-width: 0; } .quiz legend { font-weight: 600; font-size: var(--fs-sm); padding: 0; margin-bottom: 6px; } .quiz__sc { margin-inline-start: auto; font: 600 14px/1 var(--font-mono); color: var(--ink); }
+    .quiz__o { display: flex; flex-wrap: wrap; gap: 6px; } .quiz__o button { border: 1px solid var(--line-2); background: var(--surface); border-radius: 12px; padding: 7px 13px; font-size: var(--fs-xs); font-weight: 600; cursor: pointer; text-align: start; min-height: 38px; } .quiz__o button:hover { border-color: var(--accent); } .quiz__o .ok { background: #E3F1EA; border-color: var(--green); color: #1C5A3F; } .quiz__o .no { background: #F9E6E3; border-color: var(--red); color: #8E2B22; } .quiz__o [aria-disabled] { cursor: default; } .quiz__w { font-size: var(--fs-xs); color: var(--text-soft); min-height: 0; margin-top: 6px; }
+
+    /* ---------- Glossary ---------- */
+    .gloss__tools { display: flex; gap: 10px; align-items: center; margin-bottom: 14px; flex-wrap: wrap; }
+    .gloss__tools input { flex: 1; min-width: 200px; border: 1px solid var(--line-2); border-radius: 999px; padding: 10px 16px; background: var(--surface); }
+    .gloss__tools output { font: 600 var(--fs-xs)/1 var(--font-mono); color: var(--text-soft); }
+    .gtab { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+    .gtab th { text-align: start; font-size: var(--fs-xs); color: var(--text-soft); font-weight: 600; padding: 8px 10px; border-bottom: 1px solid var(--line-2); }
+    .gtab td { padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .gtab td[lang] { direction: ltr; unicode-bidi: isolate; }
+    html[dir="rtl"] .gtab td[lang] { text-align: right; }
+    .gtab td:first-child { font-weight: 600; }
+    @media (max-width: 640px) {
+      .gtab thead { display: none; }
+      .gtab tr { display: grid; grid-template-columns: 1fr 1fr; padding: 8px 0; border-bottom: 1px solid var(--line); }
+      .gtab td { border: 0; padding: 2px 6px; }
+      .gtab td:first-child { grid-column: 1 / -1; }
+    }
+    .foot { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line-2); font-size: var(--fs-xs); color: var(--text-soft); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+    .foot a { font-weight: 600; color: var(--ink); }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main"><span data-l="ar">انتقل إلى المحتوى</span><span data-l="de">Zum Inhalt</span><span data-l="en">Skip to content</span></a>
+  <header class="top">
+    <div class="top__in">
+      <a class="back" href="../" aria-label="مهندس+">
+        <span class="back__arrow" aria-hidden="true"></span>مهندس<span class="back__plus" aria-hidden="true">+</span>
+      </a>
+      <span class="top__title ml-i"><span data-l="ar">علم المواد</span><span data-l="de" lang="de">Werkstoffkunde</span><span data-l="en" lang="en">Materials Science</span></span>
+      <button class="toc-btn" type="button" aria-controls="toc" aria-expanded="false"><span class="ml-i"><span data-l="ar">الفصول</span><span data-l="de" lang="de">Kapitel</span><span data-l="en" lang="en">Chapters</span></span></button>
+      <div class="langs" role="group" aria-label="Sprache · Language · اللغة">
+        <button type="button" data-set-lang="ar" lang="ar" aria-label="العربية"><span class="lf">العربية</span><span class="ls">ع</span></button>
+        <button type="button" data-set-lang="de" lang="de" aria-label="Deutsch"><span class="lf">Deutsch</span><span class="ls">DE</span></button>
+        <button type="button" data-set-lang="en" lang="en" aria-label="English"><span class="lf">English</span><span class="ls">EN</span></button>
+        <button type="button" data-set-lang="all" aria-label="AR · DE · EN"><span class="lf">AR·DE·EN</span><span class="ls">×3</span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="shell">
+    <nav class="toc" id="toc" aria-label="Kapitel">
+      <h2 class="ml-i"><span data-l="ar">الفصول الاثنا عشر</span><span data-l="de" lang="de">12 Kapitel</span><span data-l="en" lang="en">12 chapters</span></h2>
+      <ol id="tocList"></ol>
+    </nav>
+
+    <main id="main" tabindex="-1">
+      <section class="hero" aria-labelledby="hero-title">
+        <div>
+          <p class="eyebrow ml-i"><span data-l="ar">مهندس+ · منصة الفصول الثلاثية اللغة</span><span data-l="de" lang="de">مهندس+ · dreisprachige Lernplattform</span><span data-l="en" lang="en">مهندس+ · trilingual course</span></p>
+          <h1 id="hero-title" class="ml"><span data-l="ar">علم المواد</span><span data-l="de" lang="de">Werkstoffkunde</span><span data-l="en" lang="en">Materials Science</span></h1>
+          <p class="hero__lead">
+            <span data-l="ar">من الذرة إلى القطعة: لماذا يتصلّب الفولاذ عند الإخماد، ولماذا يكون حديد الزهر الكروي مطيلياً، وكيف تقرأ رمزاً مثل 42CrMo4. اثنا عشر فصلاً مع المصطلح الألماني والإنجليزي، ومختبرات تحسب أمامك.</span>
+            <span data-l="de" lang="de" dir="ltr">Vom Atom zum Bauteil: warum Stahl beim Abschrecken hart wird, warum Gusseisen mit Kugelgraphit duktil ist und wie man 42CrMo4 liest. Zwölf Kapitel und Labore, die vor deinen Augen rechnen.</span>
+            <span data-l="en" lang="en" dir="ltr">From atom to component: why steel hardens when quenched, why nodular cast iron is ductile, and how to read a name like 42CrMo4. Twelve chapters and labs that calculate in front of you.</span>
+          </p>
+          <div class="hero__facts" id="labChips"></div>
+        </div>
+        <figure class="chain" aria-hidden="true">
+          <svg viewBox="0 0 520 250">
+            <g font-size="13" fill="#fff" text-anchor="middle">
+              <g transform="translate(70 70)"><circle r="44" fill="none" stroke="#E2A13B" stroke-width="1.5"/>
+                <g fill="#E2A13B"><circle cx="-16" cy="-16" r="6"/><circle cx="16" cy="-16" r="6"/><circle cx="-16" cy="16" r="6"/><circle cx="16" cy="16" r="6"/></g><circle r="6" fill="#fff"/></g>
+              <g transform="translate(200 70)"><circle r="44" fill="none" stroke="rgb(255 255 255 / .35)"/>
+                <path d="M-30 -10 L-6 -28 L22 -16 L28 12 L4 30 L-24 20Z M-6 -28 L0 -2 L22 -16 M0 -2 L28 12 M0 -2 L-24 20 M0 -2 L4 30" fill="none" stroke="#fff" stroke-width="1.3"/></g>
+              <g transform="translate(330 70)"><circle r="44" fill="none" stroke="rgb(255 255 255 / .35)"/>
+                <path d="M-28 22 L-26 -4 Q-24 -20 -10 -22 L22 -24" fill="none" stroke="#E2A13B" stroke-width="2"/><path d="M-30 26 H28 M-30 26 V-28" stroke="rgb(255 255 255 / .5)" fill="none"/></g>
+              <g transform="translate(460 70)"><circle r="44" fill="none" stroke="rgb(255 255 255 / .35)"/>
+                <g fill="none" stroke="#fff" stroke-width="1.3"><circle r="22"/><circle r="8"/>
+                <path d="M0 -22 V-30 M19 -11 L26 -15 M19 11 L26 15 M0 22 V30 M-19 11 L-26 15 M-19 -11 L-26 -15"/></g></g>
+              <g fill="rgb(255 255 255 / .45)" font-size="20"><text x="135" y="76">→</text><text x="265" y="76">→</text><text x="395" y="76">→</text></g>
+              <g font-size="14" font-weight="600">
+                <text x="70" y="148">Struktur</text><text x="200" y="148">Gefüge</text><text x="330" y="148">Eigenschaften</text><text x="460" y="148">Bauteil</text></g>
+              <g font-size="12" fill="rgb(255 255 255 / .6)" class="mono">
+                <text x="70" y="168">krz · kfz · hdp</text><text x="200" y="168">α · γ · Fe₃C</text><text x="330" y="168">E · Rₘ · A</text><text x="460" y="168">Zahnrad</text></g>
+              <g font-size="13" fill="rgb(255 255 255 / .8)">
+                <text x="70" y="198">البنية</text><text x="200" y="198">البنية المجهرية</text><text x="330" y="198">الخواص</text><text x="460" y="198">القطعة</text></g>
+              <path d="M30 222 H490" stroke="rgb(255 255 255 / .15)"/>
+              <text x="260" y="242" font-size="12" fill="rgb(255 255 255 / .55)" class="mono">Struktur → Eigenschaften → Verarbeitung → Bauteilverhalten</text>
+            </g>
+          </svg>
+        </figure>
+      </section>
+
+      <div id="chapters"></div>
+
+      <section class="ch" id="glossar" aria-labelledby="gl-title">
+        <div class="ch__head"><span class="ch__no">Aa</span>
+          <h2 id="gl-title" class="ml"><span data-l="ar">قاموس المصطلحات</span><span data-l="de" lang="de">Glossar</span><span data-l="en" lang="en">Glossary</span></h2></div>
+        <div class="gloss__tools">
+          <label class="sr" for="gq">Suche</label>
+          <input id="gq" type="search" placeholder="ابحث · Suche · Search: Perlit, martensite, التقسية…" autocomplete="off" />
+          <output id="gcount" aria-live="polite"></output>
+        </div>
+        <table class="gtab">
+          <thead><tr><th>العربية</th><th>Deutsch</th><th>English</th></tr></thead>
+          <tbody id="gbody"></tbody>
+        </table>
+      </section>
+
+      <footer class="foot">
+        <span class="ml-i"><span data-l="ar">علم المواد · جزء من</span><span data-l="de" lang="de">Werkstoffkunde · Teil von</span><span data-l="en" lang="en">Materials Science · part of</span> <a href="../">مهندس+</a></span>
+        <span class="ml-i"><span data-l="ar">القيم في المختبرات قيم نموذجية للتعلّم، وليست بديلاً عن المواصفة القياسية.</span><span data-l="de" lang="de">Laborwerte sind typische Lernwerte, kein Ersatz für die Norm.</span><span data-l="en" lang="en">Lab values are typical values for learning, not a substitute for the standard.</span></span>
+      </footer>
+    </main>
+  </div>
+
+<script src="practice.js"></script>
+<script src="labs2d.js"></script>
+<script src="labs3d.js"></script>
+<script src="utm3d.js"></script>
+<script>
+/* =========================================================
+   Content: 12 chapters, DE / EN / AR
+   Formulas and key numbers are written with "." as decimal
+   point; the German copy is rendered with ",".
+   ========================================================= */
+const CH = [
+{ id: 'k01', no: '01',
+  t: { ar: 'اختيار المواد الهندسية', de: 'Werkstoffe auswählen', en: 'Selecting Engineering Materials' },
+  tags: ['Ashby', 'E/ρ'],
+  body: {
+    ar: ['البنية ← الخصائص ← المعالجة ← أداء القطعة. هذه السلسلة تربط تركيب المادة بسلوك القطعة أثناء التشغيل.',
+         'اختيار المادة الهندسية موازنة مدروسة بين الأحمال والجساءة والمتانة والكثافة ومقاومة التآكل وقابلية التصنيع والتكلفة.',
+         'مجموعات المواد: المعادن، السيراميك والزجاج، البوليمرات، والمواد المركّبة. مخططات آشبي (Ashby) ترسم خاصيتين على محورين لوغاريتميين، مثل معامل المرونة مقابل الكثافة. الخط الذي يحمل قيمة ثابتة لمؤشر الأداء يربط موادَّ متساويةً في الجودة للمهمة نفسها.'],
+    de: ['Struktur → Eigenschaften → Verarbeitung → Bauteilverhalten. Diese Kette verbindet den Aufbau eines Werkstoffs mit seinem Verhalten im Bauteil.',
+         'Die Werkstoffauswahl ist stets ein Kompromiss aus Belastung, Steifigkeit, Zähigkeit, Dichte, Korrosionsbeständigkeit, Fertigbarkeit und Kosten.',
+         'Werkstoffgruppen: Metalle, Keramiken und Gläser, Polymere sowie Verbundwerkstoffe. Ashby-Diagramme tragen zwei Eigenschaften logarithmisch gegeneinander auf, etwa den E-Modul über der Dichte. Eine Linie gleicher Kennzahl verbindet Werkstoffe, die für dieselbe Aufgabe gleich gut sind.'],
+    en: ['Structure → Properties → Processing → Performance. This chain links how a material is built to how the part behaves in service.',
+         'Material selection balances mechanical loads, stiffness, toughness, density, corrosion resistance, manufacturability, and cost.',
+         'Material classes: metals, ceramics and glasses, polymers, and composites. Ashby charts plot two properties against each other on log scales, for example Young\'s modulus versus density. A line of constant performance index connects materials that are equally good for the same task.'] },
+  fx: [['M = E / ρ', { ar: 'قضيب شد: خفيف وجاسئ', de: 'Zugstab: leicht und steif', en: 'Tie rod: light and stiff' }],
+       ['M = E<sup>1/2</sup> / ρ', { ar: 'عارضة انحناء: خفيفة وجاسئة', de: 'Biegebalken: leicht und steif', en: 'Beam in bending: light and stiff' }],
+       ['M = E<sup>1/3</sup> / ρ', { ar: 'لوح تحت الانحناء: خفيف وجاسئ', de: 'Platte: leicht und steif', en: 'Plate in bending: light and stiff' }]],
+  nums: [['Stahl: E ≈ 210 GPa · ρ = 7.85 g/cm³', { ar: 'الفولاذ', de: 'Stahl', en: 'Steel' }],
+         ['Al: E ≈ 70 GPa · ρ = 2.7 g/cm³', { ar: 'الألمنيوم', de: 'Aluminium', en: 'Aluminium' }],
+         ['E/ρ ≈ 25 GPa·cm³/g', { ar: 'شبه متساوٍ للفولاذ والألمنيوم والتيتانيوم: الخفة وحدها لا تجعل القضيب أجسأ', de: 'fast gleich für Stahl, Al und Ti: Leichtbau im Zugstab bringt kaum Steifigkeit', en: 'almost equal for steel, Al and Ti: lighter alone does not make a tie rod stiffer' }]],
+  lab: 'ashby',
+  vids: ['Einführung in die Werkstoffkunde & Werkstoffgruppen', 'Material Selection & Ashby Charts'] },
+
+{ id: 'k02', no: '02',
+  t: { ar: 'الذرات والروابط الكيميائية', de: 'Atome und Bindungen', en: 'Atoms and Interatomic Bonding' },
+  tags: ['Ionen', 'kovalent', 'metallisch'],
+  body: {
+    ar: ['الرابطة الأيونية: انتقال إلكترونات من الفلز إلى اللافلز. هشة، درجة انصهار T<sub>m</sub> مرتفعة، وعازلة في الحالة الصلبة (مثل NaCl وMgO).',
+         'الرابطة التساهمية: أزواج إلكترونات مشتركة وموجَّهة. صلبة جداً، انصهار مرتفع، وغالباً عازلة (مثل الماس وSiC وSi₃N₄).',
+         'الرابطة الفلزية: أنوية موجبة داخل سحابة إلكترونية حرة. مطيلية، وتوصيل كهربائي وحراري ممتاز.',
+         'الروابط الثانوية (فان دير فالس والروابط الهيدروجينية) أضعف بكثير؛ هي التي تمسك سلاسل البوليمرات الحرارية ببعضها، ولذلك تلين عند درجات حرارة منخفضة.'],
+    de: ['Ionenbindung: Elektronenübertrag vom Metall zum Nichtmetall. Spröde, hohe Schmelztemperatur T<sub>m</sub>, im festen Zustand Isolator (z. B. NaCl, MgO).',
+         'Kovalente Bindung: gerichtete, gemeinsame Elektronenpaare. Sehr hart, hohe T<sub>m</sub>, meist Isolator (z. B. Diamant, SiC, Si₃N₄).',
+         'Metallbindung: positive Atomrümpfe in einem freien Elektronengas. Duktil, hohe elektrische und thermische Leitfähigkeit.',
+         'Nebenvalenzbindungen (Van-der-Waals-Kräfte, Wasserstoffbrücken) sind viel schwächer. Sie halten die Molekülketten der Thermoplaste zusammen und erklären deren niedrige Erweichungstemperatur.'],
+    en: ['Ionic bond: electron transfer from metal to non-metal. Brittle, high melting point T<sub>m</sub>, insulating in the solid state (e.g. NaCl, MgO).',
+         'Covalent bond: directional shared electron pairs. Very hard, high T<sub>m</sub>, usually insulating (e.g. diamond, SiC, Si₃N₄).',
+         'Metallic bond: positive ion cores in a delocalised electron sea. Ductile, high electrical and thermal conductivity.',
+         'Secondary bonds (van der Waals forces, hydrogen bonds) are much weaker. They hold the chains of thermoplastics together, which is why these soften at low temperatures.'] },
+  fx: [['F = −dU/dr', { ar: 'قوة الربط من منحنى طاقة الربط U(r)', de: 'Bindungskraft aus der Bindungsenergie U(r)', en: 'Bond force from the bond energy U(r)' }],
+       ['E ∝ (d²U/dr²) at r₀', { ar: 'انحناء البئر عند مسافة التوازن r₀ يحدد معامل المرونة', de: 'Krümmung der Potentialmulde bei r₀ bestimmt den E-Modul', en: 'Curvature of the energy well at r₀ sets Young\'s modulus' }],
+       ['|U<sub>min</sub>| ↑ → T<sub>m</sub> ↑', { ar: 'بئر أعمق ← درجة انصهار أعلى', de: 'Tiefere Mulde → höhere Schmelztemperatur', en: 'Deeper well → higher melting point' }]],
+  nums: [['T<sub>m</sub>: W 3422 °C · Fe 1536 °C · Al 660 °C', { ar: 'درجات انصهار معادن مهمة', de: 'Schmelztemperaturen wichtiger Metalle', en: 'Melting points of key metals' }],
+         ['E: Diamant ≈ 1000 GPa · PE ≈ 1 GPa', { ar: 'الرابطة تحدد الجساءة: تساهمية قوية مقابل روابط ثانوية', de: 'Die Bindung bestimmt die Steifigkeit', en: 'Bonding sets stiffness' }]],
+  lab: ['atom', 'bond'],
+  vids: ['Atomaufbau & Chemische Bindungen in Werkstoffen', 'Ionic, Covalent & Metallic Bonds Compared'] },
+
+{ id: 'k03', no: '03',
+  t: { ar: 'البنى البلورية وعيوب الشبكة', de: 'Kristalle und Gitterfehler', en: 'Crystal Structures and Lattice Defects' },
+  tags: ['krz', 'kfz', 'hdp', 'Versetzung'],
+  body: {
+    ar: ['تتبلور المعادن غالباً في ثلاث شبكات: مكعب مركزي الجسم (krz / BCC)، مكعب مركزي الأوجه (kfz / FCC)، وسداسي متراص (hdp / HCP). معادن kfz لها أنظمة انزلاق كثيرة فتبقى متينة حتى عند الحرارة المنخفضة.',
+         'العيوب تحدد الخواص: عيوب نقطية 0D (فراغات، ذرات غريبة)، عيوب خطية 1D (الانخلاعات / Versetzungen)، عيوب سطحية 2D (حدود الحبيبات)، عيوب حجمية 3D (مسامات، شقوق، شوائب).',
+         'التشوه اللدن يحدث بحركة الانخلاعات. كل ما يعيق حركتها — ذرات غريبة، حدود حبيبات، رواسب، انخلاعات أخرى — يرفع المقاومة.'],
+    de: ['Metalle kristallisieren meist in drei Gittern: kubisch-raumzentriert (krz), kubisch-flächenzentriert (kfz) und hexagonal dichteste Packung (hdp). kfz-Metalle haben viele Gleitsysteme und bleiben auch bei tiefen Temperaturen zäh.',
+         'Gitterfehler bestimmen die Eigenschaften: 0D-Punktdefekte (Leerstellen, Fremdatome), 1D-Liniendefekte (Versetzungen), 2D-Flächendefekte (Korngrenzen), 3D-Volumendefekte (Poren, Risse, Einschlüsse).',
+         'Plastische Verformung geschieht durch das Wandern von Versetzungen. Alles, was sie behindert – Fremdatome, Korngrenzen, Ausscheidungen, andere Versetzungen –, erhöht die Festigkeit.'],
+    en: ['Most metals crystallise in three lattices: body-centred cubic (BCC, krz), face-centred cubic (FCC, kfz) and hexagonal close-packed (HCP, hdp). FCC metals have many slip systems and stay tough even at low temperatures.',
+         'Defects control properties: 0D point defects (vacancies, foreign atoms), 1D line defects (dislocations), 2D planar defects (grain boundaries), 3D volume defects (pores, cracks, inclusions).',
+         'Plastic deformation happens by dislocation motion. Anything that blocks dislocations – solute atoms, grain boundaries, precipitates, other dislocations – raises strength.'] },
+  fx: [['krz: a = 4r/√3 · n = 2 · KZ = 8 · PD = 0.68', { ar: 'مكعب مركزي الجسم', de: 'kubisch-raumzentriert', en: 'BCC' }],
+       ['kfz: a = 2√2·r · n = 4 · KZ = 12 · PD = 0.74', { ar: 'مكعب مركزي الأوجه', de: 'kubisch-flächenzentriert', en: 'FCC' }],
+       ['ρ = n · A / (a³ · N<sub>A</sub>)', { ar: 'الكثافة من خلية الوحدة', de: 'Dichte aus der Elementarzelle', en: 'Density from the unit cell' }],
+       ['R<sub>e</sub> = σ₀ + k · d<sup>−1/2</sup>', { ar: 'علاقة هول-بيتش: حبيبات أدق ← حد خضوع أعلى', de: 'Hall-Petch: feineres Korn → höhere Streckgrenze', en: 'Hall-Petch: finer grains → higher yield strength' }]],
+  nums: [['α-Fe (krz) ⇄ γ-Fe (kfz): 911 °C', { ar: 'تعدد أشكال الحديد', de: 'Polymorphie des Eisens', en: 'Polymorphism of iron' }],
+         ['krz: α-Fe, Cr, Mo, W', { ar: 'أمثلة', de: 'Beispiele', en: 'Examples' }],
+         ['kfz: γ-Fe, Al, Cu, Ni · hdp: Mg, α-Ti, Zn', { ar: 'أمثلة', de: 'Beispiele', en: 'Examples' }]],
+  lab: ['cells', 'defects'],
+  vids: ['Kristallgitter: kfz, krz und hdp einfach erklärt', 'Crystal Defects & Dislocations'] },
+
+{ id: 'k04', no: '04',
+  t: { ar: 'الخواص الميكانيكية وآليات الانهيار', de: 'Mechanische Eigenschaften und Versagen', en: 'Mechanical Properties and Failure' },
+  tags: ['Hooke', 'Wöhler', 'Kriechen'],
+  body: {
+    ar: ['التشوه المرن قابل للارتداد، وفي مجاله الخطي يسري قانون هوك. فوق حد الخضوع تتشوه المادة تشوهاً لدناً دائماً.',
+         'أنواع الانهيار: كسر بالحمل الزائد (مطيلي مع انقباض أو هش دون تشوه يُذكر)، كسر الكلال تحت حمل متناوب، والزحف تحت حمل دائم عند حرارة مرتفعة.',
+         'منحنى فولر (S-N) يبيّن سعة الإجهاد المحتملة مقابل عدد دورات التحميل. لكثير من أنواع الفولاذ حد كلال واضح (انكسار المنحنى عند نحو 10⁶–10⁷ دورة)، أما سبائك الألمنيوم فلا حد كلال حقيقياً لها.'],
+    de: ['Elastische Verformung ist reversibel; im linearen Bereich gilt das Hookesche Gesetz. Oberhalb der Streckgrenze verformt sich der Werkstoff plastisch und bleibend.',
+         'Versagensarten: Gewaltbruch (duktil mit Einschnürung oder spröde ohne nennenswerte Verformung), Ermüdungsbruch unter Wechsellast, Kriechen unter Dauerlast bei hoher Temperatur.',
+         'Die Wöhlerkurve (S-N-Kurve) zeigt die ertragbare Spannungsamplitude über der Lastspielzahl. Viele Stähle haben eine ausgeprägte Dauerfestigkeit (Abknickpunkt bei etwa 10⁶–10⁷ Lastspielen); Aluminiumlegierungen haben keine echte Dauerfestigkeit.'],
+    en: ['Elastic deformation is reversible; in the linear range Hooke\'s law applies. Above the yield strength the material deforms plastically and permanently.',
+         'Failure modes: overload fracture (ductile with necking, or brittle with almost no deformation), fatigue fracture under cyclic load, and creep under sustained load at high temperature.',
+         'The Wöhler (S-N) curve shows the endurable stress amplitude versus number of cycles. Many steels have a distinct fatigue limit (knee at about 10⁶–10⁷ cycles); aluminium alloys have no true fatigue limit.'] },
+  fx: [['σ = F / S₀', { ar: 'الإجهاد الاسمي', de: 'Nennspannung', en: 'Engineering stress' }],
+       ['ε = ΔL / L₀', { ar: 'الانفعال', de: 'Dehnung', en: 'Strain' }],
+       ['σ = E · ε', { ar: 'قانون هوك', de: 'Hookesches Gesetz', en: 'Hooke\'s law' }],
+       ['ν = −ε<sub>q</sub> / ε<sub>l</sub>', { ar: 'نسبة بواسون', de: 'Querkontraktionszahl', en: 'Poisson\'s ratio' }],
+       ['T > 0.4 · T<sub>m</sub> (K)', { ar: 'يصبح الزحف مهماً', de: 'Kriechen wird relevant', en: 'Creep becomes relevant' }]],
+  nums: [['E: Stahl 210 · Ti 110 · Al 70 GPa', { ar: 'معامل المرونة', de: 'E-Modul', en: 'Young\'s modulus' }],
+         ['ν (Stahl) ≈ 0.3', { ar: 'نسبة بواسون للفولاذ', de: 'Querkontraktionszahl von Stahl', en: 'Poisson\'s ratio of steel' }],
+         ['N ≈ 10⁶ … 10⁷', { ar: 'انكسار منحنى فولر للفولاذ', de: 'Abknickpunkt der Wöhlerkurve (Stahl)', en: 'Knee of the S-N curve (steel)' }]],
+  lab: ['tensile', 'wohler'],
+  vids: ['Spannungs-Dehnungs-Diagramm & Hookesches Gesetz', 'Fatigue Failure & S-N (Wöhler) Curve'] },
+
+{ id: 'k05', no: '05',
+  t: { ar: 'اختبار المواد (الإتلافي وغير الإتلافي)', de: 'Werkstoffprüfung', en: 'Materials Testing' },
+  tags: ['Zugversuch', 'HV', 'Charpy', 'ZfP'],
+  body: {
+    ar: ['اختبار الشد (DIN EN ISO 6892-1): القيم R<sub>eH</sub> وR<sub>eL</sub> (حدا الخضوع الأعلى والأدنى)، R<sub>p0.2</sub> (حد المرونة الاصطلاحي حين لا يظهر خضوع واضح)، R<sub>m</sub> (مقاومة الشد)، A<sub>g</sub> (الاستطالة المنتظمة)، A (الاستطالة عند الكسر)، Z (الانقباض عند الكسر).',
+         'اختبارات الصلادة: برينل (HBW، كرة من الكربيد)، فيكرز (HV، هرم ماسي بزاوية 136° بين الأوجه)، روكويل (HRC، مخروط ماسي 120° وقياس عمق الانغراز).',
+         'اختبار الصدم شاربي: طاقة الصدم KV بالجول. الفولاذ ذو البنية krz يُظهر انخفاضاً حاداً (تحولاً من مطيلي إلى هش) عند الحرارة المنخفضة، أما مواد kfz مثل الألمنيوم والفولاذ الأوستنيتي فلا.',
+         'الاختبارات غير الإتلافية: السوائل المتغلغلة (شقوق سطحية مفتوحة)، الجسيمات المغناطيسية (شقوق قريبة من السطح، مواد مغناطيسية فقط)، الموجات فوق الصوتية (عيوب داخلية، سماكة الجدار)، الأشعة السينية (مسامات، تجاويف، شوائب)، التيارات الدوامية (عيوب سطحية في المواد الموصلة).'],
+    de: ['Zugversuch (DIN EN ISO 6892-1): Kennwerte R<sub>eH</sub>, R<sub>eL</sub> (obere/untere Streckgrenze), R<sub>p0,2</sub> (Dehngrenze bei fehlender ausgeprägter Streckgrenze), R<sub>m</sub> (Zugfestigkeit), A<sub>g</sub> (Gleichmaßdehnung), A (Bruchdehnung), Z (Brucheinschnürung).',
+         'Härteprüfung: Brinell (HBW, Hartmetallkugel), Vickers (HV, Diamantpyramide mit 136° Flächenwinkel), Rockwell (HRC, Diamantkegel 120°, Messung der Eindringtiefe).',
+         'Kerbschlagbiegeversuch nach Charpy: Kerbschlagarbeit KV in J. krz-Stähle zeigen bei tiefen Temperaturen einen Steilabfall (Übergang zäh → spröd); kfz-Werkstoffe wie Aluminium oder austenitischer Stahl nicht.',
+         'Zerstörungsfreie Prüfung (ZfP): Farbeindringprüfung (offene Oberflächenrisse), Magnetpulverprüfung (oberflächennahe Risse, nur ferromagnetisch), Ultraschall (innere Fehler, Wanddicke), Röntgen (Poren, Lunker, Einschlüsse), Wirbelstrom (Oberflächenfehler in leitfähigen Werkstoffen).'],
+    en: ['Tensile test (ISO 6892-1): R<sub>eH</sub>, R<sub>eL</sub> (upper/lower yield strength), R<sub>p0.2</sub> (proof strength where there is no distinct yield point), R<sub>m</sub> (tensile strength), A<sub>g</sub> (uniform elongation), A (elongation after fracture), Z (reduction of area).',
+         'Hardness: Brinell (HBW, carbide ball), Vickers (HV, diamond pyramid with 136° face angle), Rockwell (HRC, 120° diamond cone, measures indentation depth).',
+         'Charpy impact test: absorbed energy KV in J. BCC steels show a ductile-to-brittle transition at low temperatures; FCC materials such as aluminium or austenitic steel do not.',
+         'Non-destructive testing (NDT): dye penetrant (open surface cracks), magnetic particle (near-surface cracks, ferromagnetic only), ultrasonic (internal flaws, wall thickness), X-ray (pores, shrinkage cavities, inclusions), eddy current (surface flaws in conductive materials).'] },
+  fx: [['A = (L<sub>u</sub> − L₀) / L₀ · 100 %', { ar: 'الاستطالة عند الكسر', de: 'Bruchdehnung', en: 'Elongation after fracture' }],
+       ['Z = (S₀ − S<sub>u</sub>) / S₀ · 100 %', { ar: 'الانقباض عند الكسر', de: 'Brucheinschnürung', en: 'Reduction of area' }],
+       ['HV = 0.1891 · F / d²', { ar: 'F بالنيوتن، d = (d₁ + d₂)/2 بالمليمتر', de: 'F in N, d = (d₁ + d₂)/2 in mm', en: 'F in N, d = (d₁ + d₂)/2 in mm' }],
+       ['HBW = 0.102 · 2F / (π·D·(D − √(D² − d²)))', { ar: 'صلادة برينل', de: 'Brinellhärte', en: 'Brinell hardness' }]],
+  nums: [['Vickers 136° · HRC 120°', { ar: 'زاويتا رأس الاختبار', de: 'Winkel der Eindringkörper', en: 'Indenter angles' }],
+         ['JR: KV ≥ 27 J bei +20 °C', { ar: 'S235JR: طاقة الصدم الدنيا', de: 'S235JR: Mindest-Kerbschlagarbeit', en: 'S235JR: minimum impact energy' }],
+         ['R<sub>m</sub> ≈ 3.3 · HV', { ar: 'تقدير تقريبي جداً للفولاذ فقط', de: 'grober Richtwert, nur für Stahl', en: 'rough estimate, steel only' }]],
+  lab: 'vickers',
+  vids: ['Zugversuch & Härteprüfung (HB, HV, HRC)', 'Charpy Impact Test & Non-Destructive Testing (NDT)'] },
+
+{ id: 'k06', no: '06',
+  t: { ar: 'الانتشار وتغيّر البنية المجهرية', de: 'Diffusion und Gefügeveränderung', en: 'Diffusion and Microstructural Evolution' },
+  tags: ['Fick', 'Arrhenius', 'Rekristallisation'],
+  body: {
+    ar: ['الانتشار هو تبادل الذرات لمواقعها بتنشيط حراري. الذرات البديلة تنتقل عبر الفراغات الشبكية، أما الذرات الصغيرة مثل C وN وH فتقفز بين المواقع البينية، وهذا أسرع بكثير.',
+         'الانتشار هو أساس الكربنة والنترجة والتجانس والتلبيد.',
+         'بعد التشكيل على البارد تحدث عند التسخين بالترتيب: الاستعادة (زوال الإجهادات الداخلية، المقاومة شبه ثابتة)، إعادة التبلور (تكوّن حبيبات جديدة خالية من الإجهاد، من نحو 0.4 · T<sub>m</sub>)، ونمو الحبيبات (الكبيرة تنمو على حساب الصغيرة).'],
+    de: ['Diffusion ist der thermisch aktivierte Platzwechsel von Atomen. Substitutionsatome wandern über Leerstellen; kleine Atome wie C, N oder H springen zwischen Zwischengitterplätzen – das geht deutlich schneller.',
+         'Diffusion ist die Grundlage für Aufkohlen, Nitrieren, Homogenisieren und Sintern.',
+         'Nach einer Kaltverformung laufen beim Erwärmen nacheinander ab: Erholung (Abbau innerer Spannungen, Festigkeit fast unverändert), Rekristallisation (Neubildung spannungsfreier Körner, etwa ab 0,4 · T<sub>m</sub>) und Kornwachstum (große Körner wachsen auf Kosten kleiner).'],
+    en: ['Diffusion is the thermally activated exchange of atomic positions. Substitutional atoms move via vacancies; small atoms such as C, N or H jump between interstitial sites, which is much faster.',
+         'Diffusion is the basis of carburising, nitriding, homogenising and sintering.',
+         'After cold working, heating triggers in order: recovery (internal stresses relax, strength barely changes), recrystallisation (new strain-free grains, from about 0.4 · T<sub>m</sub>) and grain growth (large grains grow at the expense of small ones).'] },
+  fx: [['J = −D · dc/dx', { ar: 'قانون فيك الأول', de: '1. Ficksches Gesetz', en: 'Fick\'s first law' }],
+       ['∂c/∂t = D · ∂²c/∂x²', { ar: 'قانون فيك الثاني', de: '2. Ficksches Gesetz', en: 'Fick\'s second law' }],
+       ['D = D₀ · exp(−Q / (R·T))', { ar: 'معادلة أرينيوس', de: 'Arrhenius-Gleichung', en: 'Arrhenius equation' }],
+       ['x ≈ √(D · t)', { ar: 'مسافة الانتشار المميِّزة', de: 'charakteristischer Diffusionsweg', en: 'characteristic diffusion distance' }]],
+  nums: [['C in γ-Fe: D₀ = 2.3·10⁻⁵ m²/s · Q = 148 kJ/mol', { ar: 'قيم الكربون في الأوستنيت', de: 'Kohlenstoff in Austenit', en: 'Carbon in austenite' }],
+         ['2·x → 4·t', { ar: 'مضاعفة العمق تحتاج أربعة أضعاف الزمن', de: 'doppelte Tiefe braucht vierfache Zeit', en: 'double the depth takes four times the time' }],
+         ['T<sub>R</sub> ≈ 0.4 · T<sub>m</sub> (K)', { ar: 'درجة إعادة التبلور', de: 'Rekristallisationstemperatur', en: 'Recrystallisation temperature' }]],
+  lab: 'diffusion',
+  vids: ['Diffusion im Festkörper & Ficksche Gesetze', 'Recovery, Recrystallization & Grain Growth'] },
+
+{ id: 'k07', no: '07',
+  t: { ar: 'السبائك ومخططات الأطوار', de: 'Legierungen und Phasendiagramme', en: 'Alloys and Phase Diagrams' },
+  tags: ['Hebelgesetz', 'Eutektikum'],
+  body: {
+    ar: ['السبيكة تتكوّن من مكوّنين على الأقل. الأطوار الممكنة: محلول صلب (إحلالي أو بيني)، خليط بلوري، أو طور بين فلزي.',
+         'مخطط الأطوار يبيّن في حالة الاتزان أي الأطوار توجد عند درجة حرارة T وتركيب c. في منطقة الطورين يعطي الخط الأفقي (Konode) تركيب كل طور، وتعطي قاعدة الرافعة نسبة كل منهما.',
+         'تفاعلات الأطوار الثلاثة: أيوتكتيكي L → α + β، أيوتكتويدي γ → α + β، بيريتكتيكي L + α → β.'],
+    de: ['Eine Legierung besteht aus mindestens zwei Komponenten. Mögliche Phasen: Mischkristall (Substitutions- oder Einlagerungsmischkristall), Kristallgemisch oder intermetallische Phase.',
+         'Ein Phasendiagramm zeigt im Gleichgewicht, welche Phasen bei Temperatur T und Zusammensetzung c vorliegen. Im Zweiphasengebiet liefert die Konode die Zusammensetzung der Phasen und das Hebelgesetz ihre Mengenanteile.',
+         'Dreiphasenreaktionen: eutektisch L → α + β, eutektoid γ → α + β, peritektisch L + α → β.'],
+    en: ['An alloy consists of at least two components. Possible phases: solid solution (substitutional or interstitial), phase mixture, or intermetallic phase.',
+         'A phase diagram shows which phases exist in equilibrium at temperature T and composition c. In a two-phase field the tie line gives each phase\'s composition and the lever rule gives their amounts.',
+         'Three-phase reactions: eutectic L → α + β, eutectoid γ → α + β, peritectic L + α → β.'] },
+  fx: [['w<sub>α</sub> = (c<sub>β</sub> − c₀) / (c<sub>β</sub> − c<sub>α</sub>)', { ar: 'قاعدة الرافعة', de: 'Hebelgesetz', en: 'Lever rule' }],
+       ['F = K − P + 1', { ar: 'قاعدة الأطوار لجيبس عند ضغط ثابت', de: 'Gibbssche Phasenregel bei konstantem Druck', en: 'Gibbs phase rule at constant pressure' }],
+       ['L → α + β', { ar: 'أيوتكتيكي', de: 'eutektisch', en: 'eutectic' }],
+       ['γ → α + β', { ar: 'أيوتكتويدي', de: 'eutektoid', en: 'eutectoid' }],
+       ['L + α → β', { ar: 'بيريتكتيكي', de: 'peritektisch', en: 'peritectic' }]],
+  nums: [['F = 2 − 3 + 1 = 0', { ar: 'عند النقطة الأيوتكتيكية الثنائية: الحرارة والتركيب ثابتان', de: 'Eutektischer Punkt im Zweistoffsystem: T und c fest', en: 'Binary eutectic point: T and c are fixed' }]],
+  xref: { href: '#k08', t: { ar: 'جرّب قاعدة الرافعة تفاعلياً في الفصل 08', de: 'Hebelgesetz interaktiv in Kapitel 08', en: 'Try the lever rule interactively in chapter 08' } },
+  lab: 'phase',
+  vids: ['Phasendiagramme lesen & Hebelgesetz anwenden', 'Eutectic & Peritectic Solidification Explained'] },
+
+{ id: 'k08', no: '08',
+  t: { ar: 'مخطط أطوار الحديد والكربون', de: 'Eisen-Kohlenstoff-System', en: 'Iron-Carbon (Fe-Fe₃C) Phase Diagram' },
+  tags: ['Fe-Fe₃C', 'Perlit', 'A₁ 723 °C'],
+  body: {
+    ar: ['النظام شبه المستقر Fe–Fe₃C يصف الفولاذ (حتى 2.06 % كربون) وحديد الزهر الأبيض. الأطوار: الفيريت α (krz)، الأوستنيت γ (kfz)، السمنتيت Fe₃C (6.67 % C)، والمصهور.',
+         'أقصى ذوبانية للكربون: في الفيريت α نحو 0.02 % كتلةً (عند 723 °C)، وفي الأوستنيت γ نحو 2.06 % كتلةً (عند 1147 °C). هذا الفرق يفسّر لماذا يجب أن يطرد الأوستنيت الكربون عند التبريد.',
+         'النقطة الأيوتكتويدية S (0.8 % C، 723 °C): الأوستنيت ← بيرليت، وهو خليط صفائحي من ≈ 88.3 % فيريت و11.7 % سمنتيت. النقطة الأيوتكتيكية (4.3 % C، 1147 °C): المصهور ← ليديبوريت.',
+         'الفولاذ تحت الأيوتكتويدي (< 0.8 % C): فيريت + بيرليت. الفولاذ فوق الأيوتكتويدي (0.8 حتى 2.06 % C): بيرليت + سمنتيت ثانوي على حدود الحبيبات.'],
+    de: ['Das metastabile System Fe–Fe₃C beschreibt Stähle (bis 2,06 % C) und weißes Gusseisen. Phasen: Ferrit α (krz), Austenit γ (kfz), Zementit Fe₃C (6,67 % C) und Schmelze.',
+         'Maximale Kohlenstofflöslichkeit: α-Ferrit 0,02 Masse-% (bei 723 °C), γ-Austenit 2,06 Masse-% (bei 1147 °C). Dieser Unterschied erklärt, warum Austenit beim Abkühlen Kohlenstoff abgeben muss.',
+         'Eutektoider Punkt S (0,8 % C, 723 °C): Austenit → Perlit, ein lamellares Gemenge aus ≈ 88,3 % Ferrit und 11,7 % Zementit. Eutektischer Punkt (4,3 % C, 1147 °C): Schmelze → Ledeburit.',
+         'Untereutektoide Stähle (< 0,8 % C): Ferrit + Perlit. Übereutektoide Stähle (0,8 bis 2,06 % C): Perlit + Sekundärzementit auf den Korngrenzen.'],
+    en: ['The metastable Fe–Fe₃C system describes steels (up to 2.06 % C) and white cast iron. Phases: ferrite α (BCC), austenite γ (FCC), cementite Fe₃C (6.67 % C) and liquid.',
+         'Maximum carbon solubility: α-ferrite 0.02 wt% (at 723 °C), γ-austenite 2.06 wt% (at 1147 °C). This difference explains why austenite must reject carbon on cooling.',
+         'Eutectoid point S (0.8 % C, 723 °C): austenite → pearlite, a lamellar mixture of ≈ 88.3 % ferrite and 11.7 % cementite. Eutectic point (4.3 % C, 1147 °C): liquid → ledeburite.',
+         'Hypoeutectoid steels (< 0.8 % C): ferrite + pearlite. Hypereutectoid steels (0.8 to 2.06 % C): pearlite + secondary cementite on the grain boundaries.'] },
+  fx: [['γ → α + Fe₃C (Perlit)', { ar: 'التفاعل الأيوتكتويدي عند 723 °C', de: 'eutektoide Reaktion bei 723 °C', en: 'eutectoid reaction at 723 °C' }],
+       ['w<sub>Perlit</sub> = (c − 0.02) / (0.8 − 0.02)', { ar: 'نسبة البيرليت في الفولاذ تحت الأيوتكتويدي', de: 'Perlitanteil, untereutektoid', en: 'pearlite fraction, hypoeutectoid' }],
+       ['w<sub>Fe₃C</sub> = (0.8 − 0.02) / (6.67 − 0.02) ≈ 11.7 %', { ar: 'نسبة السمنتيت داخل البيرليت', de: 'Zementitanteil im Perlit', en: 'cementite share in pearlite' }]],
+  nums: [['A₁ = 723 °C', { ar: 'خط التحول الأيوتكتويدي', de: 'eutektoide Umwandlung', en: 'eutectoid transformation' }],
+         ['α: 0.02 % · γ: 2.06 % C', { ar: 'أقصى ذوبانية للكربون', de: 'maximale C-Löslichkeit', en: 'maximum C solubility' }],
+         ['S: 0.8 % C · 723 °C', { ar: 'النقطة الأيوتكتويدية', de: 'eutektoider Punkt', en: 'eutectoid point' }],
+         ['4.3 % C · 1147 °C', { ar: 'النقطة الأيوتكتيكية (ليديبوريت)', de: 'eutektischer Punkt (Ledeburit)', en: 'eutectic point (ledeburite)' }],
+         ['α ⇄ γ: 911 °C', { ar: 'تحول الحديد النقي', de: 'Umwandlung von reinem Eisen', en: 'transformation of pure iron' }]],
+  lab: 'fec',
+  vids: ['Das Eisen-Kohlenstoff-Diagramm (Fe-Fe3C) komplett erklärt', 'Ferrite, Austenite, Pearlite & Cementite Microstructures'] },
+
+{ id: 'k09', no: '09',
+  t: { ar: 'صناعة الفولاذ ونظام التسمية القياسي', de: 'Stahlherstellung und Bezeichnungen', en: 'Steelmaking and European Steel Designations' },
+  tags: ['LD', 'EAF', 'DIN EN 10027'],
+  body: {
+    ar: ['الفرن العالي: يُختزل خام الحديد بالكوك إلى حديد خام (≈ 4 % C). محوّل LD (النفخ بالأكسجين): التنقية، إذ يحرق الأكسجين الكربون الزائد والعناصر المصاحبة. فرن القوس الكهربائي: يصهر الخردة، وهو مهم لإعادة التدوير وللفولاذ عالي السبك.',
+         'بعدها تأتي المعالجة الثانوية (إزالة الأكسجين، إزالة الغازات، ضبط السبك) ثم الصب المستمر.',
+         'الأسماء المختصرة وفق DIN EN 10027-1: حسب الاستخدام (S235JR، E295) أو حسب التركيب الكيميائي (C45، 42CrMo4، X5CrNi18-10). في الفولاذ منخفض السبك يُقسَم الرقم بعد العنصر على معامل؛ وفي عالي السبك (X، عنصر واحد على الأقل ≥ 5 %) يُكتب المحتوى بالنسبة المئوية مباشرة.'],
+    de: ['Hochofen: Eisenerz wird mit Koks zu Roheisen (≈ 4 % C) reduziert. LD-Konverter (Sauerstoffaufblasverfahren): Frischen – Sauerstoff verbrennt überschüssigen Kohlenstoff und Begleitelemente. Elektrolichtbogenofen: schmilzt Schrott ein, wichtig für Recycling und hochlegierte Stähle.',
+         'Danach folgen Sekundärmetallurgie (Desoxidation, Entgasung, Feinlegieren) und Stranggießen.',
+         'Kurznamen nach DIN EN 10027-1: nach Verwendung (S235JR, E295) oder nach chemischer Zusammensetzung (C45, 42CrMo4, X5CrNi18-10). Bei niedriglegierten Stählen wird die Zahl hinter den Elementen durch einen Faktor geteilt; bei hochlegierten (X, mindestens ein Element ≥ 5 %) steht der Gehalt direkt in %.'],
+    en: ['Blast furnace: iron ore is reduced with coke to pig iron (≈ 4 % C). Basic oxygen (LD) converter: refining – oxygen burns off excess carbon and tramp elements. Electric arc furnace: melts scrap; key for recycling and high-alloy steels.',
+         'Then come secondary metallurgy (deoxidation, degassing, fine alloying) and continuous casting.',
+         'Designations to EN 10027-1: by application (S235JR, E295) or by chemical composition (C45, 42CrMo4, X5CrNi18-10). In low-alloy steels the number after the elements is divided by a factor; in high-alloy steels (X, at least one element ≥ 5 %) the content is given directly in %.'] },
+  fx: [['×4: Cr, Co, Mn, Ni, Si, W', { ar: 'معامل القسمة في منخفض السبك', de: 'Faktor bei niedriglegierten Stählen', en: 'factor for low-alloy steels' }],
+       ['×10: Al, Be, Cu, Mo, Nb, Pb, Ta, Ti, V, Zr', { ar: 'معامل القسمة', de: 'Faktor', en: 'factor' }],
+       ['×100: Ce, N, P, S · ×1000: B', { ar: 'معامل القسمة', de: 'Faktor', en: 'factor' }],
+       ['C = Kennzahl / 100', { ar: 'محتوى الكربون بالنسبة المئوية', de: 'Kohlenstoffgehalt in %', en: 'carbon content in %' }]],
+  nums: [['S235: R<sub>eH</sub> ≥ 235 MPa', { ar: 'S = فولاذ إنشائي، الرقم = حد الخضوع الأدنى', de: 'S = Baustahl, Zahl = Mindeststreckgrenze', en: 'S = structural steel, number = minimum yield strength' }],
+         ['JR / J0 / J2: 27 J · +20 / 0 / −20 °C', { ar: 'رموز طاقة الصدم', de: 'Kerbschlag-Gütegruppen', en: 'impact energy grades' }],
+         ['42CrMo4: 0.42 % C · 1 % Cr · Mo', { ar: 'مثال منخفض السبك: 4 ÷ 4 = 1 % كروم', de: 'niedriglegiert: 4 ÷ 4 = 1 % Cr', en: 'low-alloy: 4 ÷ 4 = 1 % Cr' }]],
+  lab: 'designation',
+  vids: ['Stahlherstellung: Hochofen, LD-Konverter & Elektrolichtbogenofen', 'European Steel Designation System (DIN EN 10027)'] },
+
+{ id: 'k10', no: '10',
+  t: { ar: 'المعالجة الحرارية ومخططات التحول ZTU', de: 'Wärmebehandlung und ZTU', en: 'Heat Treatment and TTT/CCT Diagrams' },
+  tags: ['Martensit', 'Vergüten', 'Nitrieren'],
+  body: {
+    ar: ['التقسية: أوستنة (للفولاذ تحت الأيوتكتويدي نحو 30–50 K فوق A<sub>c3</sub>) ثم إخماد سريع. إذا كان التبريد أسرع من سرعة التبريد الحرجة تكوّن المارتنسيت: رباعي الأضلاع مركزي الجسم (trz)، صلد وهش لأن الكربون يبقى محبوساً قسراً.',
+         'المراجعة (Anlassen): التسخين تحت A<sub>c1</sub> يزيل الإجهادات ويرفع المتانة. التحسين الحراري (Vergüten) = تقسية + مراجعة عند حرارة أعلى (نحو 500–650 °C) لجمع المقاومة والمتانة معاً.',
+         'مخططات ZTU (الزمن – الحرارة – التحول) نوعان: متساوية الحرارة ومستمرة. تبيّن أي بنية — فيريت، بيرليت، باينيت أو مارتنسيت — تنشأ عن مسار تبريد معيّن.',
+         'أنواع التلدين: التطبيع (بنية دقيقة متجانسة)، التلدين الطري (سمنتيت كروي، تشغيل أسهل)، تلدين إزالة الإجهادات، تلدين إعادة التبلور.',
+         'تقسية الطبقة السطحية: التقسية بالكربنة (كربنة عند ≈ 900–950 °C ثم تقسية ومراجعة)، النترجة عند 500–550 °C (دون إخماد، تشوه ضئيل)، التقسية بالحث وباللهب.'],
+    de: ['Härten: Austenitisieren (bei untereutektoiden Stählen etwa 30–50 K über A<sub>c3</sub>) und schnelles Abschrecken. Ist die Abkühlung schneller als die kritische Abkühlgeschwindigkeit, entsteht Martensit: tetragonal-raumzentriert (trz), hart und spröde, weil der Kohlenstoff zwangsgelöst bleibt.',
+         'Anlassen: Erwärmen unter A<sub>c1</sub> baut Spannungen ab und erhöht die Zähigkeit. Vergüten = Härten + Anlassen bei höherer Temperatur (etwa 500–650 °C) für eine gute Kombination aus Festigkeit und Zähigkeit.',
+         'ZTU-Schaubilder (Zeit-Temperatur-Umwandlung) gibt es isotherm und kontinuierlich. Sie zeigen, welches Gefüge – Ferrit, Perlit, Bainit oder Martensit – bei einem bestimmten Abkühlverlauf entsteht.',
+         'Glühverfahren: Normalglühen (feines, gleichmäßiges Gefüge), Weichglühen (kugeliger Zementit, gute Zerspanbarkeit), Spannungsarmglühen, Rekristallisationsglühen.',
+         'Randschichthärten: Einsatzhärten (Aufkohlen bei ≈ 900–950 °C, dann Härten und Anlassen), Nitrieren bei 500–550 °C (ohne Abschrecken, kaum Verzug), Induktions- und Flammhärten.'],
+    en: ['Hardening: austenitise (for hypoeutectoid steels about 30–50 K above A<sub>c3</sub>) and quench rapidly. If cooling is faster than the critical cooling rate, martensite forms: body-centred tetragonal (BCT), hard and brittle because carbon is trapped in supersaturated solution.',
+         'Tempering: heating below A<sub>c1</sub> relieves stresses and increases toughness. Quenching and tempering (Vergüten) = hardening + tempering at a higher temperature (about 500–650 °C) for a good balance of strength and toughness.',
+         'TTT/CCT diagrams exist in isothermal and continuous-cooling form. They show which microstructure – ferrite, pearlite, bainite or martensite – results from a given cooling path.',
+         'Annealing: normalising (fine, uniform structure), spheroidise annealing (spheroidal cementite, better machinability), stress-relief annealing, recrystallisation annealing.',
+         'Case hardening: carburising (≈ 900–950 °C, then hardening and tempering), nitriding at 500–550 °C (no quench, minimal distortion), induction and flame hardening.'] },
+  fx: [['Vergüten = Härten + Anlassen', { ar: 'التحسين الحراري = تقسية + مراجعة', de: 'Härten + Anlassen', en: 'Q&T = hardening + tempering' }],
+       ['v > v<sub>krit</sub> → Martensit', { ar: 'تبريد أسرع من السرعة الحرجة ← مارتنسيت', de: 'überkritisch abkühlen → Martensit', en: 'cool faster than critical → martensite' }],
+       ['M<sub>s</sub> … M<sub>f</sub>', { ar: 'بداية ونهاية تحول المارتنسيت', de: 'Martensitstart und -ende', en: 'martensite start and finish' }]],
+  nums: [['Martensit: trz', { ar: 'رباعي الأضلاع مركزي الجسم', de: 'tetragonal-raumzentriert', en: 'body-centred tetragonal (BCT)' }],
+         ['Nitrieren: 500–550 °C', { ar: 'حرارة النترجة', de: 'Nitriertemperatur', en: 'nitriding temperature' }],
+         ['Anlassen < A<sub>c1</sub>', { ar: 'المراجعة دائماً تحت A<sub>c1</sub>', de: 'Anlassen immer unter A<sub>c1</sub>', en: 'tempering always below A<sub>c1</sub>' }]],
+  lab: 'ztu',
+  vids: ['Wärmebehandlung von Stahl: Härten, Anlassen, Vergüten, Glühen', 'TTT/CCT Diagrams, Martensite, Bainite & Case Hardening'] },
+
+{ id: 'k11', no: '11',
+  t: { ar: 'سبائك حديد الزهر', de: 'Eisengusswerkstoffe', en: 'Cast Irons' },
+  tags: ['GJL', 'GJS', 'GJV'],
+  body: {
+    ar: ['حديد الزهر يحتوي على أكثر من 2.06 % كربون (عادة 2.5–4 %) إضافة إلى السيليكون. شكل الغرافيت هو الذي يحدد الخواص.',
+         'GJL – غرافيت رقائقي: الرقائق تعمل كشقوق داخلية، فتكون مقاومة الشد والاستطالة منخفضتين، لكن التخميد عالٍ والتوصيل الحراري وقابلية الصب جيدة — مناسب لقواعد الآلات وأقراص الفرامل.',
+         'GJS – غرافيت كروي: الشكل الكروي لا يعمل كشق تقريباً، فالمادة مطيلية واستطالتها قد تتجاوز 15 % (مثل أعمدة المرفق).',
+         'GJV – غرافيت ديداني: بين GJL وGJS. مقاومة الشد والاستطالة عند الكسر أعلى من GJL مع توصيل حراري جيد، ولذلك يُستخدم لكتل المحركات ورؤوس الأسطوانات.'],
+    de: ['Gusseisen enthält mehr als 2,06 % C (meist 2,5–4 %) sowie Silizium. Die Form des Graphits bestimmt die Eigenschaften.',
+         'GJL – Lamellengraphit: Die Lamellen wirken wie innere Kerben. Geringe Zugfestigkeit und Bruchdehnung, aber hohe Dämpfung, gute Wärmeleitung und Gießbarkeit – typisch für Maschinenbetten und Bremsscheiben.',
+         'GJS – Kugelgraphit: Die kugelige Form kerbt kaum; der Werkstoff ist duktil, mit Bruchdehnungen bis über 15 % (z. B. Kurbelwellen).',
+         'GJV – Vermiculargraphit: liegt zwischen GJL und GJS. Höhere Zugfestigkeit und Bruchdehnung als GJL bei guter Wärmeleitung – deshalb für Motorblöcke und Zylinderköpfe.'],
+    en: ['Cast iron contains more than 2.06 % C (usually 2.5–4 %) plus silicon. The shape of the graphite controls the properties.',
+         'GJL – flake graphite: the flakes act as internal notches. Low tensile strength and elongation, but high damping, good thermal conductivity and castability – typical for machine beds and brake discs.',
+         'GJS – nodular (ductile) iron: spheroidal graphite barely notches; the material is ductile, with elongation above 15 % (e.g. crankshafts).',
+         'GJV – compacted (vermicular) graphite: between GJL and GJS. Higher tensile strength and elongation than GJL with good thermal conductivity – hence engine blocks and cylinder heads.'] },
+  fx: [['EN-GJL-250: R<sub>m</sub> ≥ 250 MPa', { ar: 'الرقم = مقاومة الشد الدنيا', de: 'Zahl = Mindestzugfestigkeit', en: 'number = minimum tensile strength' }],
+       ['EN-GJS-400-15: R<sub>m</sub> ≥ 400 MPa · A ≥ 15 %', { ar: 'الرقم الثاني = الاستطالة الدنيا', de: 'zweite Zahl = Mindestbruchdehnung', en: 'second number = minimum elongation' }]],
+  nums: [['C > 2.06 %', { ar: 'حد حديد الزهر', de: 'Grenze zum Gusseisen', en: 'limit for cast iron' }],
+         ['GJL → GJV → GJS', { ar: 'المطيلية تزداد كلما صار الغرافيت أكثر استدارة', de: 'Duktilität steigt mit runderem Graphit', en: 'ductility rises as graphite gets rounder' }]],
+  xref: { href: '#k09', t: { ar: 'محلل الرموز في الفصل 09 يفهم GJL وGJS أيضاً', de: 'Der Decoder in Kapitel 09 liest auch GJL und GJS', en: 'The decoder in chapter 09 also reads GJL and GJS' } },
+  lab: 'graphite',
+  vids: ['Gusseisen: GJL, GJS und GJV im Vergleich'] },
+
+{ id: 'k12', no: '12',
+  t: { ar: 'المعادن غير الحديدية والألمنيوم', de: 'Nichteisenmetalle und Aluminium', en: 'Non-Ferrous Metals and Aluminium' },
+  tags: ['Al', 'Cu', 'Ti', 'Aushärten'],
+  body: {
+    ar: ['الألمنيوم: kfz، كثافة 2.7 g/cm³، E ≈ 70 GPa، لا انخفاض حاداً في المتانة عند البرد، ومقاومة تآكل جيدة بفضل طبقة الأكسيد. السبائك القابلة للتقسية: 2xxx (Al-Cu)، 6xxx (Al-Mg-Si)، 7xxx (Al-Zn-Mg).',
+         'النحاس: توصيل كهربائي وحراري ممتاز. النحاس الأصفر (Messing) = Cu-Zn، والبرونز = Cu-Sn. التيتانيوم: 4.5 g/cm³، مقاومة نوعية عالية ومقاوم للتآكل (Ti-6Al-4V).',
+         'التقسية بالترسيب: 1. المعالجة بالمحلول (تذوب عناصر السبك)، 2. الإخماد السريع (محلول صلب فوق مشبع)، 3. التعتيق — بارداً عند حرارة الغرفة أو ساخناً عند حرارة أعلى. الرواسب الدقيقة المتماسكة تعيق الانخلاعات. التعتيق الطويل أو الساخن جداً يجعل الرواسب تخشن (فرط التعتيق) فتنخفض المقاومة.'],
+    de: ['Aluminium: kfz, Dichte 2,7 g/cm³, E ≈ 70 GPa, kein Steilabfall der Zähigkeit, gute Korrosionsbeständigkeit durch die Oxidschicht. Aushärtbare Legierungen: 2xxx (Al-Cu), 6xxx (Al-Mg-Si), 7xxx (Al-Zn-Mg).',
+         'Kupfer: sehr gute elektrische und thermische Leitfähigkeit. Messing = Cu-Zn, Bronze = Cu-Sn. Titan: 4,5 g/cm³, hohe spezifische Festigkeit, korrosionsbeständig (Ti-6Al-4V).',
+         'Ausscheidungshärtung: 1. Lösungsglühen (Legierungselemente gehen in Lösung), 2. Abschrecken (übersättigter Mischkristall), 3. Auslagern – kalt bei Raumtemperatur oder warm bei erhöhter Temperatur. Feine kohärente Ausscheidungen behindern die Versetzungen. Zu langes oder zu heißes Auslagern vergröbert die Ausscheidungen (Überalterung), die Festigkeit sinkt.'],
+    en: ['Aluminium: FCC, density 2.7 g/cm³, E ≈ 70 GPa, no ductile-to-brittle transition, good corrosion resistance thanks to its oxide layer. Age-hardenable alloys: 2xxx (Al-Cu), 6xxx (Al-Mg-Si), 7xxx (Al-Zn-Mg).',
+         'Copper: excellent electrical and thermal conductivity. Brass = Cu-Zn, bronze = Cu-Sn. Titanium: 4.5 g/cm³, high specific strength, corrosion resistant (Ti-6Al-4V).',
+         'Precipitation hardening: 1. solution heat treatment (alloying elements dissolve), 2. quenching (supersaturated solid solution), 3. ageing – natural at room temperature or artificial at elevated temperature. Fine coherent precipitates block dislocations. Ageing too long or too hot coarsens the precipitates (over-ageing) and strength drops.'] },
+  fx: [['Messing: Cu-Zn · Bronze: Cu-Sn', { ar: 'النحاس الأصفر والبرونز', de: 'Kupferlegierungen', en: 'Brass and bronze' }],
+       ['Lösungsglühen → Abschrecken → Auslagern', { ar: 'المعالجة بالمحلول ← الإخماد ← التعتيق', de: 'Ausscheidungshärtung', en: 'solution treat → quench → age' }]],
+  nums: [['Al 2.7 · Ti 4.5 · Fe 7.85 · Cu 8.9 g/cm³', { ar: 'الكثافات', de: 'Dichten', en: 'Densities' }],
+         ['Stahl / Bronze', { ar: 'زوج المواد في التروس الحلزونية: البرونز ضد الفولاذ يتحمل الحمل الكامل', de: 'Werkstoffpaarung im Schraubradgetriebe', en: 'material pairing in crossed helical gears' }]],
+  xref: { href: 'https://anwar914.github.io/schraubrad-app/visual/', ext: true, t: { ar: 'شاهد زوج الفولاذ/البرونز في منصة التروس الحلزونية ↗', de: 'Paarung Stahl/Bronze in der Schraubrad-Plattform ansehen ↗', en: 'See the steel/bronze pairing in the helical gear platform ↗' } },
+  lab: 'aging',
+  vids: ['Aluminium, Kupfer, Titan & Ausscheidungshärtung'] }
+];
+
+const GLOSS = [
+  ['الفيريت', 'Ferrit (α, krz)', 'ferrite (α, BCC)'], ['الأوستنيت', 'Austenit (γ, kfz)', 'austenite (γ, FCC)'],
+  ['السمنتيت', 'Zementit (Fe₃C)', 'cementite (Fe₃C)'], ['البيرليت', 'Perlit', 'pearlite'],
+  ['المارتنسيت', 'Martensit (trz)', 'martensite (BCT)'], ['الباينيت', 'Bainit', 'bainite'],
+  ['الليديبوريت', 'Ledeburit', 'ledeburite'], ['مكعب مركزي الجسم', 'kubisch-raumzentriert (krz)', 'body-centred cubic (BCC)'],
+  ['مكعب مركزي الأوجه', 'kubisch-flächenzentriert (kfz)', 'face-centred cubic (FCC)'], ['سداسي متراص', 'hexagonal dichteste Packung (hdp)', 'hexagonal close-packed (HCP)'],
+  ['خلية الوحدة', 'Elementarzelle', 'unit cell'], ['الفراغ الشبكي', 'Leerstelle', 'vacancy'],
+  ['الانخلاع', 'Versetzung', 'dislocation'], ['حد الحبيبة', 'Korngrenze', 'grain boundary'],
+  ['المحلول الصلب', 'Mischkristall', 'solid solution'], ['قاعدة الرافعة', 'Hebelgesetz', 'lever rule'],
+  ['أيوتكتيكي', 'eutektisch', 'eutectic'], ['أيوتكتويدي', 'eutektoid', 'eutectoid'],
+  ['معامل المرونة', 'Elastizitätsmodul (E-Modul)', 'Young\'s modulus'], ['حد الخضوع', 'Streckgrenze', 'yield strength'],
+  ['حد المرونة الاصطلاحي', 'Dehngrenze Rp0,2', '0.2 % proof strength'], ['مقاومة الشد', 'Zugfestigkeit', 'tensile strength'],
+  ['الاستطالة عند الكسر', 'Bruchdehnung', 'elongation after fracture'], ['الانقباض عند الكسر', 'Brucheinschnürung', 'reduction of area'],
+  ['الصلادة', 'Härte', 'hardness'], ['طاقة الصدم', 'Kerbschlagarbeit', 'impact energy'],
+  ['حد الكلال', 'Dauerfestigkeit', 'fatigue limit'], ['الزحف', 'Kriechen', 'creep'],
+  ['الاختبار غير الإتلافي', 'zerstörungsfreie Prüfung (ZfP)', 'non-destructive testing (NDT)'], ['الانتشار', 'Diffusion', 'diffusion'],
+  ['إعادة التبلور', 'Rekristallisation', 'recrystallisation'], ['التقسية', 'Härten', 'hardening'],
+  ['الإخماد', 'Abschrecken', 'quenching'], ['المراجعة', 'Anlassen', 'tempering'],
+  ['التحسين الحراري', 'Vergüten', 'quenching and tempering'], ['التطبيع', 'Normalglühen', 'normalising'],
+  ['التلدين الطري', 'Weichglühen', 'spheroidise annealing'], ['التقسية بالكربنة', 'Einsatzhärten', 'case hardening (carburising)'],
+  ['النترجة', 'Nitrieren', 'nitriding'], ['سرعة التبريد الحرجة', 'kritische Abkühlgeschwindigkeit', 'critical cooling rate'],
+  ['حديد الزهر', 'Gusseisen', 'cast iron'], ['غرافيت رقائقي', 'Lamellengraphit (GJL)', 'flake graphite'],
+  ['غرافيت كروي', 'Kugelgraphit (GJS)', 'nodular graphite'], ['غرافيت ديداني', 'Vermiculargraphit (GJV)', 'compacted graphite'],
+  ['التقسية بالترسيب', 'Ausscheidungshärtung', 'precipitation hardening'], ['المعالجة بالمحلول', 'Lösungsglühen', 'solution heat treatment'],
+  ['التعتيق', 'Auslagern', 'ageing'], ['فرط التعتيق', 'Überalterung', 'over-ageing'],
+  ['النحاس الأصفر', 'Messing (Cu-Zn)', 'brass (Cu-Zn)'], ['البرونز', 'Bronze (Cu-Sn)', 'bronze (Cu-Sn)'],
+  ['فرن القوس الكهربائي', 'Elektrolichtbogenofen', 'electric arc furnace'], ['الصب المستمر', 'Stranggießen', 'continuous casting']
+];
+
+/* ---------- helpers ---------- */
+const $ = (s, c = document) => c.querySelector(s);
+const LANGS = ['ar', 'de', 'en'];
+const deNum = (s) => s.replace(/(\d)\.(\d)/g, '$1,$2');
+// Arabic text: isolate formulas such as "σ = F/S₀" or "0.8·R<sub>m</sub>" so they keep their left-to-right order
+const FORM = /(?:<\/?su[bp]>|[A-Za-z0-9\u0370-\u03FF\u00B0-\u00BE\u2070-\u209C\u1D62-\u1D6A=≈≥≤×÷+−\-→·√∞\/^%{}\[\]().,'⟨⟩ ])+/g;
+const bidi = (s) => /<bdi|<a /.test(s) ? s : s.replace(FORM, (m) => {
+  if (!/[=≈≥≤×→·√−]|\d\/|\/\(/.test(m) || !/[A-Za-z0-9\u0370-\u03FF]/.test(m)) return m;
+  let a = m.match(/^[ .,]*/)[0], b = m.match(/[ .,]*$/)[0], c = m.slice(a.length, m.length - b.length);
+  const n = (x) => c.split(x).length - 1;
+  if (n('(') > n(')') && c.endsWith('(')) { c = c.slice(0, -1); b = '(' + b; } else if (n('(') > n(')') && c.startsWith('(')) { c = c.slice(1); a += '('; } else if (n(')') > n('(') && c.endsWith(')')) { c = c.slice(0, -1); b = ')' + b; }
+  const e = c.match(/ *$/)[0]; c = c.slice(0, c.length - e.length); return c ? `${a}<bdi dir="ltr">${c}</bdi>${e}${b}` : m;
+});
+const ml = (o, cls = 'ml') => `<span class="${cls}">` + LANGS.map(l => `<span data-l="${l}"${l !== 'ar' ? ` lang="${l}" dir="ltr"` : ''}>${l === 'ar' ? bidi(o[l]) : o[l]}</span>`).join('') + '</span>';
+const numL = (s) => `<span data-l="ar">${s}</span><span data-l="de" lang="de">${deNum(s)}</span><span data-l="en" lang="en">${s}</span>`;
+const fmt = (x, d, l) => { const s = Number(x).toFixed(d); return l === 'de' ? s.replace('.', ',') : s; };
+const tri = (fn) => LANGS.map(l => `<span data-l="${l}"${l !== 'ar' ? ` lang="${l}"` : ''}>${fn(l)}</span>`).join('');
+const pick = (o, l) => o[l];
+const triS = (fn) => LANGS.map(l => `<tspan data-l="${l}">${fn(l)}</tspan>`).join(''); // SVG-safe
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ytIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="#C2453A"/><path d="M10 9.2v5.6l5-2.8z" fill="#fff"/></svg>';
+
+const LABNAMES = {
+  ashby: { ar: 'مخطط آشبي', de: 'Ashby-Diagramm', en: 'Ashby chart' },
+  cells: { ar: 'خلايا الوحدة 3D', de: 'Elementarzellen 3D', en: 'Unit cells 3D' },
+  atom: { ar: 'الذرة والروابط 3D', de: 'Atom & Bindung 3D', en: 'Atom & bonding 3D' },
+  bond: { ar: 'منحنى طاقة الرابطة', de: 'Bindungsenergie', en: 'Bond energy' },
+  defects: { ar: 'عيوب الشبكة 3D', de: 'Gitterfehler 3D', en: 'Lattice defects 3D' },
+  tensile: { ar: 'آلة اختبار الشد والقص 3D', de: 'Prüfmaschine: Zug & Scherung 3D', en: 'Testing machine: tension & shear 3D' },
+  wohler: { ar: 'منحنى فولر للكلال', de: 'Wöhlerkurve', en: 'S-N fatigue curve' },
+  phase: { ar: 'مخططات الأطوار والتبريد', de: 'Phasendiagramme & Abkühlung', en: 'Phase diagrams & cooling' },
+  graphite: { ar: 'أشكال الغرافيت 3D', de: 'Graphitformen 3D', en: 'Graphite shapes 3D' },
+  vickers: { ar: 'حاسبة فيكرز', de: 'Vickers-Rechner', en: 'Vickers calculator' },
+  diffusion: { ar: 'عمق الكربنة', de: 'Aufkohlungstiefe', en: 'Carburising depth' },
+  fec: { ar: 'مخطط Fe-C وقاعدة الرافعة', de: 'Fe-C-Diagramm & Hebelgesetz', en: 'Fe-C diagram & lever rule' },
+  designation: { ar: 'محلل رموز الفولاذ', de: 'Stahlnamen-Decoder', en: 'Steel name decoder' },
+  ztu: { ar: 'مسارات التبريد ZTU', de: 'ZTU-Abkühlpfade', en: 'CCT cooling paths' },
+  aging: { ar: 'منحنى التعتيق', de: 'Auslagerungskurve', en: 'Ageing curve' }
+};
+
+/* ---------- render chapters ---------- */
+const labsOf = c => [].concat(c.lab || []);
+const t3 = (a, cls = 'ml-i') => Array.isArray(a) ? ml({ ar: a[0], de: a[1], en: a[2] }, cls) : `<bdi dir="ltr">${numL(a)}</bdi>`;
+function practiceHTML(c) {
+  const P = PRACTICE[c.id]; if (!P) return '';
+  return `<div class="prac"><div class="box ex"><h3>${ml({ ar: 'مثال محلول', de: 'Rechenbeispiel', en: 'Worked example' }, 'ml-i')}</h3>
+      <p>${t3(P.ex.q, 'ml')}</p><details><summary>${ml({ ar: 'أظهر الحل', de: 'Lösung zeigen', en: 'Show solution' }, 'ml-i')}</summary><div class="ex__s">${P.ex.s.map(x => `<code>${numL(x)}</code>`).join('')}</div><p class="ex__a">${t3(P.ex.a, 'ml')}</p></details></div>
+    <div class="box quiz" data-quiz="${c.id}"><h3>${ml({ ar: 'اختبر نفسك', de: 'Teste dich', en: 'Test yourself' }, 'ml-i')} <output class="quiz__sc" dir="ltr">0/${P.z.length}</output></h3>
+      ${P.z.map((z, i) => `<fieldset data-i="${i}"><legend>${i + 1}. ${t3(z.q, 'ml')}</legend><div class="quiz__o">${z.o.map((o, j) => `<button type="button" data-j="${j}">${t3(o)}</button>`).join('')}</div><p class="quiz__w" role="status"></p></fieldset>`).join('')}</div></div>`;
+}
+function wireQuiz() {
+  document.querySelectorAll('[data-quiz]').forEach(q => { const Z = PRACTICE[q.dataset.quiz].z; let ok = 0;
+    q.addEventListener('click', e => { const b = e.target.closest('[data-j]'); if (!b) return; const f = b.closest('fieldset'), z = Z[f.dataset.i]; if (f.dataset.done) return; f.dataset.done = 1; const good = +b.dataset.j === z.c; if (good) ok++;
+      f.querySelectorAll('button').forEach(x => { x.setAttribute('aria-disabled', 'true'); if (+x.dataset.j === z.c) x.classList.add('ok'); else if (x === b) x.classList.add('no'); });
+      $('.quiz__w', f).innerHTML = `<strong>${good ? ml({ ar: 'صحيح.', de: 'Richtig.', en: 'Correct.' }, 'ml-i') : ml({ ar: 'ليس تماماً.', de: 'Nicht ganz.', en: 'Not quite.' }, 'ml-i')}</strong> ${t3(z.w)}`; $('.quiz__sc', q).textContent = ok + '/' + Z.length; }); });
+}
+function renderChapters() {
+  const out = CH.map(c => {
+    const body = LANGS.map(l => `<div data-l="${l}" data-badge="${l.toUpperCase()}"${l !== 'ar' ? ` lang="${l}" dir="ltr"` : ' dir="rtl"'}>${c.body[l].map(p => `<p>${l === 'ar' ? bidi(p) : p}</p>`).join('')}</div>`).join('');
+    const fx = c.fx.map(([f, cap]) => `<li><code>${numL(f)}</code><span class="cap">${ml(cap, 'ml-i')}</span></li>`).join('');
+    const nums = c.nums.map(([v, cap]) => `<div><dt>${numL(v)}</dt><dd>${ml(cap, 'ml-i')}</dd></div>`).join('');
+    const vids = c.vids.map(v => `<a href="https://www.youtube.com/results?search_query=${encodeURIComponent(v)}" target="_blank" rel="noopener">${ytIcon}<span lang="${/[äöüß]|und |erklärt|im |Werkstoff/.test(v) ? 'de' : 'en'}" dir="ltr">${v}</span></a>`).join('');
+    const xref = c.xref ? `<p class="xref"><a href="${c.xref.href}"${c.xref.ext ? ' target="_blank" rel="noopener"' : ''}>${ml(c.xref.t, 'ml-i')}</a></p>` : '';
+    const lab = labsOf(c).map(k => `<div class="lab" data-lab="${k}" id="lab-${k}"></div>`).join('');
+    return `<section class="ch" id="${c.id}" aria-labelledby="${c.id}-t">
+      <div class="ch__head"><span class="ch__no">${c.no}</span><h2 id="${c.id}-t">${ml(c.t)}</h2>
+        <div class="ch__tags">${c.tags.map(t => `<span class="tag" dir="ltr">${t}</span>`).join('')}</div></div>
+      <div class="tri">${body}</div>
+      <div class="grid2">
+        <div class="box"><h3>${ml({ ar: 'القوانين', de: 'Formeln', en: 'Formulas' }, 'ml-i')}</h3><ul class="fx">${fx}</ul></div>
+        <div class="box"><h3>${ml({ ar: 'أرقام الامتحان', de: 'Prüfungszahlen', en: 'Exam numbers' }, 'ml-i')}</h3><dl class="nums">${nums}</dl></div>
+      </div>
+      ${lab}${practiceHTML(c)}${xref}
+      <div class="vids"><span>${ml({ ar: 'فيديوهات مقترحة — بحث على YouTube:', de: 'Lernvideos – Suche auf YouTube:', en: 'Videos – search on YouTube:' }, 'ml-i')}</span>${vids}</div>
+    </section>`;
+  }).join('');
+  $('#chapters').innerHTML = out;
+  $('#tocList').innerHTML = CH.map(c => `<li><a href="#${c.id}"><span class="no">${c.no}</span><span>${ml(c.t)}${c.lab ? '<i class="lab-dot" aria-hidden="true"></i>' : ''}</span></a></li>`).join('') +
+    `<li><a href="#glossar"><span class="no">Aa</span><span>${ml({ ar: 'قاموس المصطلحات', de: 'Glossar', en: 'Glossary' })}</span></a></li>`;
+  const labs = CH.filter(c => c.lab);
+  $('#labChips').innerHTML = `<span class="chip"><b>12</b>${ml({ ar: 'فصلاً', de: 'Kapitel', en: 'chapters' }, 'ml-i')}</span>` +
+    labs.flatMap(c => labsOf(c).map(k => `<a class="chip" href="#lab-${k}"><b>${c.no}</b>${ml(LABNAMES[k], 'ml-i')}</a>`)).join('');
+}
+
+/* ---------- glossary ---------- */
+function renderGlossary() {
+  const tb = $('#gbody');
+  tb.innerHTML = GLOSS.map(g => `<tr data-q="${(g.join(' ')).toLowerCase()}"><td>${g[0]}</td><td lang="de">${g[1]}</td><td lang="en">${g[2]}</td></tr>`).join('');
+  const q = $('#gq'), cnt = $('#gcount');
+  const apply = () => {
+    const w = q.value.trim().toLowerCase(); let n = 0;
+    tb.querySelectorAll('tr').forEach(tr => { const show = !w || tr.dataset.q.includes(w); tr.hidden = !show; if (show) n++; });
+    cnt.textContent = n + ' / ' + GLOSS.length;
+  };
+  q.addEventListener('input', apply); apply();
+}
+
+/* ---------- language switch ---------- */
+function setLang(l) {
+  const h = document.documentElement;
+  h.dataset.lang = l; h.lang = l === 'all' ? 'ar' : l; h.dir = (l === 'de' || l === 'en') ? 'ltr' : 'rtl';
+  document.querySelectorAll('[data-set-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setLang === l)));
+  try { localStorage.setItem('werkstoff-lang', l); } catch (e) {}
+  document.dispatchEvent(new Event('langchange'));
+}
+
+/* =========================================================
+   Labs
+   ========================================================= */
+const NS = 'http://www.w3.org/2000/svg';
+const log10 = Math.log10;
+function labShell(el, key, hintO, sideHTML) {
+  el.innerHTML = `<div class="lab__fig"></div><div class="lab__side">
+    <div><div class="lab__kicker">LAB · ${key.toUpperCase()}</div><div class="lab__title">${ml(LABNAMES[key])}</div></div>
+    <p class="lab__hint">${ml(hintO, 'ml-i')}</p>${sideHTML}</div>`;
+  return { fig: $('.lab__fig', el), side: $('.lab__side', el) };
+}
+const segBtns = (items, cls = '') => `<div class="seg" role="group">${items.map((it, i) => `<button type="button" class="${cls}" data-i="${i}" aria-pressed="${i === 0}">${it}</button>`).join('')}</div>`;
+function segWire(root, cb) {
+  const bs = root.querySelectorAll('button');
+  bs.forEach(b => b.addEventListener('click', () => { bs.forEach(x => x.setAttribute('aria-pressed', String(x === b))); cb(+b.dataset.i); }));
+  return (i) => bs.forEach(x => x.setAttribute('aria-pressed', String(+x.dataset.i === i)));
+}
+
+/* ---------- 01 Ashby ---------- */
+function labAshby(el) {
+  const M = [
+    { n: { ar: 'فولاذ', de: 'Stahl', en: 'Steel' }, r: 7.85, E: 210 }, { n: { ar: 'ألمنيوم', de: 'Aluminium', en: 'Aluminium' }, r: 2.7, E: 70 },
+    { n: { ar: 'تيتانيوم', de: 'Titan', en: 'Titanium' }, r: 4.5, E: 110, lx: -10, end: 1 }, { n: { ar: 'مغنيسيوم', de: 'Magnesium', en: 'Magnesium' }, r: 1.74, E: 45 },
+    { n: { ar: 'نحاس', de: 'Kupfer', en: 'Copper' }, r: 8.9, E: 120, ly: 20 }, { n: { ar: 'GJL', de: 'GJL', en: 'GJL' }, r: 7.2, E: 110, lx: -10, ly: 20, end: 1 },
+    { n: { ar: 'CFK', de: 'CFK', en: 'CFRP' }, r: 1.6, E: 70 }, { n: { ar: 'GFK', de: 'GFK', en: 'GFRP' }, r: 1.9, E: 25 },
+    { n: { ar: 'خشب (طولي)', de: 'Holz (längs)', en: 'Wood (along grain)' }, r: 0.6, E: 12 }, { n: { ar: 'خرسانة', de: 'Beton', en: 'Concrete' }, r: 2.4, E: 30 },
+    { n: { ar: 'Al₂O₃', de: 'Al₂O₃', en: 'Al₂O₃' }, r: 3.9, E: 380 }, { n: { ar: 'بولي أميد', de: 'Polyamid', en: 'Polyamide' }, r: 1.14, E: 2.8 }
+  ];
+  const MODES = [{ k: 1, f: 'E / ρ', t: { ar: 'قضيب شد', de: 'Zugstab', en: 'Tie rod' } }, { k: 2, f: 'E½ / ρ', t: { ar: 'عارضة', de: 'Balken', en: 'Beam' } }, { k: 3, f: 'E⅓ / ρ', t: { ar: 'لوح', de: 'Platte', en: 'Plate' } }];
+  const { fig, side } = labShell(el, 'ashby',
+    { ar: 'اختر نوع الحمل. الخط الذهبي يمر بأفضل مادة؛ كل مادة على الخط نفسه متساوية الجودة، وكل ما فوقه أفضل.', de: 'Wähle den Lastfall. Die goldene Linie läuft durch den besten Werkstoff; alles auf derselben Linie ist gleich gut, alles darüber besser.', en: 'Pick the load case. The gold line passes through the best material; anything on the same line is equally good, anything above is better.' },
+    segBtns(MODES.map(m => `${ml(m.t, 'ml-i')} <span dir="ltr">${m.f}</span>`)) + '<div class="read" id="ashRank"></div>');
+  const W = 560, H = 380, L = 56, R = 16, T = 16, B = 44;
+  const xr = [0.4, 12], yr = [1, 600];
+  const X = r => L + (log10(r) - log10(xr[0])) / (log10(xr[1]) - log10(xr[0])) * (W - L - R);
+  const Y = e => H - B - (log10(e) - log10(yr[0])) / (log10(yr[1]) - log10(yr[0])) * (H - T - B);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Ashby: E über ρ"><defs><clipPath id="ashClip"><rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}"/></clipPath></defs>`;
+  [0.5, 1, 2, 5, 10].forEach(v => { s += `<line x1="${X(v)}" x2="${X(v)}" y1="${T}" y2="${H - B}" stroke="rgb(255 255 255 / .08)"/><text x="${X(v)}" y="${H - B + 18}" fill="rgb(255 255 255 / .55)" font-size="12" text-anchor="middle" class="mono">${v}</text>`; });
+  [1, 10, 100].forEach(v => { s += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgb(255 255 255 / .08)"/><text x="${L - 8}" y="${Y(v) + 4}" fill="rgb(255 255 255 / .55)" font-size="12" text-anchor="end" class="mono">${v}</text>`; });
+  s += `<text x="${(W + L) / 2}" y="${H - 6}" fill="rgb(255 255 255 / .7)" font-size="12" text-anchor="middle" class="mono">ρ [g/cm³]</text><text transform="translate(14 ${(H - B + T) / 2}) rotate(-90)" fill="rgb(255 255 255 / .7)" font-size="12" text-anchor="middle" class="mono">E [GPa]</text>`;
+  s += `<line id="ashLine" clip-path="url(#ashClip)" stroke="#E2A13B" stroke-width="2" stroke-dasharray="6 5"/><polygon id="ashBetter" clip-path="url(#ashClip)" fill="rgb(226 161 59 / .08)"/>`;
+  M.forEach((m, i) => { s += `<g data-m="${i}"><circle cx="${X(m.r)}" cy="${Y(m.E)}" r="6" fill="#fff" stroke="#0E1A2B" stroke-width="1.5"/><text x="${X(m.r) + (m.lx ?? 9)}" y="${Y(m.E) + (m.ly ?? -7)}"${m.end ? ' text-anchor="end"' : ''} fill="rgb(255 255 255 / .85)" font-size="12">${triS(l => m.n[l])}</text></g>`; });
+  fig.innerHTML = s + '</svg>';
+  const line = $('#ashLine', fig), better = $('#ashBetter', fig), rank = $('#ashRank', side);
+  const show = (mi) => {
+    const k = MODES[mi].k;
+    const sc = M.map((m, i) => ({ i, v: Math.pow(m.E, 1 / k) / m.r })).sort((a, b) => b.v - a.v);
+    const best = M[sc[0].i];
+    // E = (M ρ)^k  → log E = k log ρ + k log M
+    const Ma = sc[0].v, e = r => Math.pow(Ma * r, k);
+    const x1 = xr[0], x2 = xr[1];
+    line.setAttribute('x1', X(x1)); line.setAttribute('y1', Y(e(x1))); line.setAttribute('x2', X(x2)); line.setAttribute('y2', Y(e(x2)));
+    better.setAttribute('points', `${X(x1)},${Y(e(x1))} ${X(x2)},${Y(e(x2))} ${X(x1)},${Y(1e6)}`);
+    fig.querySelectorAll('[data-m] circle').forEach(c => { const top = sc.slice(0, 3).some(o => o.i === +c.parentNode.dataset.m); c.setAttribute('fill', top ? '#E2A13B' : '#fff'); });
+    rank.innerHTML = sc.slice(0, 5).map((o, j) => `<div><span>${j + 1}. ${tri(l => M[o.i].n[l])}</span><b>${tri(l => fmt(o.v, 2, l))}</b></div>`).join('');
+  };
+  segWire($('.seg', side), show); show(0);
+}
+
+/* ---------- 03 Unit cells ---------- */
+function labCells(el) {
+  const C = [
+    { k: 'krz', n: 2, kz: 8, pd: 0.68, a: 'a = 4r/√3', ex: 'α-Fe, Cr, Mo, W, V', t: { ar: 'مكعب مركزي الجسم', de: 'kubisch-raumzentriert', en: 'body-centred cubic' } },
+    { k: 'kfz', n: 4, kz: 12, pd: 0.74, a: 'a = 2√2·r', ex: 'γ-Fe, Al, Cu, Ni, Au', t: { ar: 'مكعب مركزي الأوجه', de: 'kubisch-flächenzentriert', en: 'face-centred cubic' } },
+    { k: 'hdp', n: 6, kz: 12, pd: 0.74, a: 'c/a ≈ 1.633', ex: 'Mg, α-Ti, Zn, Co', t: { ar: 'سداسي متراص', de: 'hexagonal dichteste Packung', en: 'hexagonal close-packed' } }
+  ];
+  const { fig, side } = labShell(el, 'cells',
+    { ar: 'الذرات الذهبية هي التي تميّز كل شبكة عن المكعب البسيط. كلما زادت الذرات المتلامسة (عدد التنسيق KZ) زادت كثافة التعبئة.', de: 'Die goldenen Atome unterscheiden jedes Gitter vom einfachen Würfel. Mehr Nachbarn (Koordinationszahl KZ) bedeutet dichtere Packung.', en: 'The gold atoms are what distinguish each lattice from a simple cube. More nearest neighbours (coordination number) means denser packing.' },
+    segBtns(C.map(c => c.k), 'mono') + '<div class="read" id="cellRead"></div>');
+  const S = 170, ox = 150, oy = 300, dx = 90, dy = -62;
+  const P = (x, y, z) => [ox + x * S + z * dx, oy - y * S + z * dy];
+  const draw = (i) => {
+    const c = C[i]; let atoms = [], edges = [];
+    if (c.k !== 'hdp') {
+      const cor = []; for (const x of [0, 1]) for (const y of [0, 1]) for (const z of [0, 1]) cor.push([x, y, z, 0]);
+      atoms = cor;
+      if (c.k === 'krz') atoms = atoms.concat([[.5, .5, .5, 1]]);
+      else atoms = atoms.concat([[.5, .5, 0, 1], [.5, .5, 1, 1], [0, .5, .5, 1], [1, .5, .5, 1], [.5, 0, .5, 1], [.5, 1, .5, 1]]);
+      const e = [[0,0,0,1,0,0],[0,0,0,0,1,0],[0,0,0,0,0,1],[1,0,0,1,1,0],[1,0,0,1,0,1],[0,1,0,1,1,0],[0,1,0,0,1,1],[0,0,1,1,0,1],[0,0,1,0,1,1],[1,1,0,1,1,1],[1,0,1,1,1,1],[0,1,1,1,1,1]];
+      edges = e.map(a => [P(a[0], a[1], a[2]), P(a[3], a[4], a[5]), (a[2] + a[5]) / 2]);
+    } else {
+      const hex = (y) => Array.from({ length: 6 }, (_, k) => [.5 + .5 * Math.cos(k * Math.PI / 3), y, .5 + .5 * Math.sin(k * Math.PI / 3)]);
+      const top = hex(1.05), bot = hex(0);
+      atoms = top.map(p => [...p, 0]).concat(bot.map(p => [...p, 0]), [[.5, 1.05, .5, 0], [.5, 0, .5, 0]]);
+      [0, 2, 4].forEach(k => { const a = k * Math.PI / 3 + Math.PI / 3; atoms.push([.5 + .29 * Math.cos(a), .525, .5 + .29 * Math.sin(a), 1]); });
+      for (let k = 0; k < 6; k++) { const n = (k + 1) % 6; edges.push([P(...top[k]), P(...top[n]), (top[k][2] + top[n][2]) / 2], [P(...bot[k]), P(...bot[n]), (bot[k][2] + bot[n][2]) / 2], [P(...top[k]), P(...bot[k]), top[k][2]]); }
+    }
+    atoms.sort((a, b) => b[2] - a[2]);
+    let s = `<svg viewBox="0 0 560 380" role="img" aria-label="${c.k}">`;
+    edges.forEach(([a, b, z]) => { s += `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="rgb(255 255 255 / ${z > .6 ? .25 : .55})" stroke-width="1.4"${z > .6 ? ' stroke-dasharray="4 4"' : ''}/>`; });
+    atoms.forEach(([x, y, z, sp]) => { const [px, py] = P(x, y, z); const op = 1 - z * .35; s += `<circle cx="${px}" cy="${py}" r="${sp ? 17 : 15}" fill="${sp ? '#E2A13B' : '#DDE3E8'}" fill-opacity="${op}" stroke="#0E1A2B" stroke-width="1.5"/>`; });
+    s += `<text x="24" y="40" fill="#fff" font-size="22" font-weight="600" class="mono">${c.k}</text><text x="24" y="64" fill="rgb(255 255 255 / .65)" font-size="13">${triS(l => c.t[l])}</text></svg>`;
+    fig.innerHTML = s;
+    $('#cellRead', side).innerHTML =
+      `<div><span>${ml({ ar: 'ذرات في الخلية n', de: 'Atome je Zelle n', en: 'atoms per cell n' }, 'ml-i')}</span><b>${c.n}</b></div>` +
+      `<div><span>${ml({ ar: 'عدد التنسيق KZ', de: 'Koordinationszahl KZ', en: 'coordination number' }, 'ml-i')}</span><b>${c.kz}</b></div>` +
+      `<div><span>${ml({ ar: 'كثافة التعبئة PD', de: 'Packungsdichte PD', en: 'packing factor' }, 'ml-i')}</span><b>${tri(l => fmt(c.pd, 2, l))}</b></div>` +
+      `<div><span>${ml({ ar: 'ثابت الشبكة', de: 'Gitterkonstante', en: 'lattice parameter' }, 'ml-i')}</span><b>${tri(l => l === 'de' ? deNum(c.a) : c.a)}</b></div>` +
+      `<div><span>${ml({ ar: 'أمثلة', de: 'Beispiele', en: 'examples' }, 'ml-i')}</span><b style="font-size:13px">${c.ex}</b></div>`;
+  };
+  segWire($('.seg', side), draw); draw(0);
+}
+
+/* ---------- 04 Tensile data and σ-ε model (used by utm3d.js) ---------- */
+const TS = (() => {
+  const MAT = [
+    { k: 'S235JR', E: 210000, type: 'luders', ReH: 290, ReL: 270, eL: 2.0, Rm: 430, Ag: 18, A: 28 },
+    { k: 'C45+QT', E: 210000, type: 'cont', Rp: 490, Rm: 700, Ag: 7, A: 16 },
+    { k: 'EN AW-6082 T6', E: 70000, type: 'cont', Rp: 260, Rm: 310, Ag: 6, A: 10 },
+    { k: 'EN-GJL-250', E: 110000, type: 'brittle', Rm: 250, A: 0.5 }
+  ];
+  const sigma = (m, e) => {              // e in %
+    if (m.type === 'brittle') return m.Rm * (1 - Math.pow(1 - Math.min(e, m.A) / m.A, 1.6));
+    const neck = (e) => { const t = (e - m.Ag) / (m.A - m.Ag); return m.Rm - 0.22 * m.Rm * t * t; };
+    if (m.type === 'luders') {
+      const ey = m.ReH / m.E * 100;
+      if (e <= ey) return m.E * e / 100;
+      if (e <= ey + 0.08) return m.ReH - (m.ReH - m.ReL) * (e - ey) / 0.08;
+      if (e <= m.eL) return m.ReL + 4 * Math.sin((e - ey) * 40);
+      if (e <= m.Ag) { const t = (e - m.eL) / (m.Ag - m.eL); return m.ReL + (m.Rm - m.ReL) * (1 - Math.pow(1 - t, 2)); }
+      return neck(e);
+    }
+    const e1 = 0.75 * m.Rp / m.E * 100, e2 = m.Rp / m.E * 100 + 0.2;
+    if (e <= e1) return m.E * e / 100;
+    if (e <= e2) { const t = (e - e1) / (e2 - e1); return 0.75 * m.Rp + 0.25 * m.Rp * (1 - Math.pow(1 - t, 2)); }
+    if (e <= m.Ag) { const t = (e - e2) / (m.Ag - e2); return m.Rp + (m.Rm - m.Rp) * (1 - Math.pow(1 - t, 2.2)); }
+    return neck(e);
+  };
+  return { MAT, sigma };
+})();
+
+/* ---------- 05 Vickers ---------- */
+function labVickers(el) {
+  const { fig, side } = labShell(el, 'vickers',
+    { ar: 'أدخل قطرَي البصمة بالمليمتر واختر قوة الاختبار. يُحسب HV من متوسط القطرين.', de: 'Beide Eindruckdiagonalen in mm eingeben und Prüfkraft wählen. HV aus dem Mittelwert der Diagonalen.', en: 'Enter both indent diagonals in mm and choose the test force. HV uses the mean diagonal.' },
+    `<div class="num-in">
+      <label>${ml({ ar: 'القوة', de: 'Prüfkraft', en: 'Force' }, 'ml-i')}<select id="hvF"><option value="9.807">HV1 · 9.807 N</option><option value="98.07" selected>HV10 · 98.07 N</option><option value="294.2">HV30 · 294.2 N</option></select></label>
+      <span></span>
+      <label>d₁ [mm]<input id="hvD1" type="number" min="0.02" max="2" step="0.005" value="0.300" inputmode="decimal" /></label>
+      <label>d₂ [mm]<input id="hvD2" type="number" min="0.02" max="2" step="0.005" value="0.306" inputmode="decimal" /></label>
+     </div><div class="read" id="hvRead" aria-live="polite"></div>`);
+  fig.innerHTML = `<svg viewBox="0 0 560 330" role="img" aria-label="Vickers">
+    <g transform="translate(150 165)">
+      <path d="M0 -120 L60 -10 L0 0 L-60 -10Z" fill="#DDE3E8" stroke="#0E1A2B" stroke-width="1.5"/><path d="M0 -120 L0 0" stroke="#0E1A2B"/>
+      <path d="M-28 -48 A 40 40 0 0 1 28 -48" fill="none" stroke="#E2A13B" stroke-width="1.5"/><text x="0" y="-58" fill="#E2A13B" font-size="14" text-anchor="middle" class="mono">136°</text>
+      <path d="M-120 0 H120" stroke="rgb(255 255 255 / .4)"/><path d="M-120 0 v60 H120 V0" fill="rgb(255 255 255 / .05)"/>
+      <text x="0" y="-136" fill="#fff" font-size="13" text-anchor="middle" class="mono">F</text><path d="M0 -150 v-0" stroke="#fff"/>
+    </g>
+    <g transform="translate(410 165)" id="hvImp"></g>
+  </svg>`;
+  const F = $('#hvF', side), d1 = $('#hvD1', side), d2 = $('#hvD2', side), read = $('#hvRead', side), imp = $('#hvImp', fig);
+  const calc = () => {
+    const f = parseFloat(F.value), a = parseFloat(d1.value), b = parseFloat(d2.value);
+    if (!(a > 0 && b > 0)) { read.innerHTML = ''; return; }
+    const d = (a + b) / 2, hv = 0.1891 * f / (d * d);
+    const lbl = F.selectedOptions[0].textContent.split(' ')[0];
+    const k = Math.min(1, 0.55 / Math.max(a, b)) * 160;
+    imp.innerHTML = `<path d="M0 ${-b * k / 2} L${a * k / 2} 0 L0 ${b * k / 2} L${-a * k / 2} 0Z" fill="rgb(226 161 59 / .2)" stroke="#E2A13B" stroke-width="2"/>
+      <path d="M${-a * k / 2} 0 H${a * k / 2} M0 ${-b * k / 2} V${b * k / 2}" stroke="#fff" stroke-dasharray="3 3"/>
+      <text x="0" y="${b * k / 2 + 26}" fill="rgb(255 255 255 / .7)" font-size="12" text-anchor="middle" class="mono">d = ${d.toFixed(3)} mm</text>`;
+    read.innerHTML = `<div><span>d = (d₁ + d₂)/2</span><b>${tri(l => fmt(d, 3, l))} mm</b></div>
+      <div><span>${ml({ ar: 'الصلادة', de: 'Härte', en: 'Hardness' }, 'ml-i')}</span><b style="font-size:22px;color:#E2A13B">${tri(l => fmt(hv, 0, l))} ${lbl}</b></div>
+      <div><span>R<sub>m</sub> ≈ 3.3 · HV</span><b>≈ ${Math.round(hv * 3.3 / 10) * 10} MPa</b></div>`;
+  };
+  [F, d1, d2].forEach(x => x.addEventListener('input', calc)); calc();
+}
+
+/* ---------- 06 Diffusion / carburising ---------- */
+function labDiffusion(el) {
+  const { fig, side } = labShell(el, 'diffusion',
+    { ar: 'كربنة فولاذ C15 (0.15 % C) بسطح 0.8 % C. غيّر الحرارة والزمن وراقب ملف الكربون. العمق عند 0.35 % C تقدير لعمق التقسية.', de: 'Aufkohlen eines C15 (0,15 % C) mit 0,8 % C an der Oberfläche. T und t ändern und das Kohlenstoffprofil beobachten. Die Tiefe bei 0,35 % C ist ein Richtwert für die Einsatzhärtungstiefe.', en: 'Carburising a C15 (0.15 % C) with 0.8 % C at the surface. Change T and t and watch the carbon profile. Depth at 0.35 % C is an estimate of case depth.' },
+    `<div class="rng"><label for="dfT"><span>T</span><output id="dfTo"></output></label><input id="dfT" type="range" min="850" max="1000" step="5" value="925" /></div>
+     <div class="rng"><label for="dft"><span>t</span><output id="dfto"></output></label><input id="dft" type="range" min="0.5" max="16" step="0.5" value="4" /></div>
+     <div class="read" id="dfRead" aria-live="polite"></div>`);
+  const W = 560, H = 330, L = 58, R = 18, T = 18, B = 44, XM = 2.5, cs = 0.8, c0 = 0.15;
+  const X = x => L + x / XM * (W - L - R), Y = c => H - B - c / 1.0 * (H - T - B);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="c(x)">`;
+  for (let v = 0; v <= XM; v += 0.5) s += `<line x1="${X(v)}" x2="${X(v)}" y1="${T}" y2="${H - B}" stroke="rgb(255 255 255 / .07)"/><text x="${X(v)}" y="${H - B + 18}" text-anchor="middle" font-size="12" fill="rgb(255 255 255 / .55)" class="mono">${v}</text>`;
+  for (let v = 0; v <= 1.0001; v += 0.2) s += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgb(255 255 255 / .07)"/><text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end" font-size="12" fill="rgb(255 255 255 / .55)" class="mono">${v.toFixed(1)}</text>`;
+  s += `<line x1="${L}" x2="${W - R}" y1="${Y(.35)}" y2="${Y(.35)}" stroke="rgb(226 161 59 / .5)" stroke-dasharray="4 4"/><text x="${W - R - 4}" y="${Y(.35) - 6}" text-anchor="end" font-size="11" fill="#E2A13B" class="mono">0.35 % C</text>`;
+  s += `<text x="${(W + L) / 2}" y="${H - 6}" text-anchor="middle" font-size="12" fill="rgb(255 255 255 / .7)" class="mono">x [mm]</text><text transform="translate(14 ${(H - B + T) / 2}) rotate(-90)" text-anchor="middle" font-size="12" fill="rgb(255 255 255 / .7)" class="mono">c [% C]</text>`;
+  s += `<path id="dfFill" fill="rgb(226 161 59 / .15)"/><path id="dfCurve" fill="none" stroke="#E2A13B" stroke-width="3"/><line id="dfMark" stroke="#fff" stroke-dasharray="3 4"/><circle id="dfDot" r="6" fill="#fff" stroke="#E2A13B" stroke-width="3"/></svg>`;
+  fig.innerHTML = s;
+  const erf = (x) => { const t = 1 / (1 + 0.3275911 * Math.abs(x)); const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x); return x >= 0 ? y : -y; };
+  const sT = $('#dfT', side), st = $('#dft', side);
+  const sci = (v, l) => { const e = Math.floor(Math.log10(v)); const m = v / Math.pow(10, e); return `${fmt(m, 2, l)}·10<sup>${e}</sup>`; };
+  const upd = () => {
+    const Tc = +sT.value, th = +st.value, D = 2.3e-5 * Math.exp(-148000 / (8.314 * (Tc + 273.15))), tsec = th * 3600;
+    const sq = Math.sqrt(D * tsec) * 1000; // mm
+    const c = x => c0 + (cs - c0) * (1 - erf(x / (2 * sq)));
+    let d = '', f = `M${X(0)} ${Y(0)}`;
+    for (let i = 0; i <= 200; i++) { const x = XM * i / 200; const p = `${X(x).toFixed(1)} ${Y(c(x)).toFixed(1)}`; d += (i ? ' L' : 'M') + p; f += ' L' + p; }
+    f += ` L${X(XM)} ${Y(0)}Z`;
+    $('#dfCurve', fig).setAttribute('d', d); $('#dfFill', fig).setAttribute('d', f);
+    const z = 0.7197, xh = 2 * z * sq; // erfc(z) = (0.35-0.15)/(0.65) = 0.3077
+    const mk = $('#dfMark', fig); mk.setAttribute('x1', X(Math.min(xh, XM))); mk.setAttribute('x2', X(Math.min(xh, XM))); mk.setAttribute('y1', Y(.35)); mk.setAttribute('y2', H - B);
+    const dot = $('#dfDot', fig); dot.setAttribute('cx', X(Math.min(xh, XM))); dot.setAttribute('cy', Y(.35));
+    $('#dfTo', side).textContent = Tc + ' °C'; $('#dfto', side).innerHTML = tri(l => fmt(th, 1, l) + ' h');
+    $('#dfRead', side).innerHTML = `<div><span>D</span><b>${tri(l => sci(D, l))} m²/s</b></div>
+      <div><span>x ≈ √(D·t)</span><b>${tri(l => fmt(sq, 2, l))} mm</b></div>
+      <div><span>${ml({ ar: 'العمق عند 0.35 % C', de: 'Tiefe bei 0,35 % C', en: 'depth at 0.35 % C' }, 'ml-i')}</span><b style="color:#E2A13B">${tri(l => fmt(xh, 2, l))} mm</b></div>`;
+  };
+  [sT, st].forEach(x => x.addEventListener('input', upd)); upd();
+}
+
+/* ---------- 08 Fe-C ---------- */
+function labFeC(el) {
+  const { fig, side } = labShell(el, 'fec',
+    { ar: 'انقر أو اسحب داخل المخطط، أو استخدم المنزلقين. الجزء الخاص بالفولاذ مبسّط بخطوط مستقيمة.', de: 'Ins Diagramm klicken oder ziehen, oder die Regler nutzen. Stahlecke vereinfacht mit geraden Linien.', en: 'Click or drag in the diagram, or use the sliders. Steel corner simplified with straight lines.' },
+    segBtns(['C15 · 0.15', 'C45 · 0.45', 'C80 · 0.8', '100Cr6 · 1.0'].map(s => `<span dir="ltr">${s}</span>`), 'mono') +
+    `<div class="rng"><label for="fcC"><span>c</span><output id="fcCo"></output></label><input id="fcC" type="range" min="0" max="2.2" step="0.01" value="0.45" /></div>
+     <div class="rng"><label for="fcT"><span>T</span><output id="fcTo"></output></label><input id="fcT" type="range" min="600" max="1200" step="1" value="680" /></div>
+     <div class="result" id="fcRes" aria-live="polite"></div><div class="bars" id="fcBars"></div>`);
+  const W = 560, H = 400, L = 58, R = 18, T = 16, B = 44, CM = 2.2, T0 = 600, T1 = 1200;
+  const X = c => L + c / CM * (W - L - R), Y = t => H - B - (t - T0) / (T1 - T0) * (H - T - B);
+  const A3 = c => 911 - 188 * c / 0.8, Acm = c => 723 + 424 * (c - 0.8) / 1.26, sol = t => 2.06 * (1536 - t) / 389;
+  const aMax = t => t >= 723 ? 0.02 * (911 - t) / 188 : 0.02 * Math.max(t - 20, 0) / 703;
+  const pts = a => a.map(p => `${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join(' ');
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Fe-Fe3C" style="cursor:crosshair">`;
+  s += `<polygon points="${pts([[0, T1], [0, 911], [0.8, 723], [2.06, 1147], [sol(T1), T1]])}" fill="rgb(62 124 177 / .28)"/>`;
+  s += `<polygon points="${pts([[0, 911], [0.02, 723], [0.8, 723]])}" fill="rgb(62 124 177 / .14)"/>`;
+  s += `<polygon points="${pts([[0.8, 723], [2.06, 1147], [2.06, 723]])}" fill="rgb(226 161 59 / .16)"/>`;
+  s += `<polygon points="${pts([[0, T0], [2.06, T0], [2.06, 723], [0, 723]])}" fill="rgb(255 255 255 / .05)"/>`;
+  s += `<polygon points="${pts([[2.06, T0], [CM, T0], [CM, T1], [2.06, T1]])}" fill="url(#hatch)"/>`;
+  s += `<defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="rgb(255 255 255 / .12)" stroke-width="2"/></pattern></defs>`;
+  for (let c = 0; c <= 2.0001; c += 0.4) s += `<text x="${X(c)}" y="${H - B + 18}" text-anchor="middle" font-size="12" fill="rgb(255 255 255 / .55)" class="mono">${c.toFixed(1)}</text>`;
+  for (let t = 600; t <= 1200; t += 100) s += `<line x1="${L}" x2="${W - R}" y1="${Y(t)}" y2="${Y(t)}" stroke="rgb(255 255 255 / .06)"/><text x="${L - 8}" y="${Y(t) + 4}" text-anchor="end" font-size="12" fill="rgb(255 255 255 / .55)" class="mono">${t}</text>`;
+  const ln = 'stroke="#fff" stroke-width="2" fill="none"';
+  s += `<polyline points="${pts([[0, 911], [0.8, 723], [2.06, 1147]])}" ${ln}/><polyline points="${pts([[0.02, 723], [CM, 723]])}" ${ln}/><polyline points="${pts([[0, 911], [0.02, 723], [0.008, T0]])}" ${ln}/><polyline points="${pts([[2.06, 1147], [sol(T1), T1]])}" ${ln}/><polyline points="${pts([[2.06, 1147], [CM, 1147]])}" ${ln}/><line x1="${X(2.06)}" x2="${X(2.06)}" y1="${Y(T0)}" y2="${Y(1147)}" stroke="rgb(255 255 255 / .35)" stroke-dasharray="4 4"/>`;
+  const lab = (x, y, t, o = '', fill = '#fff') => `<text x="${x}" y="${y}" font-size="13" fill="${fill}" ${o}>${t}</text>`;
+  s += lab(X(0.7), Y(1010), 'γ', 'font-size="22" font-weight="600"') + lab(X(0.18), Y(770), 'α+γ', 'class="mono"') + lab(X(1.42), Y(820), 'γ+Fe₃C', 'class="mono"') + lab(X(0.95), Y(650), 'α+Fe₃C', 'class="mono"') + lab(X(1.82), Y(1185), 'L+γ', 'class="mono" font-size="11"');
+  s += `<text transform="translate(${X(2.14)} ${Y(880)}) rotate(-90)" font-size="11" fill="rgb(255 255 255 / .6)" text-anchor="middle">${triS(l => ({ ar: 'حديد زهر', de: 'Gusseisen', en: 'cast iron' })[l])}</text>`;
+  s += `<circle cx="${X(0.8)}" cy="${Y(723)}" r="4" fill="#E2A13B"/>${lab(X(0.8) + 6, Y(723) + 16, 'S 0.8 / 723', 'class="mono" font-size="11"', '#E2A13B')}`;
+  s += `<circle cx="${X(2.06)}" cy="${Y(1147)}" r="4" fill="#E2A13B"/>${lab(X(2.06) - 6, Y(1147) - 8, 'E 2.06 / 1147', 'class="mono" font-size="11" text-anchor="end"', '#E2A13B')}`;
+  s += lab(X(0.02) + 6, Y(911) - 4, 'G 911', 'class="mono" font-size="11"', 'rgb(255 255 255 / .7)') + lab(X(1.6), Y(723) - 6, 'A₁ 723 °C', 'class="mono" font-size="11"', 'rgb(255 255 255 / .7)') + lab(X(0.3), Y(A3(0.3)) - 8, 'A₃', 'class="mono" font-size="12"') + lab(X(1.3), Y(Acm(1.3)) - 8, 'Acm', 'class="mono" font-size="12"');
+  s += `<text x="${(W + L) / 2}" y="${H - 6}" text-anchor="middle" font-size="12" fill="rgb(255 255 255 / .7)" class="mono">c [Masse-% C]</text><text transform="translate(14 ${(H - B + T) / 2}) rotate(-90)" text-anchor="middle" font-size="12" fill="rgb(255 255 255 / .7)" class="mono">T [°C]</text>`;
+  s += `<line id="fcTie" stroke="#E2A13B" stroke-width="2"/><circle id="fcDot" r="8" fill="#fff" stroke="#E2A13B" stroke-width="3"/><rect id="fcHit" x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent"/></svg>`;
+  fig.innerHTML = s;
+  const svg = $('svg', fig), sc = $('#fcC', side), sTt = $('#fcT', side);
+  const P = (ar, de, en) => ({ ar, de, en });
+  const bar = (name, v) => `<div class="bar"><span>${ml(name, 'ml-i')}</span><b>${tri(l => fmt(v * 100, 1, l))} %</b><i><span style="width:${(v * 100).toFixed(1)}%"></span></i></div>`;
+  const N = {
+    a: P('فيريت α', 'Ferrit α', 'ferrite α'), g: P('أوستنيت γ', 'Austenit γ', 'austenite γ'), fe: P('سمنتيت Fe₃C', 'Zementit Fe₃C', 'cementite Fe₃C'),
+    p: P('بيرليت', 'Perlit', 'pearlite'), pa: P('فيريت أولي', 'voreutektoider Ferrit', 'proeutectoid ferrite'), sz: P('سمنتيت ثانوي', 'Sekundärzementit', 'secondary cementite')
+  };
+  const upd = (c, t) => {
+    c = Math.min(Math.max(c, 0), CM); t = Math.min(Math.max(t, T0), T1);
+    sc.value = c; sTt.value = Math.round(t);
+    const dot = $('#fcDot', fig); dot.setAttribute('cx', X(c)); dot.setAttribute('cy', Y(t));
+    const tie = $('#fcTie', fig); tie.setAttribute('x1', 0); tie.setAttribute('x2', 0); tie.setAttribute('y1', 0); tie.setAttribute('y2', 0);
+    $('#fcCo', side).innerHTML = tri(l => fmt(c, 2, l) + ' % C'); $('#fcTo', side).textContent = Math.round(t) + ' °C';
+    let name, note = '', bars = '';
+    const setTie = (c1, c2) => { tie.setAttribute('x1', X(c1)); tie.setAttribute('x2', X(Math.min(c2, CM))); tie.setAttribute('y1', Y(t)); tie.setAttribute('y2', Y(t)); };
+    if (c > 2.06) { name = P('منطقة حديد الزهر', 'Gusseisenbereich', 'cast iron range'); note = P('أكثر من 2.06 % C ← الفصل 11', 'über 2,06 % C → Kapitel 11', 'above 2.06 % C → chapter 11'); }
+    else if (t > 1147 && c > sol(t)) { name = P('مصهور + أوستنيت', 'Schmelze + Austenit', 'liquid + austenite'); }
+    else if (t >= 723 && ((c <= 0.8 && t >= A3(c)) || (c > 0.8 && t >= Acm(c)))) { name = P('أوستنيت γ (kfz)', 'Austenit γ (kfz)', 'austenite γ (FCC)'); note = P('منطقة الأوستنة: من هنا يبدأ الإخماد للتقسية', 'Austenitgebiet: von hier aus wird zum Härten abgeschreckt', 'austenite field: quench from here to harden'); bars = bar(N.g, 1); }
+    else if (t >= 723 && c <= aMax(t)) { name = P('فيريت α', 'Ferrit α', 'ferrite α'); bars = bar(N.a, 1); }
+    else if (t > 723 && c <= 0.8) {
+      const ca = aMax(t), cg = 0.8 * (911 - t) / 188, wg = (c - ca) / (cg - ca); setTie(ca, cg);
+      name = P('فيريت + أوستنيت', 'Ferrit + Austenit', 'ferrite + austenite');
+      note = { ar: `قاعدة الرافعة على الخط الأفقي: α عند ${fmt(ca, 3, 'ar')} %، γ عند ${fmt(cg, 2, 'ar')} % C`, de: `Hebelgesetz auf der Konode: α bei ${fmt(ca, 3, 'de')} %, γ bei ${fmt(cg, 2, 'de')} % C`, en: `Lever rule on the tie line: α at ${fmt(ca, 3, 'en')} %, γ at ${fmt(cg, 2, 'en')} % C` };
+      bars = bar(N.a, 1 - wg) + bar(N.g, wg);
+    } else if (t > 723) {
+      const cg = 0.8 + (t - 723) * 1.26 / 424, wf = (c - cg) / (6.67 - cg); setTie(cg, 6.67);
+      name = P('أوستنيت + سمنتيت ثانوي', 'Austenit + Sekundärzementit', 'austenite + secondary cementite');
+      note = { ar: `γ عند ${fmt(cg, 2, 'ar')} % C، وFe₃C عند 6.67 % C`, de: `γ bei ${fmt(cg, 2, 'de')} % C, Fe₃C bei 6,67 % C`, en: `γ at ${fmt(cg, 2, 'en')} % C, Fe₃C at 6.67 % C` };
+      bars = bar(N.g, 1 - wf) + bar(N.fe, wf);
+    } else {
+      const wfe = (c - 0.02) / 6.65;
+      if (c < 0.79) { const wp = Math.max(0, (c - 0.02) / 0.78); name = P('فيريت + بيرليت (تحت أيوتكتويدي)', 'Ferrit + Perlit (untereutektoid)', 'ferrite + pearlite (hypoeutectoid)'); bars = bar(N.pa, 1 - wp) + bar(N.p, wp); }
+      else if (c <= 0.81) { name = P('بيرليت (أيوتكتويدي)', 'Perlit (eutektoid)', 'pearlite (eutectoid)'); bars = bar(N.p, 1); }
+      else { const wp = (6.67 - c) / 5.87; name = P('بيرليت + سمنتيت ثانوي (فوق أيوتكتويدي)', 'Perlit + Sekundärzementit (übereutektoid)', 'pearlite + secondary cementite (hypereutectoid)'); bars = bar(N.p, wp) + bar(N.sz, 1 - wp); }
+      note = { ar: `البنية تحت A₁. الأطوار فقط: فيريت ${fmt((1 - Math.max(wfe, 0)) * 100, 1, 'ar')} %، Fe₃C ${fmt(Math.max(wfe, 0) * 100, 1, 'ar')} %`, de: `Gefüge unter A₁. Nur Phasen: Ferrit ${fmt((1 - Math.max(wfe, 0)) * 100, 1, 'de')} %, Fe₃C ${fmt(Math.max(wfe, 0) * 100, 1, 'de')} %`, en: `Microstructure below A₁. Phases only: ferrite ${fmt((1 - Math.max(wfe, 0)) * 100, 1, 'en')} %, Fe₃C ${fmt(Math.max(wfe, 0) * 100, 1, 'en')} %` };
+    }
+    $('#fcRes', side).innerHTML = `<strong>${ml(name, 'ml-i')}</strong>${note ? `<br>${ml(note, 'ml-i')}` : ''}`;
+    $('#fcBars', side).innerHTML = bars;
+  };
+  const fromEvt = (e) => { const r = svg.getBoundingClientRect(); const k = W / r.width; const x = (e.clientX - r.left) * k, y = (e.clientY - r.top) * k; upd((x - L) / (W - L - R) * CM, T0 + (H - B - y) / (H - T - B) * (T1 - T0)); };
+  let drag = false;
+  svg.addEventListener('pointerdown', e => { drag = true; svg.setPointerCapture(e.pointerId); fromEvt(e); });
+  svg.addEventListener('pointermove', e => { if (drag) fromEvt(e); });
+  svg.addEventListener('pointerup', () => { drag = false; });
+  sc.addEventListener('input', () => upd(+sc.value, +sTt.value)); sTt.addEventListener('input', () => upd(+sc.value, +sTt.value));
+  const pre = [0.15, 0.45, 0.8, 1.0];
+  segWire($('.seg', side), i => upd(pre[i], +sTt.value)); upd(0.15, 680);
+}
+
+/* ---------- 09 Designation decoder ---------- */
+function labDesignation(el) {
+  const F4 = 'Cr Co Mn Ni Si W'.split(' '), F10 = 'Al Be Cu Mo Nb Pb Ta Ti V Zr'.split(' '), F100 = 'Ce N P S'.split(' ');
+  const fac = s => F4.includes(s) ? 4 : F10.includes(s) ? 10 : F100.includes(s) ? 100 : s === 'B' ? 1000 : null;
+  const EL = { Cr: P('كروم', 'Chrom', 'chromium'), Ni: P('نيكل', 'Nickel', 'nickel'), Mo: P('موليبدنوم', 'Molybdän', 'molybdenum'), Mn: P('منغنيز', 'Mangan', 'manganese'), V: P('فاناديوم', 'Vanadium', 'vanadium'), Si: P('سيليكون', 'Silizium', 'silicon'), W: P('تنغستن', 'Wolfram', 'tungsten'), Co: P('كوبالت', 'Kobalt', 'cobalt'), Al: P('ألمنيوم', 'Aluminium', 'aluminium'), Cu: P('نحاس', 'Kupfer', 'copper'), Ti: P('تيتانيوم', 'Titan', 'titanium'), Nb: P('نيوبيوم', 'Niob', 'niobium'), B: P('بورون', 'Bor', 'boron'), N: P('نيتروجين', 'Stickstoff', 'nitrogen'), S: P('كبريت', 'Schwefel', 'sulphur'), P: P('فوسفور', 'Phosphor', 'phosphorus'), Pb: P('رصاص', 'Blei', 'lead'), Zr: P('زركونيوم', 'Zirkonium', 'zirconium'), Ta: P('تنتالوم', 'Tantal', 'tantalum'), Be: P('بيريليوم', 'Beryllium', 'beryllium'), Ce: P('سيريوم', 'Cer', 'cerium') };
+  function P(ar, de, en) { return { ar, de, en }; }
+  const EX = ['S235JR', 'E295', 'C45E', '42CrMo4', '16MnCr5', '100Cr6', 'X5CrNi18-10', 'X38CrMoV5-1', 'GJS-400-15', 'GJL-250'];
+  const { fig, side } = labShell(el, 'designation',
+    { ar: 'اكتب اسماً مختصراً وفق DIN EN 10027-1 أو اختر مثالاً.', de: 'Kurznamen nach DIN EN 10027-1 eingeben oder ein Beispiel wählen.', en: 'Type a short name to EN 10027-1 or pick an example.' },
+    `<div class="field"><label class="sr" for="dsIn">Name</label><input id="dsIn" value="42CrMo4" spellcheck="false" autocomplete="off" /></div>` +
+    `<div class="seg" id="dsEx">${EX.map(e => `<button type="button" class="mono" aria-pressed="false">${e}</button>`).join('')}</div>`);
+  fig.innerHTML = `<div style="padding:8px 4px"><div id="dsName" style="font:600 clamp(2rem,6vw,3.4rem)/1.2 var(--font-mono);direction:ltr;text-align:center;letter-spacing:.02em"></div>
+    <div id="dsGroup" class="result" style="margin:14px 0;text-align:center"></div><div class="dec" id="dsChips" style="justify-content:center"></div>
+    <p id="dsNote" class="lab__hint" style="text-align:center;margin-top:14px"></p></div>`;
+  const inp = $('#dsIn', side);
+  const pct = (v, l) => fmt(v, v < 0.1 ? 3 : v < 1 ? 2 : (Number.isInteger(v) ? 0 : 2), l).replace(/([.,]\d*?)0+$/, '$1').replace(/[.,]$/, '');
+  const chip = (sym, v, name) => `<span><b>${sym}</b><small>${v}</small><small>${ml(name, 'ml-i')}</small></span>`;
+  const decode = () => {
+    let raw = inp.value.trim().replace(/\s+/g, ''); let s = raw.replace(/^EN-?/i, '');
+    let tail = ''; const plus = s.indexOf('+'); if (plus > 0) { tail = s.slice(plus); s = s.slice(0, plus); }
+    $('#dsName', fig).textContent = raw || '—';
+    let grp, chips = '', note = '';
+    let m;
+    if ((m = s.match(/^GJ([LSVM])(?:[WB])?-(\d+)(?:-(\d+))?/i))) {
+      const t = m[1].toUpperCase(); const nm = { L: P('غرافيت رقائقي', 'Lamellengraphit', 'flake graphite'), S: P('غرافيت كروي', 'Kugelgraphit', 'nodular graphite'), V: P('غرافيت ديداني', 'Vermiculargraphit', 'compacted graphite'), M: P('حديد زهر مطاوع', 'Temperguss', 'malleable iron') }[t];
+      grp = { ar: 'حديد زهر — ' + nm.ar, de: 'Gusseisen – ' + nm.de, en: 'Cast iron – ' + nm.en };
+      chips = chip('Rm', '≥ ' + m[2] + ' MPa', P('مقاومة الشد الدنيا', 'Mindestzugfestigkeit', 'min. tensile strength')) + (m[3] ? chip('A', '≥ ' + m[3] + ' %', P('الاستطالة الدنيا', 'Mindestbruchdehnung', 'min. elongation')) : '');
+    } else if ((m = s.match(/^([SEP])(\d{3})([A-Z0-9]*)$/i))) {
+      const k = m[1].toUpperCase();
+      grp = { S: P('فولاذ إنشائي (حسب الاستخدام)', 'Baustahl (nach Verwendung)', 'structural steel (by application)'), E: P('فولاذ إنشاء آلات', 'Maschinenbaustahl', 'engineering steel'), P: P('فولاذ أوعية الضغط', 'Druckbehälterstahl', 'pressure vessel steel') }[k];
+      chips = chip('Re', '≥ ' + m[2] + ' MPa', P('حد الخضوع الأدنى', 'Mindeststreckgrenze', 'min. yield strength'));
+      const sfx = m[3].toUpperCase(); const J = { JR: '+20', J0: '0', J2: '−20', K2: '−20' };
+      if (J[sfx]) chips += chip(sfx, (sfx === 'K2' ? '40' : '27') + ' J · ' + J[sfx] + ' °C', P('طاقة الصدم الدنيا', 'Mindest-Kerbschlagarbeit', 'min. impact energy'));
+    } else if ((m = s.match(/^C(\d{2,3})([ERDU]?)$/i))) {
+      grp = P('فولاذ غير مسبوك', 'unlegierter Stahl', 'non-alloy steel');
+      chips = chip('C', tri(l => pct(+m[1] / 100, l)) + ' %', EL.C || P('كربون', 'Kohlenstoff', 'carbon'));
+      if (m[2].toUpperCase() === 'E') note = P('E: محتوى كبريت أقصى محدد', 'E: vorgeschriebener max. Schwefelgehalt', 'E: specified max. sulphur content');
+      if (m[2].toUpperCase() === 'R') note = P('R: مجال محدد لمحتوى الكبريت', 'R: vorgeschriebener Schwefelbereich', 'R: specified sulphur range');
+    } else if ((m = s.match(/^X(\d{1,3})((?:[A-Z][a-z]?)+)([\d-]+)$/))) {
+      grp = P('فولاذ عالي السبك (X): النسب مباشرة', 'hochlegierter Stahl (X): Gehalte direkt in %', 'high-alloy steel (X): contents directly in %');
+      const els = m[2].match(/[A-Z][a-z]?/g), nums = m[3].split('-').filter(Boolean).map(Number);
+      chips = chip('C', tri(l => pct(+m[1] / 100, l)) + ' %', P('كربون', 'Kohlenstoff', 'carbon')) +
+        els.map((e, i) => chip(e, i < nums.length ? nums[i] + ' %' : '<1 %', EL[e] || P(e, e, e))).join('');
+    } else if ((m = s.match(/^(\d{1,3})((?:[A-Z][a-z]?)+)([\d-]+)$/)) && m[2].match(/[A-Z][a-z]?/g).every(e => fac(e))) {
+      grp = P('فولاذ منخفض السبك: الرقم ÷ المعامل', 'niedriglegierter Stahl: Kennzahl ÷ Faktor', 'low-alloy steel: number ÷ factor');
+      const els = m[2].match(/[A-Z][a-z]?/g), nums = m[3].split('-').filter(Boolean).map(Number);
+      chips = chip('C', tri(l => pct(+m[1] / 100, l)) + ' %', P('كربون', 'Kohlenstoff', 'carbon')) +
+        els.map((e, i) => i < nums.length ? chip(e, tri(l => pct(nums[i] / fac(e), l)) + ' %', EL[e] || P(e, e, e)) : chip(e, tri(l => l === 'ar' ? 'قليل' : l === 'de' ? 'gering' : 'small'), EL[e] || P(e, e, e))).join('');
+      note = { ar: els.map((e, i) => i < nums.length ? `${e}: ${nums[i]} ÷ ${fac(e)}` : '').filter(Boolean).join(' · '), de: els.map((e, i) => i < nums.length ? `${e}: ${nums[i]} ÷ ${fac(e)}` : '').filter(Boolean).join(' · '), en: els.map((e, i) => i < nums.length ? `${e}: ${nums[i]} ÷ ${fac(e)}` : '').filter(Boolean).join(' · ') };
+    } else {
+      grp = P('لم يُعرف الاسم — جرّب مثالاً', 'Name nicht erkannt – Beispiel wählen', 'Name not recognised – try an example');
+    }
+    if (tail) { const TT = { '+QT': P('محسَّن حرارياً', 'vergütet', 'quenched and tempered'), '+N': P('مطبَّع', 'normalgeglüht', 'normalised'), '+A': P('ملدَّن طرياً', 'weichgeglüht', 'soft annealed') }[tail.toUpperCase()]; if (TT) chips += chip(tail.toUpperCase(), '', TT); }
+    $('#dsGroup', fig).innerHTML = `<strong>${ml(grp, 'ml-i')}</strong>`;
+    $('#dsChips', fig).innerHTML = chips;
+    $('#dsNote', fig).innerHTML = note ? ml(note, 'ml-i') : '';
+    $('#dsEx', side).querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.textContent === raw)));
+  };
+  inp.addEventListener('input', decode);
+  $('#dsEx', side).querySelectorAll('button').forEach(b => b.addEventListener('click', () => { inp.value = b.textContent; decode(); }));
+  decode();
+}
+
+/* ---------- 10 CCT cooling paths (schematic) ---------- */
+function labZTU(el) {
+  const PATHS = [
+    { t: { ar: 'ماء — سريع جداً', de: 'Wasser – sehr schnell', en: 'water – very fast' }, r: { ar: 'مارتنسيت', de: 'Martensit', en: 'martensite' }, h: '≈ 55 HRC', k: 1 },
+    { t: { ar: 'زيت — متوسط', de: 'Öl – mittel', en: 'oil – medium' }, r: { ar: 'باينيت + مارتنسيت', de: 'Bainit + Martensit', en: 'bainite + martensite' }, h: '≈ 40 HRC', k: 12 },
+    { t: { ar: 'هواء — بطيء', de: 'Luft – langsam', en: 'air – slow' }, r: { ar: 'فيريت + بيرليت', de: 'Ferrit + Perlit', en: 'ferrite + pearlite' }, h: '≈ 200 HV', k: 220 }
+  ];
+  const { fig, side } = labShell(el, 'ztu',
+    { ar: 'مخطط ZTU مستمر تخطيطي لفولاذ يشبه C45. اختر وسط التبريد وتابع أي منطقة يقطعها المنحنى.', de: 'Schematisches kontinuierliches ZTU-Schaubild für einen C45-ähnlichen Stahl. Abkühlmittel wählen und verfolgen, welche Gebiete die Kurve schneidet.', en: 'Schematic CCT diagram for a C45-like steel. Pick a quench medium and follow which fields the curve crosses.' },
+    segBtns(PATHS.map(p => ml(p.t, 'ml-i'))) + '<div class="result" id="ztRes" aria-live="polite"></div>');
+  const W = 560, H = 360, L = 58, R = 18, T = 16, B = 44;
+  const X = t => L + (log10(t) - log10(0.3)) / (log10(1e5) - log10(0.3)) * (W - L - R), Y = T_ => H - B - T_ / 900 * (H - T - B);
+  const cool = (k) => { const a = []; for (let i = 0; i <= 120; i++) { const t = 0.3 * Math.pow(1e5 / 0.3, i / 120); const Tc = 20 + 830 * Math.exp(-t / k); a.push([t, Tc]); } return a; };
+  const path = a => a.map((p, i) => (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1)).join(' ');
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="ZTU">`;
+  [1, 10, 100, 1000, 10000, 100000].forEach(v => { s += `<line x1="${X(v)}" x2="${X(v)}" y1="${T}" y2="${H - B}" stroke="rgb(255 255 255 / .07)"/><text x="${X(v)}" y="${H - B + 18}" text-anchor="middle" font-size="11" fill="rgb(255 255 255 / .55)" class="mono">10${['⁰', '¹', '²', '³', '⁴', '⁵'][Math.round(log10(v))]}</text>`; });
+  for (let v = 0; v <= 900; v += 200) s += `<text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end" font-size="12" fill="rgb(255 255 255 / .55)" class="mono">${v}</text>`;
+  // fields
+  s += `<path d="M${X(20)} ${Y(723)} C ${X(8)} ${Y(700)}, ${X(6)} ${Y(620)}, ${X(8)} ${Y(590)} C ${X(11)} ${Y(560)}, ${X(20)} ${Y(530)}, ${X(30)} ${Y(520)} L ${X(1e5)} ${Y(520)} L ${X(1e5)} ${Y(723)}Z" fill="rgb(62 124 177 / .28)" stroke="rgb(255 255 255 / .35)"/>`;
+  s += `<path d="M${X(30)} ${Y(520)} C ${X(6)} ${Y(510)}, ${X(3)} ${Y(470)}, ${X(3)} ${Y(430)} C ${X(3)} ${Y(390)}, ${X(6)} ${Y(350)}, ${X(15)} ${Y(330)} L ${X(2000)} ${Y(330)} L ${X(2000)} ${Y(520)}Z" fill="rgb(226 161 59 / .18)" stroke="rgb(255 255 255 / .25)"/>`;
+  s += `<line x1="${L}" x2="${W - R}" y1="${Y(723)}" y2="${Y(723)}" stroke="#fff" stroke-dasharray="5 4"/><text x="${W - R - 4}" y="${Y(723) - 6}" text-anchor="end" font-size="11" fill="#fff" class="mono">Ac1 723 °C</text>`;
+  s += `<line x1="${L}" x2="${W - R}" y1="${Y(330)}" y2="${Y(330)}" stroke="#C2453A" stroke-width="2"/><text x="${W - R - 4}" y="${Y(330) - 6}" text-anchor="end" font-size="11" fill="#E88B82" class="mono">Ms ≈ 330 °C</text>`;
+  s += `<text x="${X(800)}" y="${Y(640)}" font-size="13" fill="#fff" text-anchor="middle">${triS(l => ({ ar: 'فيريت / بيرليت', de: 'Ferrit / Perlit', en: 'ferrite / pearlite' })[l])}</text>`;
+  s += `<text x="${X(120)}" y="${Y(420)}" font-size="13" fill="#fff" text-anchor="middle">${triS(l => ({ ar: 'باينيت', de: 'Bainit', en: 'bainite' })[l])}</text>`;
+  s += `<text x="${X(30)}" y="${Y(200)}" font-size="13" fill="#fff" text-anchor="middle">${triS(l => ({ ar: 'مارتنسيت', de: 'Martensit', en: 'martensite' })[l])}</text>`;
+  s += `<text x="${(W + L) / 2}" y="${H - 6}" text-anchor="middle" font-size="12" fill="rgb(255 255 255 / .7)" class="mono">t [s] (log)</text><text transform="translate(14 ${(H - B + T) / 2}) rotate(-90)" text-anchor="middle" font-size="12" fill="rgb(255 255 255 / .7)" class="mono">T [°C]</text>`;
+  PATHS.forEach((p, i) => { s += `<path data-p="${i}" d="${path(cool(p.k))}" fill="none" stroke="#fff" stroke-width="2"/>`; });
+  fig.innerHTML = s + '</svg>';
+  const show = (i) => {
+    fig.querySelectorAll('[data-p]').forEach(pth => { const on = +pth.dataset.p === i; pth.setAttribute('stroke', on ? '#E2A13B' : 'rgb(255 255 255 / .25)'); pth.setAttribute('stroke-width', on ? 3.5 : 1.5); });
+    const p = PATHS[i];
+    $('#ztRes', side).innerHTML = `${ml({ ar: 'البنية الناتجة:', de: 'Gefüge:', en: 'Microstructure:' }, 'ml-i')} <strong>${ml(p.r, 'ml-i')}</strong><br><span dir="ltr" style="font-family:var(--font-mono)">${p.h}</span>`;
+  };
+  segWire($('.seg', side), show); show(0);
+}
+
+/* ---------- 12 Ageing curve (schematic) ---------- */
+function labAging(el) {
+  const CUR = [
+    { k: 'RT', t: { ar: 'تعتيق بارد (حرارة الغرفة)', de: 'Kaltauslagern (RT)', en: 'natural ageing (RT)' }, peak: 3e5, h: 0.72, over: false },
+    { k: '160 °C', t: { ar: 'تعتيق ساخن <bdi>160 °C</bdi>', de: 'Warmauslagern 160 °C', en: 'artificial ageing 160 °C' }, peak: 3.6e4, h: 1.0, over: true },
+    { k: '220 °C', t: { ar: 'حرارة مرتفعة جداً <bdi>220 °C</bdi>', de: 'zu heiß 220 °C', en: 'too hot 220 °C' }, peak: 1.5e3, h: 0.8, over: true }
+  ];
+  const { fig, side } = labShell(el, 'aging',
+    { ar: 'منحنى تخطيطي لسبيكة ألمنيوم قابلة للتقسية بعد المعالجة بالمحلول والإخماد. حرّك الزمن وراقب الصلادة.', de: 'Schematische Kurve einer aushärtbaren Al-Legierung nach Lösungsglühen und Abschrecken. Zeit verschieben und Härte beobachten.', en: 'Schematic curve for an age-hardenable Al alloy after solution treatment and quench. Move time and watch hardness.' },
+    segBtns(CUR.map(c => `<span dir="ltr">${c.k}</span>`), 'mono') +
+    `<div class="rng"><label for="agT"><span>t</span><output id="agTo"></output></label><input id="agT" type="range" min="0" max="1000" value="600" /></div><div class="result" id="agRes" aria-live="polite"></div>`);
+  const W = 560, H = 330, L = 58, R = 18, T = 16, B = 44, t0 = 60, t1 = 1e7;
+  const X = t => L + (log10(t) - log10(t0)) / (log10(t1) - log10(t0)) * (W - L - R), Y = h => H - B - h * (H - T - B) * 0.9;
+  const hard = (c, t) => { const x = log10(t) - log10(c.peak); const rise = 1 / (1 + Math.exp(-2.6 * (x + 0.9))); const fall = c.over ? Math.exp(-Math.max(0, x) * Math.max(0, x) * 0.5) : 1; return 0.18 + (c.h - 0.18) * rise * (x > 0 ? fall : 1); };
+  let ci = 1;
+  const draw = () => {
+    let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Härte über Zeit">`;
+    [['1 min', 60], ['1 h', 3600], ['1 d', 86400], ['1 mo', 2.6e6]].forEach(([n, v]) => { s += `<line x1="${X(v)}" x2="${X(v)}" y1="${T}" y2="${H - B}" stroke="rgb(255 255 255 / .07)"/><text x="${X(v)}" y="${H - B + 18}" text-anchor="middle" font-size="11" fill="rgb(255 255 255 / .55)" class="mono">${n}</text>`; });
+    s += `<text x="${(W + L) / 2}" y="${H - 6}" text-anchor="middle" font-size="12" fill="rgb(255 255 255 / .7)" class="mono">t (log)</text><text transform="translate(14 ${(H - B + T) / 2}) rotate(-90)" text-anchor="middle" font-size="12" fill="rgb(255 255 255 / .7)">${triS(l => ({ ar: 'الصلادة', de: 'Härte', en: 'hardness' })[l])}</text>`;
+    CUR.forEach((c, i) => { let d = ''; for (let j = 0; j <= 160; j++) { const t = t0 * Math.pow(t1 / t0, j / 160); d += (j ? 'L' : 'M') + X(t).toFixed(1) + ' ' + Y(hard(c, t)).toFixed(1); } s += `<path d="${d}" fill="none" stroke="${i === ci ? '#E2A13B' : 'rgb(255 255 255 / .25)'}" stroke-width="${i === ci ? 3.5 : 1.5}"/>`; });
+    const c = CUR[ci]; s += `<line x1="${X(c.peak)}" x2="${X(c.peak)}" y1="${Y(hard(c, c.peak))}" y2="${H - B}" stroke="rgb(226 161 59 / .4)" stroke-dasharray="3 4"/>`;
+    if (c.over) s += `<text x="${Math.min(X(c.peak * 40), W - R - 10)}" y="${Y(hard(c, c.peak * 40)) - 12}" font-size="12" fill="#E88B82" text-anchor="middle">${triS(l => ({ ar: 'فرط تعتيق', de: 'Überalterung', en: 'over-ageing' })[l])}</text>`;
+    s += `<circle id="agDot" r="7" fill="#fff" stroke="#E2A13B" stroke-width="3"/></svg>`;
+    fig.innerHTML = s; upd();
+  };
+  const sl = $('#agT', side);
+  const upd = () => {
+    const c = CUR[ci], t = t0 * Math.pow(t1 / t0, sl.value / 1000), h = hard(c, t);
+    const dot = $('#agDot', fig); dot.setAttribute('cx', X(t)); dot.setAttribute('cy', Y(h));
+    const hu = t < 3600 ? fmt(t / 60, 0, 'en') + ' min' : t < 86400 ? fmt(t / 3600, 1, 'en') + ' h' : fmt(t / 86400, 1, 'en') + ' d';
+    $('#agTo', side).textContent = hu;
+    const x = log10(t) - log10(c.peak);
+    const st = x < -0.6 ? P('تحت التعتيق: الرواسب ما زالت تتكوّن', 'unteraltert: Ausscheidungen bilden sich noch', 'under-aged: precipitates still forming') : (x <= 0.5 || !c.over) ? P('قرب الذروة: رواسب دقيقة متماسكة تعيق الانخلاعات', 'nahe Maximum: feine kohärente Ausscheidungen blockieren Versetzungen', 'near peak: fine coherent precipitates block dislocations') : P('فرط تعتيق: الرواسب تخشن والمقاومة تنخفض', 'überaltert: Ausscheidungen vergröbern, Festigkeit sinkt', 'over-aged: precipitates coarsen, strength drops');
+    $('#agRes', side).innerHTML = `<strong>${ml(c.t, 'ml-i')}</strong><br>${ml(st, 'ml-i')}`;
+    function P(ar, de, en) { return { ar, de, en }; }
+  };
+  sl.addEventListener('input', upd);
+  segWire($('.seg', side), i => { ci = i; draw(); });
+  draw();
+  const segb = $('.seg', side).querySelectorAll('button'); segb.forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.i === 1)));
+}
+
+/* ---------- boot ---------- */
+renderChapters();
+wireQuiz();
+renderGlossary();
+setLang(document.documentElement.dataset.lang || 'ar');
+document.querySelectorAll('[data-set-lang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.setLang)));
+const LABS = { ashby: labAshby, atom: lab3dAtom, bond: labBond, cells: lab3dCells, defects: lab3dDefects, tensile: lab3dUTM, wohler: labWohler, phase: labPhase, graphite: lab3dGraphite, vickers: labVickers, diffusion: labDiffusion, fec: labFeC, designation: labDesignation, ztu: labZTU, aging: labAging };
+document.querySelectorAll('[data-lab]').forEach(el => { try { LABS[el.dataset.lab](el); } catch (e) { console.error(el.dataset.lab, e); throw e; } });
+
+// toc: mobile toggle + scroll spy
+const toc = $('#toc'), tbtn = $('.toc-btn');
+tbtn.addEventListener('click', () => { const o = toc.classList.toggle('open'); tbtn.setAttribute('aria-expanded', String(o)); });
+toc.addEventListener('click', e => { if (e.target.closest('a')) { toc.classList.remove('open'); tbtn.setAttribute('aria-expanded', 'false'); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && toc.classList.contains('open')) { toc.classList.remove('open'); tbtn.setAttribute('aria-expanded', 'false'); tbtn.focus(); } });
+const links = [...toc.querySelectorAll('a')];
+const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) links.forEach(a => a.setAttribute('aria-current', String(a.getAttribute('href') === '#' + en.target.id))); }), { rootMargin: '-30% 0px -60% 0px' });
+document.querySelectorAll('.ch').forEach(s => io.observe(s));
+</script>
+</body>
+</html>

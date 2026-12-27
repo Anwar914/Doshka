@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>مهندس+ | منصات هندسية مجانية</title>
-  <meta name="description" content="مهندس+ — صفحة البداية لكل منصاتنا التعليمية المجانية لطلاب الهندسة: Mizan لهندسة التحكم، Marsa للإنجليزية التقنية، Mastara للرسم الهندسي، ميكانيك الموائع، والتروس الحلزونية المتقاطعة، والإنجليزية الهندسية، ومِعيار لعلوم البيانات" />
+  <meta name="description" content="مهندس+ — صفحة البداية لكل منصاتنا التعليمية المجانية لطلاب الهندسة: Mizan لهندسة التحكم، Marsa للإنجليزية التقنية، Mastara للرسم الهندسي، ميكانيك الموائع، والتروس الحلزونية المتقاطعة، والإنجليزية الهندسية، ومِعيار لعلوم البيانات، وعلم المواد، وثيرمو للديناميكا الحرارية" />
   <meta name="theme-color" content="#0E1A2B" />
 
   <!-- Mark the document as "motion OK" as early as possible, so intro elements
@@ -626,6 +626,7 @@
     @media (min-width: 1180px) {
       .courses__grid.bento { grid-template-columns: repeat(12, minmax(0, 1fr)); }
       .courses__grid.bento > .course { grid-column: span 4; }
+      .courses__grid.bento > .course--wide { grid-column: span 8; }
       .courses__grid.bento > .course--wide:first-child { grid-column: span 8; }
       .courses__grid.bento > .course:nth-child(2) { grid-column: span 4; }
       .courses__grid.bento > .course--wide:last-child { grid-column: span 8; }
@@ -753,7 +754,7 @@
 
           <p class="hero__lead" data-intro>
             مهندس+ هي صفحة البداية لمنصاتنا التعليمية: هندسة التحكم، الإنجليزية التقنية
-            للسيارات، الرسم الهندسي، ميكانيك الموائع، الإنجليزية الهندسية، وعلوم البيانات. اختر المنصة وابدأ التعلم مباشرة، مجاناً بالكامل.
+            للسيارات، الرسم الهندسي، ميكانيك الموائع، الإنجليزية الهندسية، علوم البيانات، علم المواد، والديناميكا الحرارية. اختر المنصة وابدأ التعلم مباشرة، مجاناً بالكامل.
           </p>
 
           <div class="hero__actions" data-intro>
@@ -845,6 +846,8 @@
               <tr><td><a data-platform-row="schraub" href="#platforms"><span class="balloon">5</span><span><strong>التروس الحلزونية</strong><br /><span class="field">Schraubräder: فولاذ مع POM أو برونز</span></span><span class="open">افتح</span></a></td></tr>
               <tr><td><a data-platform-row="english" href="#platforms"><span class="balloon">6</span><span><strong>الإنجليزية الهندسية</strong><br /><span class="field">Engineering English: الأزمنة والامتحان</span></span><span class="open">افتح</span></a></td></tr>
               <tr><td><a data-platform-row="miyar" href="#platforms"><span class="balloon">7</span><span><strong>مِعيار</strong><br /><span class="field">علوم البيانات بالعربية</span></span><span class="open">افتح</span></a></td></tr>
+              <tr><td><a data-platform-row="werkstoff" href="#platforms"><span class="balloon">8</span><span><strong>علم المواد</strong><br /><span class="field">Werkstoffkunde: من الذرة إلى مخطط Fe-C</span></span><span class="open">افتح</span></a></td></tr>
+              <tr><td><a data-platform-row="thermo" href="#platforms"><span class="balloon">9</span><span><strong>ثيرمو</strong><br /><span class="field">الديناميكا الحرارية: من الغاز المثالي إلى دورات التبريد</span></span><span class="open">افتح</span></a></td></tr>
             </tbody>
           </table>
 
@@ -865,7 +868,7 @@
           <h2 id="paths-title">مسارات تعلّم الهندسة الميكانيكية.</h2>
           <p>ثلاث مراحل، وكل خط يحمل مفهوماً من منصة إلى أخرى: الرسم يحدد هندسة الترس، والموائع تفسّر حرارته، والتحكم يقود منضدة الاختبار. مرّر على أي محطة لترى ما يصل إليها.</p>
         </div>
-        <div class="beams" data-beams='[["mastara", "fluid", 0], ["mastara", "schraub", -70], ["marsa", "mizan", 0], ["english", "fluid", 0], ["fluid", "schraub", 0], ["mizan", "schraub", 0], ["fluid", "miyar", 0], ["mizan", "miyar", 0]]'>
+        <div class="beams" data-beams='[["mastara", "fluid", 0], ["mastara", "schraub", -70], ["marsa", "mizan", 0], ["english", "fluid", 0], ["fluid", "schraub", 0], ["mizan", "schraub", 0], ["werkstoff", "schraub", 0], ["thermo", "schraub", 0], ["fluid", "miyar", 0], ["mizan", "miyar", 0]]'>
           <div class="beams__stage">
             <span class="beams__step"><b>1</b> الأساس</span>
             <a class="node" id="n-mastara" data-node="mastara" data-platform="mastara" href="#platforms"><span class="node__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 16l9-9 3 3-9 9H6z M13 9l3 3"/></svg></span><span class="node__txt"><strong>الرسم والتفاوتات</strong><span class="node__term" dir="ltr">Toleranz Ø20 H7</span></span></a>
@@ -876,6 +879,8 @@
             <span class="beams__step"><b>2</b> العلوم الهندسية</span>
             <a class="node" id="n-fluid" data-node="fluid" data-platform="fluid" href="#platforms"><span class="node__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9c3 0 3-3 6-3s3 3 6 3 3-3 6-3M3 15c3 0 3-3 6-3s3 3 6 3 3-3 6-3"/></svg></span><span class="node__txt"><strong>ميكانيك الموائع</strong><span class="node__term" dir="ltr">Bernoulli · Δh = (v₂²−v₁²)/2g</span></span></a>
             <a class="node" id="n-mizan" data-node="mizan" data-platform="mizan" href="#platforms"><span class="node__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h4l2-5 4 10 2-5h4"/><circle cx="12" cy="12" r="10" stroke-opacity=".35"/></svg></span><span class="node__txt"><strong>هندسة التحكم</strong><span class="node__term" dir="ltr">Regelkreis · PID</span></span></a>
+            <a class="node" id="n-thermo" data-node="thermo" data-platform="thermo" href="#platforms"><span class="node__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14V5a2 2 0 014 0v9a4 4 0 11-4 0z"/><path d="M12 9v8"/></svg></span><span class="node__txt"><strong>ثيرمو</strong><span class="node__term" dir="ltr">q − w = Δu · η</span></span></a>
+            <a class="node" id="n-werkstoff" data-node="werkstoff" data-platform="werkstoff" href="#platforms"><span class="node__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4M4 20h16"/><path d="M4 9l6 5 9-9"/><circle cx="10" cy="14" r="1.6" fill="currentColor"/></svg></span><span class="node__txt"><strong>علم المواد</strong><span class="node__term" dir="ltr">Fe-Fe₃C · Gefüge · HV</span></span></a>
           </div>
           <div class="beams__stage">
             <span class="beams__step"><b>3</b> التصميم والتطبيق</span>
@@ -887,6 +892,8 @@
           <li data-for="mastara schraub"><b>الرسم ← التروس:</b> زاوية الميل والتفاوتات تحدد كيف يتعشّق الترسان.</li>
           <li data-for="fluid schraub"><b>الموائع ← التروس:</b> الاحتكاك يولّد حرارة، والتزييت والتبريد يحددان حدّ الحمل.</li>
           <li data-for="mizan schraub"><b>التحكم ← التروس:</b> منضدة الاختبار تثبّت العزم بحلقة تحكم.</li>
+          <li data-for="thermo schraub"><b>ثيرمو ← التروس:</b> القانون الأول يوازن حرارة الاحتكاك مع ما يسحبه التبريد، فيعطي حرارة الزيت.</li>
+          <li data-for="werkstoff schraub"><b>المواد ← التروس:</b> ترس البرونز بدل POM يخفض حرارة السن من <bdi>111 °C</bdi> إلى <bdi>61 °C</bdi> عند الحمل نفسه.</li>
           <li data-for="fluid miyar mizan"><b>القياس ← البيانات:</b> قراءات الحساسات تصبح سلاسل قياس تُحلَّل إحصائياً.</li>
         </ol>
       </div>
@@ -897,7 +904,7 @@
     <section class="section courses" id="platforms" aria-labelledby="platforms-title">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">سبع منصات · كلها مجانية</p>
+          <p class="eyebrow">تسع منصات · كلها مجانية</p>
           <h2 id="platforms-title">مختبر المحاكاة الهندسية التفاعلية.</h2>
           <p>كل بطاقة نموذج يعمل الآن بأرقام حقيقية: منسوب الماء في البيزومتر، حلقة PID، حرارة سن الترس. اضغط «التفاصيل» لقلب البطاقة، ثم افتح المنصة.</p>
         </div>
@@ -1079,6 +1086,49 @@
               </div>
             </div>
           </article>
+          <article class="course course--wide" data-magic>
+            <div class="course__inner">
+              <div class="course__face course__front">
+                <div class="course__art iso" aria-hidden="true" data-figure="werkstoff">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="iso-svg" viewBox="0 0 600 338" role="img" aria-label="مخطط الحديد والكربون للفولاذ مع نقطة تتحرك بين المناطق.">
+                    <g stroke="#CDD3DA" stroke-width="1"><path d="M90 60h460M90 120h460M90 180h460M90 240h460M180 40v250M290 40v250M400 40v250M510 40v250"/></g>
+                    <path d="M90 40 L90 149 L257 234 L521 41Z" fill="#E7EEF5"/>
+                    <path d="M257 234 L521 41 L521 234Z" fill="#F7EEDD"/>
+                    <g fill="none" stroke="#0E1A2B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M90 290V40M90 290h460"/><path d="M90 149 L257 234 L521 41"/><path d="M94 234H550"/><path d="M90 149 L94 234"/></g>
+                    <g fill="#76808D" font-size="18" style="font-family:var(--font-body)"><text x="150" y="100">γ</text><text x="122" y="226" font-size="14">α+γ</text><text x="410" y="205">γ+Fe₃C</text><text x="280" y="270">α+Fe₃C</text><text x="460" y="256" font-size="13">A₁ 723 °C</text></g>
+                    <circle cx="257" cy="234" r="5" fill="#0E1A2B"/>
+                    <g class="wk-dot" style="transition: transform .9s cubic-bezier(.22,1,.36,1)"><circle r="11" fill="#E2A13B" stroke="#0E1A2B" stroke-width="2.5"/></g>
+                  </svg>
+                  <span class="course__readout" data-readout dir="ltr">0.45 % C · 680 °C · Ferrit + Perlit</span>
+                </div>
+                <div class="course__meta">
+                  <h3>علم المواد</h3>
+                  <p class="course__sub">Werkstoffkunde بثلاث لغات: من الروابط الذرية إلى مخطط الحديد والكربون والمعالجة الحرارية، مع مختبرات تحسب أمامك.</p>
+                </div>
+                <div class="course__foot">
+                  <p class="course__langs" aria-label="لغات المنصة"><span>AR</span><span>DE</span><span>EN</span></p>
+                  <button class="flip-btn" type="button" data-flip aria-label="عرض تفاصيل علم المواد">
+                    التفاصيل
+                    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 6.5A5.5 5.5 0 003.4 4M3 9.5A5.5 5.5 0 0012.6 12M3 2v2.5h2.5M13 14v-2.5h-2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="course__face course__back">
+                <h3>علم المواد</h3>
+                <p>دورة Werkstoffkunde كاملة بالعربية والألمانية والإنجليزية، فصلاً بفصل أو الثلاث جنباً إلى جنب، مع أرقام الامتحان والقوانين وقاموس المصطلحات.</p>
+                <ul class="features">
+                  <li>12 فصلاً من اختيار المواد إلى الألمنيوم</li>
+                  <li>مخطط Fe-C تفاعلي مع قاعدة الرافعة</li>
+                  <li>آلة شد وقص ثلاثية الأبعاد بشاشة نتائج</li>
+                  <li>ذرات وخلايا وعيوب شبكة تدوّرها بيدك</li>
+                </ul>
+                <div class="course__actions">
+                  <a class="btn btn--accent" data-platform="werkstoff" href="#">افتح علم المواد</a>
+                  <button class="flip-btn" type="button" data-flip aria-label="رجوع"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                </div>
+              </div>
+            </div>
+          </article>
           <article class="course course--fill" data-magic>
             <div class="course__inner">
               <div class="course__face course__front">
@@ -1117,6 +1167,50 @@
                 </ul>
                 <div class="course__actions">
                   <a class="btn btn--accent" data-platform="miyar" href="#">افتح مِعيار</a>
+                  <button class="flip-btn" type="button" data-flip aria-label="رجوع"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="course course--fill" data-magic>
+            <div class="course__inner">
+              <div class="course__face course__front">
+                <div class="course__art iso" aria-hidden="true" data-figure="thermo">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="iso-svg" viewBox="0 0 600 338" role="img" aria-label="أسطوانة غاز بمكبس، ومنحنى الضغط مقابل الحجم.">
+                    <path d="M70 60V280H210V60" fill="none" stroke="#0E1A2B" stroke-width="5" stroke-linejoin="round"/>
+                    <rect class="th-gas" x="73" y="160" width="134" height="117" fill="#F2B36B" fill-opacity=".45"/>
+                    <g class="th-pis"><rect x="74" y="140" width="132" height="20" fill="#CDD3DA" stroke="#0E1A2B" stroke-width="2.5"/><path d="M140 140V70M112 70H168" stroke="#0E1A2B" stroke-width="5" stroke-linecap="round"/></g>
+                    <path d="M95 300q8-14 0-24M140 304q8-14 0-24M185 300q8-14 0-24" fill="none" stroke="#E2A13B" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M300 50V280H550" fill="none" stroke="#0E1A2B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path class="th-crv" fill="none" stroke="#3E7CB1" stroke-width="4" stroke-linecap="round"/>
+                    <circle class="th-dot" r="10" fill="#E2A13B" stroke="#0E1A2B" stroke-width="2.5"/>
+                    <g fill="#76808D" font-size="17" style="font-family:var(--font-body)"><text x="280" y="62">p</text><text x="540" y="303">V</text></g>
+                  </svg>
+                  <span class="course__readout" data-readout dir="ltr">T = 300 K · p·V = const</span>
+                </div>
+                <div class="course__meta">
+                  <h3>ثيرمو</h3>
+                  <p class="course__sub">كورس الديناميكا الحرارية التفاعلي: من الغاز المثالي إلى دورات القدرة والتبريد.</p>
+                </div>
+                <div class="course__foot">
+                  <p class="course__langs" aria-label="لغات المنصة"><span>AR</span></p>
+                  <button class="flip-btn" type="button" data-flip aria-label="عرض تفاصيل ثيرمو">
+                    التفاصيل
+                    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 6.5A5.5 5.5 0 003.4 4M3 9.5A5.5 5.5 0 0012.6 12M3 2v2.5h2.5M13 14v-2.5h-2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="course__face course__back">
+                <h3>ثيرمو</h3>
+                <p>ثماني وحدات، في كل وحدة مخطط تفاعلي وتجربة ثلاثية الأبعاد.</p>
+                <ul class="features">
+                  <li>مخططات P-v وT-s ومولييه</li>
+                  <li>القانون الأول والثاني</li>
+                  <li>دورات أوتو وديزل ورانكين والتبريد</li>
+                  <li>أمثلة محلولة واختبار قصير</li>
+                </ul>
+                <div class="course__actions">
+                  <a class="btn btn--accent" data-platform="thermo" href="#">افتح ثيرمو</a>
                   <button class="flip-btn" type="button" data-flip aria-label="رجوع"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                 </div>
               </div>
@@ -1168,13 +1262,13 @@
         <div class="section-head links__head">
           <div>
             <h2 id="links-title">الدروس والأدوات الهندسية.</h2>
-            <p>15 رابطاً: منصات، دروس، محاكاة، ومستودعات الكود. صفِّ حسب النوع أو اكتب للبحث، أو اضغط <kbd>/</kbd> من أي مكان في الصفحة.</p>
+            <p>17 رابطاً: منصات، دروس، محاكاة، ومستودعات الكود. صفِّ حسب النوع أو اكتب للبحث، أو اضغط <kbd>/</kbd> من أي مكان في الصفحة.</p>
           </div>
           <label class="links__search">
             <span class="visually-hidden">ابحث في الروابط</span>
             <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 13l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
             <input id="linksFilter" type="search" placeholder="ابحث: exam، موائع، 3D…" autocomplete="off" />
-            <output id="linksCount" aria-live="polite">15</output>
+            <output id="linksCount" aria-live="polite">17</output>
           </label>
         </div>
         <div class="kinds" role="group" aria-label="صفِّ حسب النوع">
@@ -1233,6 +1327,20 @@
                 <li data-kind="sim"><a href="https://anwar914.github.io/schraubrad-app/visual/teardown.html" target="_blank" rel="noopener"><span class="lk__label">فكّ ناقل الحركة<em class="kind kind--sim">محاكاة</em></span><span class="lk__host" dir="ltr">anwar914.github.io/schraubrad-app/visual/teardown.html</span></a></li>
                 <li data-kind="sim"><a href="https://anwar914.github.io/schraubrad-app/visual/anatomie.html" target="_blank" rel="noopener"><span class="lk__label">الرسم الأيزومتري<em class="kind kind--sim">محاكاة</em></span><span class="lk__host" dir="ltr">anwar914.github.io/schraubrad-app/visual/anatomie.html</span></a></li>
                 <li data-kind="repo"><a href="https://github.com/Anwar914/schraubrad-app" target="_blank" rel="noopener"><span class="lk__label">المستودع على GitHub<em class="kind kind--repo">كود</em></span><span class="lk__host" dir="ltr">github.com/Anwar914/schraubrad-app</span></a></li>
+              </ul>
+            </section>
+            <section class="lk" data-magic data-key="thermo" data-words="ثيرمو thermo الديناميكا الحرارية thermodynamics thermodynamik ar افتح الدورة anwar914.github.io/doshka/thermo" aria-label="ثيرمو">
+              <header class="lk__head"><h3>ثيرمو</h3><span class="lk__langs" dir="ltr">AR</span></header>
+              <p class="lk__field">الديناميكا الحرارية · 8 وحدات</p>
+              <ul class="lk__list">
+                <li data-kind="lesson"><a href="https://anwar914.github.io/Doshka/thermo/" target="_blank" rel="noopener"><span class="lk__label">افتح الدورة<em class="kind kind--lesson">دروس</em></span><span class="lk__host" dir="ltr">anwar914.github.io/Doshka/thermo</span></a></li>
+              </ul>
+            </section>
+            <section class="lk" data-magic data-key="werkstoff" data-words="علم المواد werkstoffkunde materials science fe-c perlit martensit härten ar · de · en افتح الدورة anwar914.github.io/doshka/werkstoff" aria-label="علم المواد">
+              <header class="lk__head"><h3>علم المواد</h3><span class="lk__langs" dir="ltr">AR · DE · EN</span></header>
+              <p class="lk__field">Werkstoffkunde · 12 فصلاً ومختبرات ثلاثية الأبعاد</p>
+              <ul class="lk__list">
+                <li data-kind="lesson"><a href="https://anwar914.github.io/Doshka/werkstoff/" target="_blank" rel="noopener"><span class="lk__label">افتح الدورة<em class="kind kind--lesson">دروس</em></span><span class="lk__host" dir="ltr">anwar914.github.io/Doshka/werkstoff</span></a></li>
               </ul>
             </section>
             <section class="lk" data-magic data-key="miyar" data-words="مِعيار مختبر علوم البيانات ar افتح المختبر anwar914.github.io/doshka/miyar" aria-label="مِعيار">
@@ -1445,7 +1553,7 @@
         <!-- Final values are in the HTML (shown as-is with reduced motion / no JS) -->
         <div class="stats__grid">
           <div class="stat">
-            <div class="stat__value"><span class="num" data-count="7">7</span></div>
+            <div class="stat__value"><span class="num" data-count="9">9</span></div>
             <p class="stat__label">منصات مجانية</p>
           </div>
           <div class="stat">
@@ -1479,6 +1587,8 @@
             <a class="btn btn--accent" data-platform="schraub" href="#">افتح التروس الحلزونية</a>
             <a class="btn btn--accent" data-platform="english" href="#">افتح الإنجليزية الهندسية</a>
             <a class="btn btn--accent" data-platform="miyar" href="#">افتح مِعيار</a>
+            <a class="btn btn--accent" data-platform="werkstoff" href="#">افتح علم المواد</a>
+            <a class="btn btn--accent" data-platform="thermo" href="#">افتح ثيرمو</a>
             <a class="btn btn--ghost" href="#links">كل الروابط</a>
           </div>
         </div>
@@ -1513,6 +1623,8 @@
       schraub: 'https://anwar914.github.io/schraubrad-app/visual/',
       english: 'https://anwar914.github.io/engineering-english/',
       miyar:   'https://anwar914.github.io/Doshka/miyar/',
+      thermo: 'https://anwar914.github.io/Doshka/thermo/',
+      werkstoff: 'https://anwar914.github.io/Doshka/werkstoff/',
       englishExam: 'https://anwar914.github.io/engineering-english/exam.html',
     };
 
@@ -2120,6 +2232,38 @@
         requestAnimationFrame(step);
       }).observe(num);
     });
+
+    /* ---------- Live figure: Thermo (isothermal compression, p·V = nRT at 300 K) ---------- */
+    (() => {
+      const box = document.querySelector('[data-figure="thermo"]');
+      if (!box) return;
+      const q = (c) => box.querySelector(c), pis = q('.th-pis'), gas = q('.th-gas'), dot = q('.th-dot'), out = q('[data-readout]');
+      const X = (v) => 300 + v * 230, Y = (p) => 280 - p * 0.62; // V in L, p in kPa
+      let d = ''; for (let v = 0.29; v <= 1.001; v += 0.02) d += (d ? 'L' : 'M') + X(v).toFixed(1) + ' ' + Y(100 / v).toFixed(1); q('.th-crv').setAttribute('d', d);
+      const show = (v) => { const p = 100 / v, y = 277 - v * 160; pis.setAttribute('transform', `translate(0 ${y - 160})`); gas.setAttribute('y', y); gas.setAttribute('height', 277 - y); gas.setAttribute('fill-opacity', Math.min(0.2 + 0.2 / v, 0.9)); dot.setAttribute('cx', X(v)); dot.setAttribute('cy', Y(p)); out.textContent = `T = 300 K · V = ${v.toFixed(2)} L · p = ${p.toFixed(0)} kPa`; };
+      show(0.6);
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      let on = false; const tick = (t) => { if (!on) return; show(0.65 + 0.33 * Math.cos(t / 1400)); requestAnimationFrame(tick); };
+      new IntersectionObserver((es) => { const v = es[es.length - 1].isIntersecting; if (v && !on) { on = true; requestAnimationFrame(tick); } else if (!v) on = false; }).observe(box);
+    })();
+
+    /* ---------- Live figure: Werkstoff (Fe-C point walks through the steel corner) ---------- */
+    (() => {
+      const box = document.querySelector('[data-figure="werkstoff"]');
+      if (!box) return;
+      const dot = box.querySelector('.wk-dot'), out = box.querySelector('[data-readout]');
+      // c [% C] → x (0…2.2 % over 90…550), T [°C] → y (600…1150 °C over 290…40), as in the drawing
+      const X = (c) => 90 + c * 209.1, Y = (t) => 290 - (t - 600) * 0.4545;
+      const P = [[0.45, 680, 'Ferrit + Perlit'], [0.45, 780, 'Ferrit + Austenit'], [0.45, 900, 'Austenit'], [1.2, 800, 'Austenit + Fe₃C'], [0.8, 690, 'Perlit']];
+      let i = 0, timer = 0;
+      const show = (k) => { const [c, t, n] = P[k]; dot.setAttribute('transform', `translate(${X(c)} ${Y(t)})`); out.textContent = `${c} % C · ${t} °C · ${n}`; };
+      show(0);
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      new IntersectionObserver((es) => es.forEach((e) => {
+        clearInterval(timer);
+        if (e.isIntersecting) timer = setInterval(() => { i = (i + 1) % P.length; show(i); }, 2600);
+      })).observe(box);
+    })();
 
     /* ---------- Pinned story: recompute trigger positions when the page height changes ---------- */
     const main = document.querySelector('main');
