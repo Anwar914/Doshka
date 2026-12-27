@@ -23,6 +23,11 @@ echo "no freeze in the first 25 s"
 see() { # wait until the text is on screen
   for _ in $(seq 20); do
     adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 && adb pull /sdcard/ui.xml ui.xml >/dev/null 2>&1 && grep -q "$1" ui.xml && return 0
+    if grep -q "isn't responding\|isn&apos;t responding" ui.xml; then
+      grep -q "مهندس" ui.xml && { echo "::error::our app froze"; return 1; }
+      echo "closing a system pop-up: $(grep -oE 'text="[^"]*responding"' ui.xml)"
+      tab 'Wait'
+    fi
     sleep 3
   done
   adb exec-out screencap -p > "shot-fail.png"
