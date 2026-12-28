@@ -5,7 +5,7 @@
   "backgroundColor": "#EEF1F0",
   "ios": { "contentInset": "never", "scheme": "Muhandis" },
   "plugins": {
-    "SystemBars": { "insetsHandling": "native", "style": "LIGHT" },
+    "SystemBars": { "insetsHandling": "native", "style": "DARK" },
     "SplashScreen": { "launchAutoHide": true, "launchShowDuration": 600, "backgroundColor": "#0E1A2B" }
   }
 }

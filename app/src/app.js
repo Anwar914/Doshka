@@ -94,7 +94,8 @@ if (page === 'run') {
 }
 
 if (native) {
-  SystemBars.setStyle({ style: page === 'thermo' || page === 'run' ? SystemBarsStyle.Dark : SystemBarsStyle.Light }).catch(() => {});
+  // On the iPhone the page itself is behind the status bar; Android has its own dark strip there (styles.xml)
+  if (Capacitor.getPlatform() === 'ios') SystemBars.setStyle({ style: page === 'thermo' || page === 'run' ? SystemBarsStyle.Dark : SystemBarsStyle.Light }).catch(() => {});
   App.addListener('backButton', () => {
     const drawer = document.querySelector('dialog[open]');
     if (drawer) drawer.close();
