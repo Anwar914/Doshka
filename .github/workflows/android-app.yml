@@ -22,6 +22,11 @@ jobs:
         with: { distribution: temurin, java-version: 21 }
       - run: npm ci && npm run build && npx cap sync android
         working-directory: app
+      - name: Test build only, let the test look into the web view and shrink screenshots
+        run: |
+          f=app/android/app/src/main/assets/capacitor.config.json
+          jq '.android.webContentsDebuggingEnabled = true' $f > c.json && mv c.json $f
+          sudo apt-get install -y -qq imagemagick >/dev/null
       - name: Build the release app with a throwaway key
         working-directory: app/android
         run: |
