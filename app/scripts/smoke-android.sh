@@ -16,7 +16,7 @@ anr() { # print why Android called the app unresponsive
   timeout 20 adb shell 'f=$(ls -t /data/anr/anr_* 2>/dev/null | head -1); [ -z "$f" ] || cat "$f"' </dev/null | grep -A32 '^"main"' | head -40
 }
 trap 'c=$?; [ $c = 0 ] || anr || true; exit $c' EXIT
-sleep 25 # the app alone, before the screen reader below adds load
+sleep 25 # the app alone, before the test below adds load
 adb shell dumpsys gfxinfo $PKG | grep -E "Total frames|Janky frames:|percentile" | head -6
 if adb logcat -d | grep -q "ANR in $PKG"; then echo "::error::unresponsive on its own"; exit 1; fi
 echo "no freeze in the first 25 s"
